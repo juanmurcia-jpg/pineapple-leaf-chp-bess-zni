@@ -1,0 +1,228 @@
+{
+  "database": "pineapple_gasification_zni_colombia",
+  "functional_unit": "1 kWh firm off-grid AC electricity (ZNI, 15-yr lifetime)",
+  "method_recommended": [
+    "ReCiPe 2016 v1.03, midpoint (H)"
+  ],
+  "activities": {
+    "E0_Diesel": {
+      "name": "E0: 100% Diésel ZNI",
+      "location": "CO-ZNI",
+      "reference_product": "electricity, off-grid ZNI AC bus",
+      "unit": "kilowatt hour",
+      "exchanges": [
+        {
+          "type": "production",
+          "name": "electricity, off-grid ZNI AC bus",
+          "amount": 1.0,
+          "unit": "kilowatt hour"
+        },
+        {
+          "type": "technosphere",
+          "name": "market for diesel (inland barge ZNI)",
+          "amount": 0.2850002,
+          "unit": "liter",
+          "uncertainty_type": 2,
+          "loc": 0.0,
+          "scale": 0.1398
+        },
+        {
+          "type": "technosphere",
+          "name": "gasifier-ICE capital goods (steel 304/310S)",
+          "amount": 0.0003509,
+          "unit": "kilogram",
+          "uncertainty_type": 2,
+          "scale": 0.2469
+        },
+        {
+          "type": "technosphere",
+          "name": "battery cell, Li-ion, LFP (Yr0 + Yr10)",
+          "amount": 0.0,
+          "unit": "kilowatt hour capacity",
+          "uncertainty_type": 2,
+          "scale": 0.2624
+        },
+        {
+          "type": "technosphere",
+          "name": "treatment of Venturi scrubber wastewater",
+          "amount": 0.0,
+          "unit": "cubic meter",
+          "uncertainty_type": 2,
+          "scale": 0.3365
+        },
+        {
+          "type": "technosphere",
+          "name": "lubricating oil, synthetic",
+          "amount": 0.0006828,
+          "unit": "liter",
+          "uncertainty_type": 2,
+          "scale": 0.1823
+        },
+        {
+          "type": "biosphere",
+          "name": "Carbon dioxide, fossil",
+          "compartment": [
+            "air"
+          ],
+          "amount": 0.763801,
+          "unit": "kilogram"
+        },
+        {
+          "type": "biosphere",
+          "name": "Nitrogen oxides",
+          "compartment": [
+            "air"
+          ],
+          "amount": 0.008978,
+          "unit": "kilogram"
+        }
+      ]
+    },
+    "E1_CHP_Diesel": {
+      "name": "E1: CHP 115 kWe (Sin BESS)",
+      "location": "CO-ZNI",
+      "reference_product": "electricity, off-grid ZNI AC bus",
+      "unit": "kilowatt hour",
+      "exchanges": [
+        {
+          "type": "production",
+          "name": "electricity, off-grid ZNI AC bus",
+          "amount": 1.0,
+          "unit": "kilowatt hour"
+        },
+        {
+          "type": "technosphere",
+          "name": "market for diesel (inland barge ZNI)",
+          "amount": 0.0766077,
+          "unit": "liter",
+          "uncertainty_type": 2,
+          "loc": 0.0,
+          "scale": 0.1398
+        },
+        {
+          "type": "technosphere",
+          "name": "gasifier-ICE capital goods (steel 304/310S)",
+          "amount": 0.0023518,
+          "unit": "kilogram",
+          "uncertainty_type": 2,
+          "scale": 0.2469
+        },
+        {
+          "type": "technosphere",
+          "name": "battery cell, Li-ion, LFP (Yr0 + Yr10)",
+          "amount": 0.0,
+          "unit": "kilowatt hour capacity",
+          "uncertainty_type": 2,
+          "scale": 0.2624
+        },
+        {
+          "type": "technosphere",
+          "name": "treatment of Venturi scrubber wastewater",
+          "amount": 0.0009246,
+          "unit": "cubic meter",
+          "uncertainty_type": 2,
+          "scale": 0.3365
+        },
+        {
+          "type": "technosphere",
+          "name": "lubricating oil, synthetic",
+          "amount": 0.0005263,
+          "unit": "liter",
+          "uncertainty_type": 2,
+          "scale": 0.1823
+        },
+        {
+          "type": "biosphere",
+          "name": "Carbon dioxide, fossil",
+          "compartment": [
+            "air"
+          ],
+          "amount": 0.205309,
+          "unit": "kilogram"
+        },
+        {
+          "type": "biosphere",
+          "name": "Nitrogen oxides",
+          "compartment": [
+            "air"
+          ],
+          "amount": 0.004461,
+          "unit": "kilogram"
+        }
+      ]
+    },
+    "E2_CHP_BESS": {
+      "name": "E2: CHP + 150 kWh LFP BESS",
+      "location": "CO-ZNI",
+      "reference_product": "electricity, off-grid ZNI AC bus",
+      "unit": "kilowatt hour",
+      "exchanges": [
+        {
+          "type": "production",
+          "name": "electricity, off-grid ZNI AC bus",
+          "amount": 1.0,
+          "unit": "kilowatt hour"
+        },
+        {
+          "type": "technosphere",
+          "name": "market for diesel (inland barge ZNI)",
+          "amount": 0.0061877,
+          "unit": "liter",
+          "uncertainty_type": 2,
+          "loc": 0.0,
+          "scale": 0.1398
+        },
+        {
+          "type": "technosphere",
+          "name": "gasifier-ICE capital goods (steel 304/310S)",
+          "amount": 0.0023518,
+          "unit": "kilogram",
+          "uncertainty_type": 2,
+          "scale": 0.2469
+        },
+        {
+          "type": "technosphere",
+          "name": "battery cell, Li-ion, LFP (Yr0 + Yr10)",
+          "amount": 5.69e-05,
+          "unit": "kilowatt hour capacity",
+          "uncertainty_type": 2,
+          "scale": 0.2624
+        },
+        {
+          "type": "technosphere",
+          "name": "treatment of Venturi scrubber wastewater",
+          "amount": 0.001266,
+          "unit": "cubic meter",
+          "uncertainty_type": 2,
+          "scale": 0.3365
+        },
+        {
+          "type": "technosphere",
+          "name": "lubricating oil, synthetic",
+          "amount": 0.0005178,
+          "unit": "liter",
+          "uncertainty_type": 2,
+          "scale": 0.1823
+        },
+        {
+          "type": "biosphere",
+          "name": "Carbon dioxide, fossil",
+          "compartment": [
+            "air"
+          ],
+          "amount": 0.016583,
+          "unit": "kilogram"
+        },
+        {
+          "type": "biosphere",
+          "name": "Nitrogen oxides",
+          "compartment": [
+            "air"
+          ],
+          "amount": 0.002934,
+          "unit": "kilogram"
+        }
+      ]
+    }
+  }
+}

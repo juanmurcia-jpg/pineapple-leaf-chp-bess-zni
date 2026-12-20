@@ -1,0 +1,419 @@
+{
+  "bess_pareto_sweep": [
+    {
+      "bess_kWh": 0,
+      "bess_capex_kUSD": 0.0,
+      "autonomy_pct": 73.08,
+      "diesel_L_yr": 26970.0,
+      "co2_avoid_t_yr": 196.2,
+      "s502_pres_pct": 99.8,
+      "chp_starts_yr": 307.0,
+      "NPV_0FAZNI_kUSD": 115.01,
+      "NPV_30FAZNI_kUSD": 176.99,
+      "LCOE_0FAZNI_USD": 0.34,
+      "LCOE_30FAZNI_USD": 0.295,
+      "IRR_0FAZNI_pct": 22.05,
+      "IRR_30FAZNI_pct": 29.16,
+      "DPB_30FAZNI_yr": 5.0
+    },
+    {
+      "bess_kWh": 25,
+      "bess_capex_kUSD": 11.56,
+      "autonomy_pct": 77.14,
+      "diesel_L_yr": 22904.0,
+      "co2_avoid_t_yr": 207.1,
+      "s502_pres_pct": 99.8,
+      "chp_starts_yr": 393.0,
+      "NPV_0FAZNI_kUSD": 120.82,
+      "NPV_30FAZNI_kUSD": 185.18,
+      "LCOE_0FAZNI_USD": 0.334,
+      "LCOE_30FAZNI_USD": 0.287,
+      "IRR_0FAZNI_pct": 22.24,
+      "IRR_30FAZNI_pct": 29.53,
+      "DPB_30FAZNI_yr": 4.82
+    },
+    {
+      "bess_kWh": 50,
+      "bess_capex_kUSD": 21.58,
+      "autonomy_pct": 78.19,
+      "diesel_L_yr": 21845.0,
+      "co2_avoid_t_yr": 209.9,
+      "s502_pres_pct": 99.8,
+      "chp_starts_yr": 319.0,
+      "NPV_0FAZNI_kUSD": 118.77,
+      "NPV_30FAZNI_kUSD": 185.06,
+      "LCOE_0FAZNI_USD": 0.335,
+      "LCOE_30FAZNI_USD": 0.286,
+      "IRR_0FAZNI_pct": 21.92,
+      "IRR_30FAZNI_pct": 29.11,
+      "DPB_30FAZNI_yr": 4.93
+    },
+    {
+      "bess_kWh": 75,
+      "bess_capex_kUSD": 31.08,
+      "autonomy_pct": 85.93,
+      "diesel_L_yr": 14094.0,
+      "co2_avoid_t_yr": 230.7,
+      "s502_pres_pct": 96.7,
+      "chp_starts_yr": 515.0,
+      "NPV_0FAZNI_kUSD": 156.7,
+      "NPV_30FAZNI_kUSD": 225.57,
+      "LCOE_0FAZNI_USD": 0.307,
+      "LCOE_30FAZNI_USD": 0.257,
+      "IRR_0FAZNI_pct": 23.71,
+      "IRR_30FAZNI_pct": 31.49,
+      "DPB_30FAZNI_yr": 4.41
+    },
+    {
+      "bess_kWh": 100,
+      "bess_capex_kUSD": 40.27,
+      "autonomy_pct": 95.1,
+      "diesel_L_yr": 4909.0,
+      "co2_avoid_t_yr": 255.3,
+      "s502_pres_pct": 91.0,
+      "chp_starts_yr": 835.0,
+      "NPV_0FAZNI_kUSD": 203.37,
+      "NPV_30FAZNI_kUSD": 275.08,
+      "LCOE_0FAZNI_USD": 0.272,
+      "LCOE_30FAZNI_USD": 0.221,
+      "IRR_0FAZNI_pct": 25.79,
+      "IRR_30FAZNI_pct": 34.33,
+      "DPB_30FAZNI_yr": 3.9
+    },
+    {
+      "bess_kWh": 125,
+      "bess_capex_kUSD": 49.22,
+      "autonomy_pct": 96.61,
+      "diesel_L_yr": 3395.0,
+      "co2_avoid_t_yr": 259.4,
+      "s502_pres_pct": 90.1,
+      "chp_starts_yr": 769.0,
+      "NPV_0FAZNI_kUSD": 204.89,
+      "NPV_30FAZNI_kUSD": 278.39,
+      "LCOE_0FAZNI_USD": 0.271,
+      "LCOE_30FAZNI_USD": 0.218,
+      "IRR_0FAZNI_pct": 25.61,
+      "IRR_30FAZNI_pct": 34.09,
+      "DPB_30FAZNI_yr": 3.93
+    },
+    {
+      "bess_kWh": 150,
+      "bess_capex_kUSD": 58.0,
+      "autonomy_pct": 97.8,
+      "diesel_L_yr": 2201.0,
+      "co2_avoid_t_yr": 262.6,
+      "s502_pres_pct": 89.5,
+      "chp_starts_yr": 703.0,
+      "NPV_0FAZNI_kUSD": 204.67,
+      "NPV_30FAZNI_kUSD": 279.86,
+      "LCOE_0FAZNI_USD": 0.27,
+      "LCOE_30FAZNI_USD": 0.217,
+      "IRR_0FAZNI_pct": 25.36,
+      "IRR_30FAZNI_pct": 33.75,
+      "DPB_30FAZNI_yr": 3.99
+    },
+    {
+      "bess_kWh": 175,
+      "bess_capex_kUSD": 66.63,
+      "autonomy_pct": 98.41,
+      "diesel_L_yr": 1597.0,
+      "co2_avoid_t_yr": 264.2,
+      "s502_pres_pct": 89.3,
+      "chp_starts_yr": 610.0,
+      "NPV_0FAZNI_kUSD": 201.11,
+      "NPV_30FAZNI_kUSD": 277.9,
+      "LCOE_0FAZNI_USD": 0.273,
+      "LCOE_30FAZNI_USD": 0.218,
+      "IRR_0FAZNI_pct": 24.98,
+      "IRR_30FAZNI_pct": 33.22,
+      "DPB_30FAZNI_yr": 4.08
+    },
+    {
+      "bess_kWh": 200,
+      "bess_capex_kUSD": 75.14,
+      "autonomy_pct": 98.67,
+      "diesel_L_yr": 1335.0,
+      "co2_avoid_t_yr": 264.9,
+      "s502_pres_pct": 89.6,
+      "chp_starts_yr": 548.0,
+      "NPV_0FAZNI_kUSD": 195.61,
+      "NPV_30FAZNI_kUSD": 273.83,
+      "LCOE_0FAZNI_USD": 0.277,
+      "LCOE_30FAZNI_USD": 0.22,
+      "IRR_0FAZNI_pct": 24.53,
+      "IRR_30FAZNI_pct": 32.59,
+      "DPB_30FAZNI_yr": 4.2
+    },
+    {
+      "bess_kWh": 250,
+      "bess_capex_kUSD": 91.85,
+      "autonomy_pct": 98.35,
+      "diesel_L_yr": 1648.0,
+      "co2_avoid_t_yr": 264.1,
+      "s502_pres_pct": 90.7,
+      "chp_starts_yr": 454.0,
+      "NPV_0FAZNI_kUSD": 179.9,
+      "NPV_30FAZNI_kUSD": 260.82,
+      "LCOE_0FAZNI_USD": 0.288,
+      "LCOE_30FAZNI_USD": 0.229,
+      "IRR_0FAZNI_pct": 23.48,
+      "IRR_30FAZNI_pct": 31.14,
+      "DPB_30FAZNI_yr": 4.49
+    },
+    {
+      "bess_kWh": 300,
+      "bess_capex_kUSD": 108.23,
+      "autonomy_pct": 98.52,
+      "diesel_L_yr": 1488.0,
+      "co2_avoid_t_yr": 264.5,
+      "s502_pres_pct": 91.3,
+      "chp_starts_yr": 430.0,
+      "NPV_0FAZNI_kUSD": 167.28,
+      "NPV_30FAZNI_kUSD": 251.06,
+      "LCOE_0FAZNI_USD": 0.296,
+      "LCOE_30FAZNI_USD": 0.235,
+      "IRR_0FAZNI_pct": 22.64,
+      "IRR_30FAZNI_pct": 30.01,
+      "DPB_30FAZNI_yr": 4.74
+    }
+  ],
+  "best_bess_npv0": {
+    "bess_kWh": 125,
+    "bess_capex_kUSD": 49.22,
+    "autonomy_pct": 96.61,
+    "diesel_L_yr": 3395.0,
+    "co2_avoid_t_yr": 259.4,
+    "s502_pres_pct": 90.1,
+    "chp_starts_yr": 769.0,
+    "NPV_0FAZNI_kUSD": 204.89,
+    "NPV_30FAZNI_kUSD": 278.39,
+    "LCOE_0FAZNI_USD": 0.271,
+    "LCOE_30FAZNI_USD": 0.218,
+    "IRR_0FAZNI_pct": 25.61,
+    "IRR_30FAZNI_pct": 34.09,
+    "DPB_30FAZNI_yr": 3.93
+  },
+  "best_bess_npv30": {
+    "bess_kWh": 150,
+    "bess_capex_kUSD": 58.0,
+    "autonomy_pct": 97.8,
+    "diesel_L_yr": 2201.0,
+    "co2_avoid_t_yr": 262.6,
+    "s502_pres_pct": 89.5,
+    "chp_starts_yr": 703.0,
+    "NPV_0FAZNI_kUSD": 204.67,
+    "NPV_30FAZNI_kUSD": 279.86,
+    "LCOE_0FAZNI_USD": 0.27,
+    "LCOE_30FAZNI_USD": 0.217,
+    "IRR_0FAZNI_pct": 25.36,
+    "IRR_30FAZNI_pct": 33.75,
+    "DPB_30FAZNI_yr": 3.99
+  },
+  "turndown_matrix": {
+    "30pct": [
+      {
+        "bess_kWh": 0,
+        "autonomy_pct": 75.38,
+        "NPV_30FAZNI_kUSD": 190.75,
+        "LCOE_30FAZNI_USD": 0.285
+      },
+      {
+        "bess_kWh": 75,
+        "autonomy_pct": 93.2,
+        "NPV_30FAZNI_kUSD": 269.64,
+        "LCOE_30FAZNI_USD": 0.225
+      },
+      {
+        "bess_kWh": 150,
+        "autonomy_pct": 97.87,
+        "NPV_30FAZNI_kUSD": 280.27,
+        "LCOE_30FAZNI_USD": 0.216
+      },
+      {
+        "bess_kWh": 225,
+        "autonomy_pct": 98.54,
+        "NPV_30FAZNI_kUSD": 267.47,
+        "LCOE_30FAZNI_USD": 0.225
+      }
+    ],
+    "35pct": [
+      {
+        "bess_kWh": 0,
+        "autonomy_pct": 73.08,
+        "NPV_30FAZNI_kUSD": 176.99,
+        "LCOE_30FAZNI_USD": 0.295
+      },
+      {
+        "bess_kWh": 75,
+        "autonomy_pct": 85.93,
+        "NPV_30FAZNI_kUSD": 225.57,
+        "LCOE_30FAZNI_USD": 0.257
+      },
+      {
+        "bess_kWh": 150,
+        "autonomy_pct": 97.8,
+        "NPV_30FAZNI_kUSD": 279.86,
+        "LCOE_30FAZNI_USD": 0.217
+      },
+      {
+        "bess_kWh": 225,
+        "autonomy_pct": 98.43,
+        "NPV_30FAZNI_kUSD": 266.8,
+        "LCOE_30FAZNI_USD": 0.225
+      }
+    ],
+    "40pct": [
+      {
+        "bess_kWh": 0,
+        "autonomy_pct": 67.79,
+        "NPV_30FAZNI_kUSD": 145.76,
+        "LCOE_30FAZNI_USD": 0.318
+      },
+      {
+        "bess_kWh": 75,
+        "autonomy_pct": 76.95,
+        "NPV_30FAZNI_kUSD": 171.66,
+        "LCOE_30FAZNI_USD": 0.296
+      },
+      {
+        "bess_kWh": 150,
+        "autonomy_pct": 96.27,
+        "NPV_30FAZNI_kUSD": 270.65,
+        "LCOE_30FAZNI_USD": 0.223
+      },
+      {
+        "bess_kWh": 225,
+        "autonomy_pct": 98.7,
+        "NPV_30FAZNI_kUSD": 268.48,
+        "LCOE_30FAZNI_USD": 0.224
+      }
+    ],
+    "45pct": [
+      {
+        "bess_kWh": 0,
+        "autonomy_pct": 63.72,
+        "NPV_30FAZNI_kUSD": 121.73,
+        "LCOE_30FAZNI_USD": 0.336
+      },
+      {
+        "bess_kWh": 75,
+        "autonomy_pct": 74.16,
+        "NPV_30FAZNI_kUSD": 155.3,
+        "LCOE_30FAZNI_USD": 0.308
+      },
+      {
+        "bess_kWh": 150,
+        "autonomy_pct": 95.5,
+        "NPV_30FAZNI_kUSD": 265.93,
+        "LCOE_30FAZNI_USD": 0.227
+      },
+      {
+        "bess_kWh": 225,
+        "autonomy_pct": 98.45,
+        "NPV_30FAZNI_kUSD": 266.94,
+        "LCOE_30FAZNI_USD": 0.225
+      }
+    ]
+  },
+  "silo_sizing_sweep": [
+    {
+      "silo_t_MS": 1.0,
+      "silo_capex_kUSD": 4.61,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 5243.5,
+      "silo_min_rain5d_t": 0.16,
+      "aut_rain5d_pct": 41.01
+    },
+    {
+      "silo_t_MS": 2.0,
+      "silo_capex_kUSD": 7.08,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 5222.0,
+      "silo_min_rain5d_t": 0.15,
+      "aut_rain5d_pct": 41.29
+    },
+    {
+      "silo_t_MS": 3.0,
+      "silo_capex_kUSD": 9.11,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 5206.2,
+      "silo_min_rain5d_t": 0.18,
+      "aut_rain5d_pct": 41.56
+    },
+    {
+      "silo_t_MS": 4.0,
+      "silo_capex_kUSD": 10.89,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 5189.3,
+      "silo_min_rain5d_t": 0.18,
+      "aut_rain5d_pct": 41.85
+    },
+    {
+      "silo_t_MS": 5.0,
+      "silo_capex_kUSD": 12.5,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 5170.4,
+      "silo_min_rain5d_t": 0.16,
+      "aut_rain5d_pct": 42.14
+    },
+    {
+      "silo_t_MS": 6.0,
+      "silo_capex_kUSD": 14.0,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 0.0,
+      "silo_min_rain5d_t": 0.43,
+      "aut_rain5d_pct": 97.8
+    },
+    {
+      "silo_t_MS": 8.0,
+      "silo_capex_kUSD": 16.73,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 0.0,
+      "silo_min_rain5d_t": 2.03,
+      "aut_rain5d_pct": 97.8
+    },
+    {
+      "silo_t_MS": 10.0,
+      "silo_capex_kUSD": 19.22,
+      "stockout_norm_h": 0.0,
+      "stockout_rain5d_h": 0.0,
+      "silo_min_rain5d_t": 3.63,
+      "aut_rain5d_pct": 97.8
+    }
+  ],
+  "gasifier_config_comparison": [
+    {
+      "config": "#1 Air 25 °C",
+      "chp_capex_kUSD": 298.0,
+      "spec_bm": 0.745,
+      "autonomy_pct": 97.8,
+      "bm_t_yr": 290.8,
+      "s502_pres_pct": 87.5,
+      "q_surplus_MWh_yr": 59.9,
+      "NPV_30FAZNI_kUSD": 289.76,
+      "LCOE_30FAZNI_USD": 0.21
+    },
+    {
+      "config": "#2 Air 400 °C",
+      "chp_capex_kUSD": 310.0,
+      "spec_bm": 0.719,
+      "autonomy_pct": 97.8,
+      "bm_t_yr": 280.7,
+      "s502_pres_pct": 89.5,
+      "q_surplus_MWh_yr": 37.8,
+      "NPV_30FAZNI_kUSD": 279.86,
+      "LCOE_30FAZNI_USD": 0.217
+    },
+    {
+      "config": "#3 Air+Steam 400 °C",
+      "chp_capex_kUSD": 326.0,
+      "spec_bm": 0.72,
+      "autonomy_pct": 97.8,
+      "bm_t_yr": 281.1,
+      "s502_pres_pct": 89.4,
+      "q_surplus_MWh_yr": 29.6,
+      "NPV_30FAZNI_kUSD": 266.46,
+      "LCOE_30FAZNI_USD": 0.226
+    }
+  ]
+}

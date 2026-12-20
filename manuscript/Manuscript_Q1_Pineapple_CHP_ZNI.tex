@@ -1,0 +1,554 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage[margin=2.2cm]{geometry}
+\journal{Energy Conversion and Management}
+
+\begin{document}
+\begin{frontmatter}
+\title{Thermochemical Modeling, Hourly Stochastic Dispatch, and Techno-Economic Optimization of an Off-Grid Pineapple-Leaf Downdraft Gasification--ICE CHP System with Battery Storage for Non-Interconnected Zones}
+\author[inst1]{[Author 1 Name]\corref{cor1}}
+\cortext[cor1]{Corresponding author. E-mail: [corresponding.author@university.edu]}
+\author[inst1]{[Author 2 Name]}
+\author[inst2]{[Author 3 Name]}
+\affiliation[inst1]{organization={[Department of Chemical / Process Engineering, University Name]}, city={[City]}, country={Colombia}}
+\affiliation[inst2]{organization={[Co-author Affiliation]}, city={[City]}, country={Colombia}}
+
+\begin{abstract}
+Agro-industrial processing facilities in off-grid Non-Interconnected Zones (ZNI) face severe diesel dependency (\$0.337--\$0.436/kWh) while simultaneously discarding high-moisture lignocellulosic residues. This study develops an experimentally grounded multiscale modeling, hourly stochastic dispatch, and multi-objective optimization framework for a 115 kWe downdraft gasification--internal combustion engine (ICE) combined heat and power (CHP) plant fueled by pineapple (Ananas comosus) leaves and coupled to a LiFePO$_4$ battery energy storage system (BESS) and waste-heat pre-dryer. Air-atmosphere thermogravimetric analysis (TGA/DTG/DTA, 10 $^\circ$C/min to 900 $^\circ$C) reveals a dry-basis ash content of 4.50\%---39.0\% lower than published crown benchmarks---reducing the alkali slagging index by 43.5\% (to 0.963 kg K$_2$O/GJ), while a 0.91\% carbonate decomposition drop above 800 $^\circ$C empirically anchors an anti-slagging reduction ceiling of $\le$ 880 $^\circ$C. Coats--Redfern kinetics yield stage-I devolatilization activation energy of 80.05 kJ/mol (n = 1, $R^2$ = 0.9971) with 92.3\% organic mass loss completed by 450 $^\circ$C. Across three validated thermochemical models, air-preheated gasification (400 $^\circ$C) produces 7.23 MJ/Nm$^3$ dry syngas at 84.74\% cold gas efficiency and 69.96\% overall CHP efficiency (0.719 kg DM/kWh), closing 65\%$\rightarrow$12\% wb mechanical-pressed pre-drying internally with a +21.1 kWth thermal surplus. Coupling the CHP plant to a 50-year stochastic discrete-event biorefinery load simulator (438,000 h/scenario) reveals two critical design findings: (i) pairing a Pareto-optimal 150 kWh BESS bridges overnight low-load turn-down limits (< 40.3 kWe), lifting annual renewable autonomy from 73.12\% to 97.83\% (-97.8\% diesel, 262.7 t CO$_2$e/yr avoided) while preserving 89.5\% of pressed cake for animal feed; and (ii) sizing the dry buffer silo at $\ge$ 6.0 t DM eliminates a self-locking rainy-season pre-drying thermal deadlock observed for silos $\le$ 5.0 t DM. Under a 15-year after-tax discounted cash flow model incorporating Colombian renewable incentives (Law 1715/2099 plus a 30\% FAZNI capital grant) and 10,000-run Monte Carlo risk analysis, the optimal hybrid architecture cuts LCOE by 50.2\% (to \$0.217/kWh), achieves +\$280.0k NPV, 33.8\% IRR, 3.99-year discounted payback, -\$182.3/t CO$_2$e marginal abatement cost, and 100.0\% financial viability.
+\end{abstract}
+
+\begin{highlights}
+\item Experimental air-TGA shows 4.50\% db leaf ash (-39\% vs. lit.) and 880 C slag cap.
+\item Coupled 115 kWe CHP waste heat closes 65\%$\rightarrow$12\% pre-drying with +21.1 kWth surplus.
+\item Pareto-optimal 150 kWh LFP BESS lifts off-grid autonomy from 73.1\% to 97.8\%.
+\item Dry silo $\ge$ 6.0 t DM prevents rainy-season pre-drying thermal deadlock (0 h out).
+\item Law 1715 + 30\% FAZNI cuts LCOE by 50\% (\$0.217/kWh) with 100\% Monte Carlo NPV>0.
+\end{highlights}
+
+\begin{graphicalabstract}
+\includegraphics[width=\textwidth]{paper_graphical_abstract_en.png}
+\end{graphicalabstract}
+
+\begin{keyword}
+Biomass gasification \sep Pineapple leaf residues \sep Combined heat and power (CHP) \sep Battery energy storage system (BESS) \sep Discrete-event simulation \sep Non-Interconnected Zones (ZNI)
+\end{keyword}
+\end{frontmatter}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Nomenclature and Abbreviations.}
+\label{tab:nomenclature}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Symbol} & \textbf{Description (Units)} & \textbf{Acronym} & \textbf{Definition} \\
+\midrule
+A & Pre-exponential factor (min^-1) & BESS & Battery Energy Storage System \\
+AI & Alkali slagging index (kg K$_2$O/GJ) & CAPEX & Capital Expenditure (USD) \\
+CGE & Cold gas efficiency (\%) & CHP & Combined Heat and Power \\
+D\_i & Ignition reactivity index (\% min^-1 $^\circ$C^-3) & CRN & Common Random Numbers \\
+E\_a & Apparent activation energy (kJ/mol) & DES & Discrete-Event Simulation \\
+E\_BESS & Nominal BESS energy capacity (kWh) & DM / db & Dry Matter / Dry Basis \\
+ER & Equivalence ratio (-) & DPB & Discounted Payback Period (yr) \\
+f\_min & Minimum gasifier turn-down fraction (-) & DTG / DTA & Derivative TG / Differential Thermal Analysis \\
+FCI & Fixed Capital Investment (USD) & FAZNI & Financial Support Fund for ZNI (Colombia) \\
+HHV, LHV & Higher / Lower heating value (MJ/kg or MJ/Nm$^3$) & FCI & Fixed Capital Investment \\
+K\_13, K\_14 & Methane formation \& WGS equilibrium constants & ICE & Internal Combustion Engine \\
+M\_silo & Dry biomass buffer silo capacity (t DM) & IRR & Internal Rate of Return (\%) \\
+Q\_DH & Net recoverable CHP waste heat (kWth) & LCOE & Levelized Cost of Electricity (USD/kWh) \\
+Q\_dry & Coupled pre-drying thermal demand (kWth) & LFP & Lithium Iron Phosphate (LiFePO$_4$) \\
+R & Universal gas constant (8.314 J mol^-1 K^-1) & MAC & Marginal Abatement Cost (USD/t CO$_2$e) \\
+S & Comprehensive combustibility index & NPV & Net Present Value (USD) \\
+SOC & Battery state of charge (kWh) & PFD & Process Flow Diagram \\
+T\_i, T\_f & Ignition onset / burnout temperature ($^\circ$C) & TEA & Techno-Economic Assessment \\
+W\_e & Net electrical power output (kWe) & TGA & Thermogravimetric Analysis \\
+$\alpha$, $\beta$ & Conversion degree (-) / heating rate ($^\circ$C/min) & TS / wb & Total Solids / Wet Basis \\
+eta\_e, eta\_CHP & Electrical / overall CHP efficiency (\%) & WACC & Weighted Average Cost of Capital (\%) \\
+Delta T\_1/2 & Half-width of main DTG peak ($^\circ$C) & ZNI & Non-Interconnected Zones (Colombia) \\
+C* & TOPSIS closeness coefficient (-) & AHP / TOPSIS & Analytic Hierarchy Process / Order Preference by Similarity \\
+CR & AHP pairwise consistency ratio (< 0.05) & ATS / SCADA & Automatic Transfer Switch / Supervisory Control \\
+FC/VM & Fixed-carbon-to-volatile-matter mass ratio (-) & GWP100 / FRS & Global Warming Potential / Fossil Resource Scarcity \\
+HHV\_s & Dry syngas higher heating value (MJ/Nm$^3$) & MRS / PMFP & Mineral Resource Scarcity / Particulate Matter Formation \\
+VOLL & Value of Lost Load (USD/kWh) & SHAP / SIN & SHapley Additive exPlanations / National Interconnected Grid \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Introduction}
+\subsection{Off-grid industrial energy poverty and agricultural residue valorization}
+Across tropical developing economies, rural agro-industrial clusters located in Non-Interconnected Zones (ZNI) remain structurally constrained by unreliable, diesel-dominated electricity supply \cite{IPSE2023,UPME2022}. In Colombia, ZNI territories encompass approximately 51\% of the national landmass---including high-rainfall agricultural frontiers such as Bajo Atrato (Chocó)---where electricity generation relies on imported diesel gensets for over 85\% of dispatched energy \cite{IPSE2023,GomezNavarro2020}. Fluvial fuel logistics, evaporative losses, and low part-load generator efficiency elevate effective industrial tariffs to \$0.337--\$0.436/kWh (1,400--1,810 COP/kWh), undermining rural value-added manufacturing while generating acute Scope-1 greenhouse gas (GHG) emissions (0.764 kg CO$_2$e/kWh) \cite{IPSE2023,UPME2022}. Crucially, lifecycle studies of Colombian agro-residue gasification \cite{GarciaFreites2020_BB} demonstrate that displacing Colombia's hydro-dominated national grid (SIN) can inadvertently increase GHG emissions (+68\%), making off-grid diesel-dependent ZNI corridors the highest-leverage environmental target for decentralized bioenergy.
+
+Paradoxically, these same tropical regions generate abundant lignocellulosic crop residues---contributing to Colombia's estimated 744 PJ/yr theoretical biomass potential (53\% from agricultural residues) \cite{GarciaFreites2020_BCB}---that are routinely left to decompose in-field or burned openly. Global pineapple (Ananas comosus) cultivation exceeds 29 million tonnes per year \cite{FAOSTAT2024}, yielding 25--40 tonnes of fresh post-harvest leaves and crowns per hectare alongside fruit-processing press cake \cite{Braga2015,Mansor2018}. Converting these residues into dispatchable combined heat and power (CHP) via small-scale (50--200 kWe) downdraft fixed-bed gasification coupled to an internal combustion engine (ICE) offers a commercially mature pathway for off-grid rural decarbonization \cite{Basu2018,Martinez2012,Situmorang2020,Patuzzi2021,GarciaFreites2020_BCB,CardonaGiraldo2025}. Unlike intermittent solar photovoltaic arrays---which suffer 25--40\% seasonal irradiance drops in humid equatorial cloud-forest zones such as Chocó---biomass gasification provides firm, on-demand synchronous power and high-grade recoverable exhaust heat \cite{Vakalis2016,Patuzzi2021,Mazzola2016}.
+
+\subsection{Technical barriers and research gaps in pineapple-leaf CHP systems}
+Despite extensive literature on woody biomass gasification \cite{Martinez2012,Situmorang2020,Patuzzi2021} and recent Colombian agro-residue assessments such as coffee-stem downdraft CHP \cite{GarciaFreites2020_BCB}, deploying herbaceous pineapple leaves in humid ZNI environments faces four coupled engineering bottlenecks that are rarely resolved simultaneously in prior studies:
+
+(1) High-moisture pre-drying and alkali slagging risks: Whereas Andean woody residues such as coffee stems can rely on passive open-air sun-drying to 10--15\% wet-basis (wb) moisture \cite{GarciaFreites2020_BCB}, fresh pineapple foliage in equatorial rain-forest zones (> 85\% relative humidity) enters processing facilities at 73--82\% wb moisture, while stable downdraft gasification requires feedstock moisture $\le$ 12--15\% wb to maintain throat oxidation temperatures and limit tar formation \cite{Basu2018,Zainal2001,Mendiburu2014}. Moreover, published proximate analyses of pineapple crowns report high mineral ash (7.38\% db) enriched in potassium and calcium \cite{Braga2015,Mansor2018}, raising slagging and bed agglomeration risks above 880--900 $^\circ$C \cite{Vassilev2013,Miles1996}. Experimental air-atmosphere thermogravimetric characterization (TGA/DTG/DTA) directly linked to kinetic parameters and reactor temperature ceilings remains scarce for regional pineapple-leaf feedstocks.
+
+(2) Steady-state thermochemical decoupling from dynamic plant loads: Classical thermodynamic models---whether Gibbs free energy minimization \cite{Baratieri2008,Pellegrini2007,M1_SilvaLora2016}, stoichiometric equilibrium \cite{Zainal2001,Jarungthammachote2007,Mendiburu2014,Azzone2012,M2_Melgar2007,M2_Stoich2015}, or integrated gasifier--ICE heat recovery balances \cite{Gagliano2017,M3_Bazooyar2022}---evaluate nominal full-load operating points. In real batch-operated agro-industrial plants (e.g., juice extraction, fermentation, pasteurization, and refrigeration), electrical demand swings sharply between daytime batch peaks (95--110 kWe) and overnight refrigeration baselines (10--25 kWe). Because fixed-bed downdraft gasifiers cannot operate stably below a 35--40\% turn-down floor (40.3 kWe for a 115 kWe unit) due to tar condensation and hearth quenching \cite{Martinez2012,Situmorang2020,Dasappa2011}, steady-state models systematically overestimate off-grid renewable autonomy by 20--30 percentage points.
+
+(3) Unmodeled dynamic coupling between biomass storage, waste-heat pre-drying, and battery storage: While hybrid microgrid studies frequently pair gasifiers with batteries \cite{Mazzola2016,Bhatt2016}, they typically treat dry biomass supply as an unconstrained exogenous stream. In a thermally self-sufficient CHP plant where gasifier-ICE waste heat powers the biomass pre-dryer, prolonged rainy-season harvest interruptions can deplete the dry buffer silo below reserve, forcing a gasifier shutdown that simultaneously cuts off pre-drying heat---a nonlinear feedback failure mode termed herein 'pre-drying thermal deadlock'.
+
+(4) Simplified pre-tax financial evaluations: Existing biomass CHP techno-economic assessments (TEAs) in Latin America \cite{Arenas2019,Palatel2018} seldom integrate real after-tax corporate cash flows, emerging-market renewable fiscal statutes (such as Colombia's Law 1715/2014 and Law 2099/2021 \cite{Ley1715_2014,Ley2099_2021}), capital co-financing grants (FAZNI \cite{FAZNI2019}), scheduled major mid-life overhauls (ICE rebuilds and battery cell replacement), and joint stochastic financial risk quantification.
+
+\subsection{Objectives and original contributions}
+To bridge these four gaps, this study establishes a unified experimental-to-financial multiscale framework for an off-grid 115 kWe pineapple-leaf downdraft gasification--ICE CHP system integrated with a LiFePO$_4$ battery energy storage system (BESS) and coupled waste-heat pre-drying. The specific original contributions are fourfold:
+
+1. Experimental air-TGA/DTG/DTA characterization and kinetic parameterization of Colombian pineapple leaf (PQI-54), quantifying a 39.0\% lower dry-basis ash content (4.50\% db) relative to crown benchmarks, deriving Coats--Redfern activation energies across devolatilization and char oxidation, and establishing an empirical $\le$ 880 $^\circ$C anti-slagging ceiling based on high-temperature carbonate decomposition.
+
+2. Cross-validation of three thermochemical gasification models (modified Gibbs, corrected stoichiometric equilibrium, and integrated two-stage pyrolysis--gasification--ICE CHP) proving that mechanical dewatering to 35\% total solids (65\% wb) enables 100\% internally closed waste-heat pre-drying (+21.1 kWth net surplus), whereas raw unpressed foliage creates an unbridgeable -42.5 kWth deficit.
+
+3. Coupled 50-campaign hourly stochastic discrete-event simulation (438,000 h per scenario) and multi-objective Pareto sizing across BESS capacity (0--300 kWh), dry silo buffer (1--10 t DM), gasifier configuration (\#1--\#3), and turn-down constraints (30--45\%), uncovering both the exact 150 kWh LFP Pareto knee (97.83\% autonomy) and the critical 6.0 t DM dry silo threshold that prevents rainy-season pre-drying thermal deadlock.
+
+4. A full 15-year after-tax discounted TEA incorporating Colombian Law 1715/2099 fiscal incentives, FAZNI grants, Year-5/10 overhauls, Tornado sensitivity, break-even boundaries, and 10,000-iteration Monte Carlo risk certification, demonstrating that policy-backed pineapple-leaf CHP--BESS halves ZNI electricity costs (\$0.217/kWh) at negative carbon abatement cost (-\$182.3/t CO$_2$e).
+
+\section{System Description and Process Architecture}
+\subsection{Off-grid agro-industrial biorefinery boundary conditions}
+The host facility is a synchronized off-grid tropical pineapple biorefinery located in a Colombian ZNI region (Bajo Atrato, Chocó), operating continuously over 365 days/yr with seasonal harvest peaks (+21\% throughput during May--June) across six integrated processing sections: fruit reception and juice extraction, microfiltration, batch alcoholic fermentation, acetification, downstream thermal pasteurization/CIP, and cold-room storage. Stochastic discrete-event simulation of plant operations establishes an annual electrical demand of 351.51 $\pm$ 0.27 MWh/yr, with a 99th-percentile hourly peak load of 109.3 kWe (strictly bounded beneath a 115 kWe ZNI electrical cap) and an overnight cold-storage baseload of 15--25 kWe.
+
+Two on-site lignocellulosic streams are available for energy recovery: (i) crown and post-harvest pineapple leaves (stream S-501, 222.2 t DM/yr nominal, zero opportunity cost), and (ii) mechanically pressed fruit-extraction cake (stream S-502, 554.7 t DM/yr, 35\% total solids / 65\% wb moisture). Because pressed cake carries high local value as ruminant animal feed (~\$29/t wet basis), the dispatch hierarchy strictly prioritizes 100\% utilization of leaves (S-501) and draws pressed cake (S-502) only as a secondary make-up fuel to preserve $\ge$ 85\% of animal feed output.
+
+\subsection{Four-area CHP--BESS--Diesel process flow architecture}
+Figure 1 illustrates the complete Process Flow Diagram (PFD) and nominal full-load mass and energy stream table of the proposed 115 kWe off-grid CHP--BESS microgrid, organized into four tightly integrated process areas:
+
+\noindent$\bullet$ Area 610 (Mechanical Dewatering, Pre-Drying \& Buffer Storage): Fresh leaves (73--80\% wb) are shredded and mechanically screw-pressed alongside minor cake make-up to 65.0\% wb moisture (35\% TS; stream S-601, 236.3 kg/h wet / 82.7 kg DM/h). A rotary belt pre-dryer (G-601) evaporates 142.3 kg/h of water vapor (S-602, 85 $^\circ$C) using 129.1 kWth of recovered CHP heat, delivering 94.0 kg/h of conditioned biomass at 12.0\% wb (S-603) into a 6.0 t DM covered dry buffer silo (G-602) designed to ride through multi-day tropical rainfall interruptions.
+
+\noindent$\bullet$ Area 620 (Air-Preheated Downdraft Gasifier): Dried feedstock (S-603b, 379.1 kWth LHV input) enters an Imbert-type fixed-bed downdraft reactor (G-604) equipped with a reciprocating movable grate that caps reduction-zone temperatures at $\le$ 880 $^\circ$C to prevent K-silicate slagging. Ambient air (S-604, 71.0 Nm$^3$/h) is preheated from 25 $^\circ$C to 400 $^\circ$C in recuperator G-603 (9.9 kWth) prior to throat injection (ER = 0.213), maximizing cold gas efficiency and thermal tar cracking. Mineral ash and unconverted char (S-606, 4.92 kg/h, 4.50\% ash db) exit the bottom lock-hopper as a potassium-rich soil amendment.
+
+\noindent$\bullet$ Area 630 (Syngas Cooling \& Cleaning Train): Raw producer gas exiting at 500 $^\circ$C (S-607) passes through a high-efficiency cyclone and primary gas cooler HB1 (G-605, 500$\rightarrow$220 $^\circ$C, recovering 15.6 kWth), followed by a wet Venturi scrubber, secondary cooler HB2, and biomass-packed safety polishing filter (G-606, 220$\rightarrow$40 $^\circ$C, recovering 17.2 kWth). Clean, dry syngas (S-608, 160.0 Nm$^3$/h, 7.23 MJ/Nm$^3$, tar < 50 mg/Nm$^3$, particulates < 10 mg/Nm$^3$) meets spark-ignition ICE intake specifications \cite{Martinez2012,Ankur2021}.
+
+\noindent$\bullet$ Area 640 (Syngas ICE--CHP, LiFePO$_4$ BESS \& ZNI Bus): Clean syngas fuels a naturally aspirated, turbocharged 115 kWe producer-gas ICE generator (G-607/G-608) achieving 30.34\% net electrical efficiency and recovering 117.4 kWth from jacket water and exhaust gas. Combining ICE and cooler recovery minus air preheating yields a net thermal recovery loop Q\_DH = 150.2 kWth (S-610), which fully supplies G-601 (129.1 kWth) while exporting +21.1 kWth (+37.9 MWh\_th/yr) of clean process/CIP heat (S-611). On the electrical bus (G-609), a 150 kWh / 60 kW LiFePO$_4$ BESS (G-610) absorbs daytime surplus and supplies overnight loads below the 40.3 kWe turn-down threshold, relegating the existing 125 kWe ZNI diesel generator (G-611) strictly to rare warm-start transitions and maintenance emergencies via an automatic transfer switch (< 30 s).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig1_pfd_chp_pineapple_en.png}
+\caption{Fig. 1. Process Flow Diagram (PFD) and nominal full-load mass and energy balance (115 kWe, Config \#2 Air 400 $^\circ$C) of the off-grid pineapple-leaf downdraft gasification--ICE CHP and 150 kWh LiFePO$_4$ BESS system (Areas 610--640).}
+\label{fig:pfd}
+\end{figure}
+
+\section{Experimental Characterization and Multiscale Modeling Methodology}
+\subsection{Experimental air-TGA/DTG/DTA characterization and Coats--Redfern kinetics}
+Representative leaf samples of Colombian Ananas comosus (laboratory code PQI-54-220214) were air-dried, milled (< 500 $\mu$m), and analyzed by simultaneous thermogravimetry and differential thermal analysis (TGA/DTG/DTA) under an oxidizing dry-air atmosphere at a linear heating rate of $\beta$ = 10 $^\circ$C/min from 21.5 $^\circ$C to 900.1 $^\circ$C (15,625 recorded data points). Proximate fractions on wet and dry bases were extracted from defined thermal intervals: dehydration (21.5--150 $^\circ$C), active devolatilization (150--349.7 $^\circ$C), char oxidation (349.7--550 $^\circ$C), mineral carbonate decomposition (800--900 $^\circ$C), and final inorganic ash residue at 900 $^\circ$C. Extrapolated ignition onset temperature (T\_i) was computed strictly via the ASTM E2550 / ISO 11358 tangent intersection method \cite{ASTM_E2550}, while the peak half-width (Delta T\_1/2) and burnout temperature (T\_f) characterized devolatilization sharpness and char completion.
+
+Thermal reactivity and combustion intensity were benchmarked using the ignition index (D\_i) and comprehensive combustibility index (S) \cite{Manic2021}:
+
+\begin{equation}
+D_i = \frac{R_{\max}}{T_i \, T_p \, \Delta T_{1/2}}, \qquad S = \frac{R_{\max} \, R_{\mathrm{mean}}}{T_i^2 \, T_f}
+\end{equation}
+where R\_max and R\_mean denote the maximum and mean mass-loss rates (\%/min) and T\_p is the primary DTG peak temperature ($^\circ$C). Non-isothermal solid-state kinetics for Stage I (devolatilization, 190--335 $^\circ$C) and Stage II (char oxidation, 405--468 $^\circ$C) were parameterized via the Coats--Redfern integral approximation \cite{CoatsRedfern1964,Vyazovkin2011} for reaction orders n in {0.5, 1.0, 1.5, 2.0}:
+
+\begin{equation}
+\ln\!\left[\frac{g(\alpha)}{T^2}\right] = \ln\!\left[\frac{A R}{\beta E_a}\left(1 - \frac{2RT}{E_a}\right)\right] - \frac{E_a}{R T}
+\end{equation}
+where $\alpha$ = (m\_0 - m\_T)/(m\_0 - m\_f) is fractional conversion, g($\alpha$) = -ln(1 - $\alpha$) for n = 1, and g($\alpha$) = [1 - (1 - $\alpha$)^(1-n)]/(n - 1) for n $\neq$ 1. Ultimate composition on a dry basis was reconciled with the experimentally measured 4.50\% db ash fraction while preserving the organic C:H:O:N:S stoichiometry of pineapple foliage \cite{Braga2015,Mansor2018}, and dry higher heating value (HHV\_db) was computed via the unified Channiwala--Parikh correlation \cite{Channiwala2002}:
+
+\begin{equation}
+\mathrm{HHV}_{\mathrm{db}} = 0.3491\,C + 1.1783\,H + 0.1005\,S - 0.1034\,O - 0.0151\,N - 0.0211\,\mathrm{Ash}
+\end{equation}
+Slagging and fouling propensity was evaluated via the Miles Alkali Index \cite{Miles1996}:
+
+\begin{equation}
+\mathrm{AI} = \frac{Y_{\mathrm{ash,db}} \, Y_{\mathrm{K_2O,ash}}}{\mathrm{HHV}_{\mathrm{db}}}
+\end{equation}
+where values below 0.17 kg/GJ indicate negligible fouling, 0.17--0.34 probable fouling, and > 0.34 high fouling risk requiring strict bed temperature control (< 880 $^\circ$C) and movable-grate ash extraction \cite{Vassilev2013,Miles1996}.
+
+\subsection{Multi-model thermochemical gasification and pre-drying closure}
+To ensure robust thermodynamic predictions free from single-model bias, three complementary downdraft gasification formulations were implemented in Python/SciPy and cross-validated against their original experimental and numerical benchmarks before being recalibrated with the experimental PQI-54 pineapple-leaf feedstock:
+
+\noindent$\bullet$ Model M1 (Modified Non-Stoichiometric Gibbs Free Energy Minimization \cite{M1_Fock2000,M1_SilvaLora2016}): Minimizes total Gibbs free energy of the five-species dry syngas plus water vapor system (CO, CO$_2$, H$_2$, CH$_4$, N$_2$, H$_2$O) subject to C, H, O, N elemental balances across ER = 0.18--0.51. To eliminate classical equilibrium over-prediction of syngas quality, Fock's empirical modification (Mod I) imposes 6.4\% unconverted carbon (char + tar) and a non-equilibrium methane correction calibrated on IPT experimental trials \cite{M1_SilvaLora2016}.
+
+\noindent$\bullet$ Model M2 (Stoichiometric Equilibrium at Known Product Temperature \cite{M2_Melgar2007,M2_Stoich2015}): Solves the simultaneous atomic balance and equilibrium constants for methane formation (K\_13: C + 2H2 $\leftrightarrow$ CH$_4$) and water--gas shift (K\_14: CO + H$_2$O $\leftrightarrow$ CO$_2$ + H$_2$) across T = 527--1100 $^\circ$C. During benchmark verification against palm-kernel gasification \cite{M2_Stoich2015}, two typographical errata in the published thermodynamic property tables were identified and rectified: standard entropy S$^\circ$(O$_2$) corrected from 130.68 to 205.03 J/(mol K) and heat-capacity coefficient d(CO$_2$) sign corrected from -7.469e-9 to +7.469e-9, restoring exact agreement (< 0.5\% error) with published gas compositions.
+
+\noindent$\bullet$ Model M3 (Integrated Two-Stage Pyrolysis--Gasification--ICE CHP \& Pre-Drying Closure \cite{M3_Bazooyar2022}): Models pyrolysis at T\_pyr = 450 $^\circ$C (empirically validated by our TGA showing 92.29\% organic volatilization at 450 $^\circ$C) followed by adiabatic oxidation--reduction at 950 $^\circ$C across three reactor configurations: Config \#1 (ambient air, 25 $^\circ$C), Config \#2 (preheated air, 400 $^\circ$C), and Config \#3 (preheated air + steam, 400 $^\circ$C). Cold gas efficiency (CGE), net electrical efficiency (eta\_e), and overall CHP efficiency (eta\_CHP) are defined on an LHV basis as:
+
+\begin{equation}
+\mathrm{CGE} = \frac{\dot{V}_{\mathrm{gas}} \, \mathrm{LHV}_{\mathrm{gas}}}{\dot{m}_{\mathrm{bm}} \, \mathrm{LHV}_{\mathrm{bm}}}, \qquad \eta_e = \frac{\dot{W}_e}{\dot{m}_{\mathrm{bm}} \, \mathrm{LHV}_{\mathrm{bm}}}, \qquad \eta_{\mathrm{CHP}} = \frac{\dot{W}_e + \dot{Q}_{\mathrm{DH}}}{\dot{m}_{\mathrm{bm}} \, \mathrm{LHV}_{\mathrm{bm}}}
+\end{equation}
+Net recoverable heat Q\_DH = Q\_ICE + Q\_HB1 + Q\_HB2 - Q\_air,ph - Q\_steam is compared directly against the coupled pre-drying load Q\_dry required to reduce feedstock moisture from initial wet-basis moisture w\_0 (65.0\% mechanically pressed vs. 73.0\% raw unpressed) to target w\_f = 12.0\% wb:
+
+\begin{equation}
+\dot{Q}_{\mathrm{dry}} = \frac{\dot{m}_{\mathrm{H_2O,evap}}\,[c_{p,w}(T_{\mathrm{ev}} - T_{\mathrm{amb}}) + h_{fg}]}{\eta_{\mathrm{dryer}}}, \qquad \dot{m}_{\mathrm{H_2O,evap}} = \dot{m}_{\mathrm{bm,db}}\!\left(\frac{w_0}{1-w_0} - \frac{w_f}{1-w_f}\right)
+\end{equation}
+assuming a belt-dryer thermal efficiency of eta\_dryer = 0.80 and ambient air at 28 $^\circ$C. Self-sufficient operation requires Delta Q\_margin = Q\_DH - Q\_dry $\ge$ 0.
+
+\subsection{Coupled hourly stochastic DES and multi-objective optimization}
+Hourly plant electrical demand P\_load(t) and wet biomass arrival streams m\_leaf(t), m\_cake(t) over 8,760 h/yr were generated directly by our validated SimPy discrete-event biorefinery model across N\_rep = 50 independent Monte Carlo annual campaigns (438,000 simulated hours per scenario), capturing batch concurrency, stochastic equipment breakdowns, and the +21\% May--June harvest surge. Three off-grid power architectures were benchmarked: E0 (100\% ZNI Diesel baseline), E1 (115 kWe Stand-Alone Gasifier--ICE CHP + Diesel backup), and E2 (115 kWe CHP + LiFePO$_4$ BESS + Diesel backup).
+
+At every hourly step t = 1..8,760, the hybrid controller enforces five physical operational constraints: (i) gasifier rated cap P\_CHP(t) $\le$ 115 kWe; (ii) minimum stable turn-down floor P\_CHP(t) $\ge$ f\_min * 115 kWe (base f\_min = 0.35 $\rightarrow$ 40.3 kWe) when online; (iii) 1-hour warm-start ramp penalty upon cold restart (during which diesel or BESS carries load); (iv) stochastic unscheduled gasifier faults (Weibull MTBF = 600 h, MTTR = 4 h) plus scheduled bi-weekly filter/grate maintenance (4 h/14 d); and (v) coupled dry-silo and BESS state-of-charge (SOC) conservation:
+
+\begin{equation}
+\mathrm{SOC}(t+1) = \mathrm{SOC}(t) + \eta_{\mathrm{ch}} P_{\mathrm{ch}}(t) - \frac{P_{\mathrm{dis}}(t)}{\eta_{\mathrm{dis}}}, \qquad 0.10\,E_{\mathrm{BESS}} \le \mathrm{SOC}(t) \le 0.95\,E_{\mathrm{BESS}}
+\end{equation}
+\begin{equation}
+M_{\mathrm{silo}}(t+1) = \min\!\left(M_{\mathrm{silo,\max}},\, M_{\mathrm{silo}}(t) + \dot{m}_{\mathrm{dried}}(t) - \dot{m}_{\mathrm{cons}}(t)\right), \qquad \dot{m}_{\mathrm{dried}}(t) \le \frac{\dot{Q}_{\mathrm{DH}}(t)}{q_{\mathrm{dry,spec}}}
+\end{equation}
+where eta\_ch = eta\_dis = 0.9487 (90\% round-trip efficiency), P\_ch, P\_dis $\le$ 0.40 * E\_BESS (0.4C C-rate), and biomass drying rate m\_dried(t) is physically capped by real-time CHP waste heat Q\_DH(t) (Eq. 8). Crucially, if M\_silo(t) drops below the 0.20 t DM safety reserve, the gasifier shuts down, causing Q\_DH(t) = 0 and halting further pre-drying.
+
+Using Common Random Numbers (CRN) across 10 annual campaigns (87,600 h/design point), a systematic multi-objective sizing optimization evaluated decision vector x = [E\_BESS, M\_silo, C\_gasif, f\_min] over E\_BESS in [0, 300] kWh (11 steps), M\_silo in [1.0, 10.0] t DM (including a 5-day rainy-season harvest-interruption stress test in May), gasifier configurations \#1--\#3, and turn-down ratios f\_min in {0.30, 0.35, 0.40, 0.45}, optimizing trade-offs among annual renewable autonomy, LCOE, 15-year NPV, and zero stockout resilience.
+
+\subsection{15-year after-tax techno-economic and Monte Carlo risk model}
+Economic viability was evaluated over a 15-year operating horizon (years t = 0..15) in USD (4,150 COP/USD) using bottom-up Fixed Capital Investment (FCI) quotes benchmarked against commercial emerging-market downdraft gasifier OEMs (Ankur Scientific WBG-150 class \cite{Ankur2021}: \$310k CHP module = \$2,696/kWe installed in ZNI; \$58k for 150 kWh LFP BESS container = \$387/kWh \cite{NREL_ATB2024}; total E2 FCI = \$368k), contrasted against European turnkey OEM benchmarks (\$520k CHP \cite{IRENA2023}). Working capital equals 5\% of FCI (recovered at Year 15), nominal WACC is 15.0\% (appropriate for off-grid Colombian agro-industry), corporate income tax is 35.0\%, and local inflation is 5.3\%/yr. Major lifecycle reinvestments are explicitly budgeted: ICE top-end overhauls in Years 5 and 10 (\$14k each) and LiFePO$_4$ battery cell pack replacement in Year 10 (\$22k).
+
+Colombian non-conventional renewable energy incentives under Law 1715/2014 and Law 2099/2021 \cite{Ley1715_2014,Ley2099_2021} are modeled strictly according to statutory tax mechanics: (i) full VAT (19\%) and import-tariff exemption on qualifying equipment (reducing gross capital outflow by ~\$69.9k for E2), (ii) accelerated 3-year straight-line depreciation (33.3\%/yr vs. 10-year standard), and (iii) special 50\% income-tax deduction on total renewable FCI amortized over 5 years (capped at 50\% of taxable savings). Capital co-financing via FAZNI \cite{FAZNI2019} is evaluated at 0\% (pure private financing) and 30\% non-reimbursable grant (revising net E2 FCI from \$368.0k to \$257.6k). Financial indicators include after-tax NPV, IRR, Discounted Payback Period (DPB), Benefit--Cost ratio (B/C), pre-tax LCOE, and Marginal Abatement Cost (MAC):
+
+\begin{equation}
+\mathrm{LCOE} = \frac{\mathrm{FCI}_{\mathrm{net}} + \sum_{t=1}^{15} (\mathrm{OPEX}_t + \mathrm{Fuel}_t + \mathrm{Reinv}_t)(1+r)^{-t}}{\sum_{t=1}^{15} E_{\mathrm{plant},t}(1+r)^{-t}}
+\end{equation}
+\begin{equation}
+\mathrm{MAC} = \frac{-\mathrm{NPV}_{\mathrm{CHP}}}{\sum_{t=1}^{15} \Delta \mathrm{CO_2e}_t (1+r)^{-t}}
+\end{equation}
+where negative MAC values signify net wealth creation per tonne of CO$_2$e abated. Parametric robustness was assessed via $\pm$25\% Tornado sensitivity across seven drivers, break-even surface mapping, and a 10,000-iteration Monte Carlo risk simulation perturbing diesel tariff ($\pm$15\% triangular), CHP CAPEX (-10\%/+25\%), exchange rate (3,600--4,700 COP/USD), WACC (12--18\%), OPEX ($\pm$20\%), and stochastic DES autonomy.
+
+\section{Results and Discussion}
+\subsection{Experimental air-TGA/DTG/DTA kinetics and ash mitigation}
+Figure 2 presents the experimental air-atmosphere TGA/DTG/DTA thermograms, Coats--Redfern kinetic regressions, and proximate benchmark comparison for Colombian pineapple leaf (PQI-54), while Table 1 compiles the reconciled feedstock properties against literature pineapple fractions and woody benchmarks. Thermal decomposition proceeds through four clearly resolved regimes:
+
+1. Dehydration (21.5--150 $^\circ$C): Mass loss reaches 9.15\% wb at 105 $^\circ$C and 10.47\% wb at 150 $^\circ$C, accompanied by a weak endothermic DTA trough at 49.1 $^\circ$C and a DTG peak at 58.7 $^\circ$C (-1.79\%/min), confirming hygroscopic moisture release from fibrous leaf parenchyma.
+
+2. Active Devolatilization (150--349.7 $^\circ$C): Hemicellulose and cellulose breakdown accounts for 57.61\% wb (64.35\% db) mass loss, initiating sharply at the ASTM tangent onset temperature T\_i = 228.73 $^\circ$C and peaking at T\_p1 = 269.87 $^\circ$C (DTG\_1 = -7.645\%/min, half-width Delta T\_1/2 = 52.62 $^\circ$C) with a pronounced exothermic DTA\_1 peak of 49.49 $\mu$V at 282.82 $^\circ$C due to gas-phase volatile oxidation in air.
+
+3. Char Oxidation (349.7--550 $^\circ$C): Lignin-derived fixed carbon oxidizes cleanly across 350--550 $^\circ$C (26.48\% wb; 31.14\% db total char/FC), reaching a sharp secondary DTG\_2 peak of -6.32\%/min at 435.67 $^\circ$C and an intense exothermic DTA\_2 peak of 87.06 $\mu$V at 437.93 $^\circ$C before completing burnout at T\_f = 547.94 $^\circ$C. Crucially, 92.29\% of total organic mass loss is already completed at 450 $^\circ$C (and 98.36\% at 550 $^\circ$C), providing direct experimental validation for the 450 $^\circ$C pyrolysis stage temperature adopted in thermochemical Model M3.
+
+4. Mineral Carbonate Decomposition and Ash Residue (800--900 $^\circ$C): A distinct high-temperature mass drop of -0.91\% wb between 800 $^\circ$C (4.94\% wb) and 900 $^\circ$C (4.03\% wb) reflects alkaline-earth and potassium carbonate dissociation (CaCO$_3$/K$_2$CO$_3$ $\rightarrow$ oxides + CO$_2$) \cite{Vassilev2013}. This event directly defines an empirical anti-slagging ceiling of T\_red $\le$ 880 $^\circ$C for fixed-bed reduction zones to avoid low-melting K$_2$O--SiO$_2$ eutectics.
+
+Most significantly, the final residual ash at 900 $^\circ$C is 4.03\% wb (4.50\% db)---39.0\% lower than the widely cited Brazilian pineapple crown value of 7.38\% db \cite{Braga2015}. Reconciling ultimate composition with this lower mineral content lifts HHV\_db from 16.45 to 17.76 MJ/kg (LHV\_db = 16.50 MJ/kg) and cuts the Miles Alkali Index by 43.5\%, from 1.703 to 0.963 kg K$_2$O/GJ. Although 0.963 kg/GJ still exceeds the 0.34 kg/GJ clean-wood threshold---necessitating a movable grate and $\le$ 880 $^\circ$C bed control---it shifts pineapple leaf from a severe slagging hazard into the manageable herbaceous-residue window comparable to pressed cake (0.988 kg/GJ).
+
+Coats--Redfern kinetic fitting (Fig. 2b) confirms excellent linearity across both reaction zones. For Stage I devolatilization (190--335 $^\circ$C), first-order kinetics (n = 1.0) yield E\_a = 80.05 kJ/mol (A = 1.34 x $10^{7}$ min^-1, $R^2$ = 0.9971), while n = 1.5 achieves the global optimum $R^2$ = 0.9974 (E\_a = 94.46 kJ/mol). These activation energies fall squarely within the 70--110 kJ/mol range reported for herbaceous lignocellulosic biomasses \cite{Manic2021,Braga2015}, explaining the high ignition reactivity index D\_i = 23.54 x $10^{-7}$ \% min^-1 $^\circ$C^-3 and combustibility index S = 6.12 x $10^{-7}$ \%^2 min^-2 $^\circ$C^-3. Stage II char oxidation (405--468 $^\circ$C) exhibits high apparent activation energy (E\_a = 348.16 kJ/mol at n = 1.0, $R^2$ = 0.9904; 406.31 kJ/mol at n = 1.5, $R^2$ = 0.9909), characteristic of rapid, thermally self-accelerating char combustion in an oxidizing air stream.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Proximate, ultimate, heating-value, and alkali slagging characterization of experimental pineapple leaf (PQI-54) vs. literature benchmarks.}
+\label{tab:proximate}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Feedstock} & \textbf{VM (\% db)} & \textbf{FC / Char (\% db)} & \textbf{Ash (\% db)} & \textbf{C / H / O (\% db)} & \textbf{HHV / LHV (MJ/kg db)} & \textbf{Alkali Index (kg K$_2$O/GJ)} & \textbf{Source} \\
+\midrule
+Pineapple Leaf (Exp. PQI-54) & 64.35 & 31.14 & 4.50 & 44.87 / 5.77 / 44.55 & 17.76 / 16.50 & 0.963 & This work (Air-TGA) \\
+Pineapple Crown (Lit. S-501) & 83.80 & 8.82 & 7.38 & 41.80 / 5.50 / 44.80 & 16.45 / 15.25 & 1.703 & Braga et al. \cite{Braga2015} \\
+Pineapple Pressed Cake (S-502) & 78.60 & 16.80 & 4.60 & 44.20 / 5.95 / 44.65 & 17.70 / 16.40 & 0.988 & Mansor et al. \cite{Mansor2018} \\
+Plant Blend (65\% S-501 / 35\% S-502) & 81.98 & 11.61 & 6.41 & 42.64 / 5.66 / 44.75 & 16.89 / 15.65 & 1.445 & Composite baseline \\
+Hazelnut Shell (Benchmark) & 74.16 & 24.42 & 1.42 & 51.10 / 5.90 / 41.30 & 19.60 / 18.31 & 0.181 & Manić et al. \cite{Manic2021} \\
+Beech Sawdust (Benchmark) & 79.62 & 19.86 & 0.52 & 49.40 / 6.00 / 43.90 & 19.10 / 17.79 & 0.068 & Manić et al. \cite{Manic2021} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig2_tga_kinetics_en.png}
+\caption{Fig. 2. Experimental thermal characterization of Colombian pineapple leaf (PQI-54, air atmosphere, $\beta$ = 10 $^\circ$C/min): (a) TGA, DTG, and DTA profiles showing 92.3\% organic loss by 450 $^\circ$C, 4.50\% db ash, and 880 $^\circ$C anti-slagging ceiling; (b) Coats--Redfern kinetic fits for Stage I devolatilization and Stage II char oxidation; (c) dry-basis proximate composition benchmark against literature pineapple and woody biomasses.}
+\label{fig:tga}
+\end{figure}
+
+\subsection{Thermochemical validation, syngas quality, and pre-drying closure}
+Prior to pineapple-leaf deployment, Models M1--M3 were rigorously validated against their original benchmark datasets (Table 2). Model M1 reproduces the IPT Test 1 wet syngas heating value within +0.6\% (5.13 vs. 5.10 MJ/kg pure equilibrium), while Mod I conservatively captures unconverted carbon (6.4\%) and methane persistence. After correcting the two thermodynamic errata in M2, stoichiometric equilibrium predicts palm-kernel syngas composition at 1073 K (26.67\% CO, 20.55\% H$_2$, 5.59 MJ/Nm$^3$) within < 0.5\% of published values. Model M3 matches the 330 kWe corn-cob CHP benchmark (Config \#2) within +0.5\% on biomass consumption (223.1 vs. 222.0 kg DM/h), -0.3\% on dry syngas LHV (6.95 vs. 6.97 MJ/Nm$^3$), and < 0.1\% on electrical and overall CHP efficiencies (30.89\% and 70.79\%).
+
+Figure 3 and Table 3 summarize the recalibrated thermochemical behavior of experimental pineapple leaf (PQI-54) across all three models. Under M1 Mod I (Fig. 3a), optimal air gasification occurs at ER = 0.24--0.31, where dry syngas LHV spans 5.5--6.3 MJ/Nm$^3$ and CGE reaches 73--82\%---closely tracking sugarcane bagasse and outperforming high-ash crown literature benchmarks across the entire ER envelope. Model M2 temperature sweeps (Fig. 3b) confirm that within the safe anti-slagging bed window (800--880 $^\circ$C), dry syngas maintains high combustible fractions (22.3--22.6\% CO, 20.4--22.5\% H$_2$, LHV 5.1--5.4 MJ/Nm$^3$) while suppressing methane and avoiding > 880 $^\circ$C ash fusion.
+
+In the integrated 115 kWe CHP model M3 (Fig. 3d, Table 3), selecting Config \#2 (400 $^\circ$C preheated air, ER = 0.213) over Config \#1 (ambient air, 25 $^\circ$C) reduces pineapple-leaf demand by 3.5\% (from 85.68 to 82.70 kg DM/h, or 0.719 kg DM/kWh), elevates dry syngas LHV from 6.96 to 7.23 MJ/Nm$^3$ (28.43\% CO, 23.86\% H$_2$, 2.98\% CH$_4$, 9.57\% CO$_2$, 35.16\% N$_2$), raises CGE by +2.94 percentage points (81.80\% $\rightarrow$ 84.74\%), and boosts electrical efficiency to 30.34\% (overall eta\_CHP = 69.96\%). Notably, experimental PQI-54 leaf consumes 8.5\% less dry biomass than the literature crown benchmark (82.70 vs. 90.36 kg DM/h) due to its lower ash content, and achieves +24.4 pp higher overall CHP efficiency than the Colombian coffee-stem downdraft CHP benchmark (5.60 MJ/Nm$^3$, CGE 71.0\%, eta\_CHP = 45.6\% at 100 kWth \cite{GarciaFreites2020_BCB}) thanks to 400 $^\circ$C air preheating and closed jacket-plus-exhaust heat integration. Conversely, Config \#3 (air + steam at 400 $^\circ$C) raises the H$_2$/CO ratio slightly (0.896 vs. 0.839) but is strictly dominated for ICE-CHP service: parasitic steam-generation heat drops eta\_CHP to 69.28\% and Q\_DH to 147.8 kWth without reducing biomass consumption (82.76 kg DM/h).
+
+Figure 3c demonstrates the decisive role of mechanical dewatering in closing the plant's thermal loop. At 115 kWe (Config \#2), net recoverable waste heat Q\_DH = 150.19 kWth (117.4 kWth ICE + 15.6 kWth HB1 + 17.2 kWth HB2 - 9.9 kWth air preheating). If raw unpressed leaves enter the dryer at 73\% wb moisture, pre-drying to 12\% wb demands 192.7 kWth, creating a severe -42.5 kWth deficit that would force auxiliary diesel combustion. Mechanical screw-pressing to 35\% TS (65\% wb) lowers the latent drying load by 33.0\% to 129.1 kWth, achieving 100\% thermal self-sufficiency with a clean +21.1 kWth surplus available for biorefinery pasteurization and CIP heating.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Validation of thermochemical Models M1--M3 against published experimental and numerical gasification benchmarks.}
+\label{tab:validation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model \& Benchmark Case} & \textbf{Reference Target} & \textbf{Model Prediction} & \textbf{Relative Error} & \textbf{Key Verification Outcome} \\
+\midrule
+M1 (Modified Gibbs) --- IPT Test 1 \cite{M1_SilvaLora2016} & LHV = 5.10 MJ/kg (wet) & 5.13 MJ/kg (pure) / 4.79 (Mod I) & +0.6\% / -6.1\% & Captures non-equilibrium CH$_4$ and 6.4\% char \\
+M2 (Stoichiometric K13/K14) --- Palm Kernel \cite{M2_Stoich2015} & 1073 K: CO 26.7\%, H$_2$ 20.6\% & CO 26.67\%, H$_2$ 20.55\%, LHV 5.59 MJ/Nm$^3$ & < 0.5\% & Rectified published S$^\circ$(O$_2$) \& d(CO$_2$) errata \\
+M3 (Integrated CHP) --- Corn Cob 330 kWe \#2 \cite{M3_Bazooyar2022} & 222.0 kg DM/h; LHV 6.97 MJ/Nm$^3$ & 223.1 kg DM/h; LHV 6.95 MJ/Nm$^3$ & +0.5\% / -0.3\% & CGE 86.28\% vs. 86.89\% (-0.61 pp) \\
+M3 (Integrated CHP) --- Corn Cob 330 kWe \#2 \cite{M3_Bazooyar2022} & eta\_e 30.9\%; eta\_CHP 70.8\% & eta\_e 30.89\%; eta\_CHP 70.79\% & < 0.1\% & Exact thermal recovery closure (426.8 kWth) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Integrated 115 kWe CHP gasification performance and coupled pre-drying closure (Model M3).}
+\label{tab:m3}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Feedstock \& Configuration (115 kWe)} & \textbf{Biomass Rate (kg DM/h)} & \textbf{Spec. Cons. (kg DM/kWh)} & \textbf{Syngas LHV (MJ/Nm$^3$)} & \textbf{CGE / eta\_e / eta\_CHP (\%)} & \textbf{Net Q\_DH (kWth)} & \textbf{Drying Margin 65\%$\rightarrow$12\% (kWth)} \\
+\midrule
+Leaf PQI-54 --- Config \#1 (Air 25 $^\circ$C) & 85.68 & 0.745 & 6.96 & 81.80 / 29.28 / 70.55 & 162.05 & +28.3 (100\% closed) \\
+Leaf PQI-54 --- Config \#2 (Air 400 $^\circ$C) * & 82.70 & 0.719 & 7.23 & 84.74 / 30.34 / 69.96 & 150.19 & +21.1 (100\% closed) \\
+Leaf PQI-54 --- Config \#3 (Air+Steam 400 $^\circ$C) & 82.76 & 0.720 & 7.18 & 84.69 / 30.32 / 69.28 & 147.78 & +18.6 (dominated) \\
+Pressed Cake S-502 --- Config \#2 (400 $^\circ$C) & 82.81 & 0.720 & 6.95 & 84.64 / 30.30 / 69.88 & 150.20 & +20.9 (100\% closed) \\
+Crown Lit. S-501 --- Config \#2 (400 $^\circ$C) & 90.36 & 0.786 & 6.53 & 83.92 / 30.04 / 69.49 & 150.97 & +9.9 (tight margin) \\
+Leaf PQI-54 --- Raw Unpressed (73\%$\rightarrow$12\% wb) & 82.70 & 0.719 & 7.23 & 84.74 / 30.34 / 69.96 & 150.19 & -42.5 (DEFICIT) \\
+Colombian Coffee Stems (100 kWth, Ref. \cite{GarciaFreites2020_BCB}) & 27.0 & 1.350 & 5.60 & 71.00 / 16.00 / 45.60 & 36.9 & Sun-dried (Andean) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig3_thermochem_predrying_en.png}
+\caption{Fig. 3. Cross-validated thermochemical gasification and pre-drying closure for pineapple leaf (PQI-54): (a) Model M1 (modified Gibbs) syngas LHV and CGE vs. ER; (b) Model M2 (rectified stoichiometric equilibrium) dry syngas molar fractions and LHV vs. product temperature; (c) Model M3 self-sufficient pre-drying thermal balance at 115 kWe contrasting 35\% TS pressed vs. 73\% wb raw feedstock; (d) Model M3 configuration selection (\#1--\#3).}
+\label{fig:thermochem}
+\end{figure}
+
+\subsection{Multi-objective optimization: BESS Pareto knee and thermal deadlock cliff}
+Integrating the calibrated Config \#2 gasifier with the hourly SimPy load engine across 87,600 h/point reveals two strongly nonlinear sizing phenomena that conventional steady-state studies fail to detect (Fig. 4 and Table 4):
+
+1. Sharp Pareto Knee at 150 kWh LiFePO$_4$ BESS (Fig. 4a--b): Without battery storage (0 kWh), overnight low-load periods (< 40.3 kWe) force frequent gasifier shutdowns, capping annual renewable autonomy at 73.08\% (LCOE = \$0.295/kWh with 30\% FAZNI, NPV = +\$177.0k). Adding BESS capacity from 50 to 100 kWh triggers a steep performance jump (+16.9 pp autonomy to 95.10\%, +\$90.0k NPV) as the battery absorbs the entire 8-hour nocturnal refrigeration trough. At 150 kWh (\$58.0k CAPEX), the system reaches its global Pareto optimum: minimum LCOE (\$0.217/kWh at 30\% FAZNI; \$0.270/kWh at 0\% FAZNI), maximum 15-year NPV with 30\% FAZNI (+\$279.9k), and 97.80\% autonomy (2.20 kL/yr diesel). Beyond 150 kWh (200--300 kWh), marginal autonomy saturates at 98.5--98.7\% (< +0.9 pp gain) while incremental battery CAPEX and Year-10 cell replacement erode NPV (-\$28.8k at 300 kWh) and raise LCOE (+\$0.018/kWh). Figure 4c further confirms that 150 kWh BESS immunizes the microgrid against tighter gasifier turn-down constraints: even if field tar limits force turn-down up from 35\% to 45\% (51.8 kWe), autonomy remains 95.50\% (vs. collapsing to 63.72\% without BESS).
+
+2. Emergent 'Pre-Drying Thermal Deadlock' Cliff in Dry Silo Sizing (Fig. 4d): Under normal daily biomass deliveries, all tested silo sizes (1.0--10.0 t DM) exhibit zero stockouts. However, when subjected to a realistic 5-day tropical rainfall harvest interruption in May, a catastrophic phase transition emerges between 5.0 and 6.0 t DM. Any silo $\le$ 5.0 t DM falls below the 0.20 t DM safety floor on Day 4--5 of the outage, shutting down the gasifier. Once offline, waste heat Q\_DH drops to zero (Eq. 8), preventing the coupled pre-dryer from drying newly arriving wet leaves after the rain stops---locking the plant into a persistent thermal deadlock (5,170--5,244 h/yr stockout, collapsing annual autonomy to 41.0--42.1\%) unless an external auxiliary burner is installed. Increasing dry silo capacity by just 1.0 t DM---from 5.0 to 6.0 t DM (an incremental CAPEX of only \$1.5k, total silo cost \$14.0k)---maintains minimum inventory at 0.43 t DM throughout the 5-day outage, eliminating thermal deadlock entirely (0.0 h/yr stockout, 97.80\% autonomy preserved).
+
+Finally, comparing gasifier configurations across the full hourly DES + TEA loop confirms Config \#2 (Air 400 $^\circ$C) as the superior engineering choice over Config \#1 and Config \#3: while Config \#1 saves \$12k upfront CAPEX (LCOE \$0.210 vs. \$0.217/kWh), Config \#2 cuts annual biomass handling by 10.1 t DM/yr (280.7 vs. 290.8 t DM/yr), preserves +2.0 percentage points more high-value pressed cake (89.5\% vs. 87.5\%), and ensures cleaner throat tar cracking, whereas Config \#3 is strictly dominated on both NPV (\$266.5k) and LCOE (\$0.226/kWh).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Multi-objective Pareto optimization across BESS capacity, dry silo buffer (5-day rainy-season outage), and turn-down constraints.}
+\label{tab:pareto}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Design Variable / Case} & \textbf{BESS (kWh)} & \textbf{Silo (t DM)} & \textbf{Autonomy (\%)} & \textbf{Diesel (kL/yr)} & \textbf{Rain-5d Stockout (h/yr)} & \textbf{NPV 30\% FAZNI (kUSD)} & \textbf{LCOE 30\% FAZNI (USD/kWh)} \\
+\midrule
+Stand-alone CHP (No BESS) & 0 & 6.0 & 73.08 & 26.97 & 0.0 & +177.0 & 0.295 \\
+Under-sized BESS (50 kWh) & 50 & 6.0 & 78.19 & 21.85 & 0.0 & +185.1 & 0.286 \\
+Mid-sized BESS (100 kWh) & 100 & 6.0 & 95.10 & 4.91 & 0.0 & +275.1 & 0.221 \\
+Optimal Pareto Knee (E2) * & 150 & 6.0 & 97.80 & 2.20 & 0.0 & +279.9 & 0.217 \\
+Over-sized BESS (200 kWh) & 200 & 6.0 & 98.67 & 1.34 & 0.0 & +273.8 & 0.220 \\
+Over-sized BESS (300 kWh) & 300 & 6.0 & 98.52 & 1.49 & 0.0 & +251.1 & 0.235 \\
+Thermal Deadlock Case (Silo 5.0 t) & 150 & 5.0 & 42.14 (rain) & 58.1 (rain) & 5,170.4 & Collapsed & Unfeasible \\
+High Turn-Down 45\% (51.8 kWe) & 150 & 6.0 & 95.50 & 4.51 & 0.0 & +265.9 & 0.227 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig4_pareto_opt_bess_silo_en.png}
+\caption{Fig. 4. Multi-objective hourly DES optimization (10 CRN campaigns, 87,600 h/point): (a) 15-year NPV and renewable autonomy vs. LiFePO$_4$ BESS capacity showing the 150 kWh optimal knee; (b) LCOE vs. autonomy Pareto fronts (0\% and 30\% FAZNI) against baseline diesel; (c) autonomy robustness across 30--45\% gasifier turn-down constraints; (d) dry buffer silo threshold ($\ge$ 6.0 t DM) eliminating rainy-season pre-drying thermal deadlock under a 5-day harvest outage.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Stochastic hourly dispatch, biomass balance, and decarbonization}
+Evaluating the Pareto-optimal design (Config \#2 + 150 kWh BESS + 6.0 t DM Silo) across 50 independent stochastic annual campaigns (438,000 simulated hours per scenario; max energy balance error < $10^{-6}$ kWh) quantifies true off-grid operational reliability (Fig. 5 and Table 5).
+
+During a representative 48-hour May peak-season window (Fig. 5a), stand-alone CHP (E1) tracks daytime batch loads smoothly (45--106 kWe) but shuts down every evening once plant demand drops beneath the 40.3 kWe turn-down floor, forcing the ZNI diesel genset to supply overnight refrigeration and morning warm-start ramps. Across the full year, 77.8\% (73.55 MWh/yr) of E1's residual diesel demand originates strictly from this < 40.3 kWe turn-down constraint, capping E1 autonomy at 73.12 $\pm$ 0.35\% (26,928 L/yr diesel).
+
+In hybrid scenario E2 (Fig. 5b), the 150 kWh LiFePO$_4$ BESS charges from daytime CHP headroom (up to 142.5 kWh / 95\% SOC) and discharges seamlessly across the entire nocturnal valley, slashing low-load diesel consumption by 99.98\% (from 73.55 to 0.014 MWh/yr). Annual renewable autonomy reaches 97.83 $\pm$ 0.24\% (P05--P95: 97.43--98.20\%), supplied by 277.85 MWh/yr direct CHP power and 66.02 MWh/yr BESS discharge (7.13 MWh/yr round-trip storage loss). Residual diesel falls to just 7.63 $\pm$ 0.85 MWh/yr (2,175 $\pm$ 241 L/yr, -97.8\% vs. E0), arising almost exclusively from warm-start transitions (4.02 MWh/yr) and scheduled/unscheduled maintenance windows (3.60 MWh/yr).
+
+Figure 5c confirms robust year-round feedstock and thermal closure under E2. Total annual biomass consumption is 280.8 $\pm$ 0.7 t DM/yr, met by 100.0\% of zero-cost pineapple leaves (S-501, 222.2 t DM/yr) plus only 10.55\% of pressed cake (S-502, 58.6 t DM/yr)---preserving 89.46 $\pm$ 0.16\% of pressed cake for local livestock nutrition. Dry silo inventory oscillates safely around 5.00 t DM (min 3.60 t DM under normal operation, 0.0 h/yr stockout) even through the +21\% May--June harvest surge. Cumulatively, CHP waste heat supplies 478.0 $\pm$ 1.1 MWh\_th/yr against 440.1 $\pm$ 1.1 MWh\_th/yr pre-drying demand, delivering a clean +37.9 $\pm$ 0.2 MWh\_th/yr thermal surplus to plant utilities. Direct Scope-1 GHG emissions plunge from 268.48 to 5.83 t CO$_2$e/yr, avoiding 262.65 t CO$_2$e/yr (3,940 t CO$_2$e over 15 years; Fig. 5d).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Coupled 50-campaign stochastic SimPy DES operational, biomass preservation, thermal closure, and GHG summary (438,000 h/scenario).}
+\label{tab:des}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Operational \& Environmental KPI (50-yr Stochastic DES)} & \textbf{E0: 100\% Diesel} & \textbf{E1: Stand-Alone CHP} & \textbf{E2: CHP + 150 kWh BESS} & \textbf{Delta (E2 vs. E0)} \\
+\midrule
+Annual Plant Electrical Demand (MWh/yr) & 351.51 $\pm$ 0.27 & 351.51 $\pm$ 0.27 & 351.51 $\pm$ 0.27 & Identical load \\
+Direct CHP Generation (MWh/yr) & 0.00 & 257.02 $\pm$ 1.25 & 277.85 $\pm$ 1.28 & +277.85 MWh/yr \\
+BESS Discharged Energy (MWh/yr) & 0.00 & 0.00 & 66.02 $\pm$ 0.70 & +66.02 MWh/yr \\
+Residual Diesel Generation (MWh/yr) & 351.51 $\pm$ 0.27 & 94.48 $\pm$ 1.24 & 7.63 $\pm$ 0.85 & -97.8\% \\
+  - Attributable to < 40.3 kWe Low Load (MWh/yr) & N/A & 73.55 (77.8\%) & 0.01 (0.2\%) & -99.98\% \\
+  - Attributable to Warm Start / Faults (MWh/yr) & N/A & 20.94 (22.2\%) & 7.62 (99.8\%) & -63.6\% \\
+Annual Renewable Autonomy (\%) & 0.00\% & 73.12 $\pm$ 0.35\% & 97.83 $\pm$ 0.24\% & +97.83 pp \\
+Annual Diesel Consumption (L/yr) & 100,179 $\pm$ 78 & 26,928 $\pm$ 352 & 2,175 $\pm$ 241 & -98,004 L/yr (-97.8\%) \\
+Direct Scope-1 GHG Emissions (t CO$_2$e/yr) & 268.48 $\pm$ 0.21 & 72.17 $\pm$ 0.94 & 5.83 $\pm$ 0.65 & -262.65 t CO$_2$e/yr \\
+Dry Biomass Consumed (t DM/yr) & 0.0 & 206.6 $\pm$ 1.0 & 280.8 $\pm$ 0.7 & 100\% S-501 + 10.5\% S-502 \\
+Pressed Cake Preserved for Animal Feed (\%) & 100.0\% & 99.79 $\pm$ 0.01\% & 89.46 $\pm$ 0.16\% & High-value feed intact \\
+CHP Waste Heat / Pre-Drying / Surplus (MWh\_th/yr) & 0 / 0 / 0 & 350.8 / 326.3 / +24.5 & 478.0 / 440.1 / +37.9 & +37.9 MWh\_th/yr clean \\
+Dry Silo Stockout Duration (h/yr) & N/A & 0.0 & 0.0 & Zero interruptions \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig5_hourly_des_dispatch_en.png}
+\caption{Fig. 5. Coupled 50-campaign hourly stochastic SimPy DES dispatch (438,000 h/scenario): (a) 48-hour May peak-season dispatch in stand-alone E1 highlighting nocturnal low-load (< 40.3 kWe) diesel fallback; (b) hybrid E2 dispatch showing BESS peak/valley bridging and SOC trajectory; (c) 365-day dry silo inventory and cumulative thermal pre-drying closure in E2 (+37.9 MWh\_th/yr surplus); (d) 50-year stochastic autonomy, diesel consumption, and avoided GHG summary.}
+\label{fig:des}
+\end{figure}
+
+\subsection{15-year after-tax TEA, policy leverage, sensitivity, and risk certification}
+Figure 6 and Table 6 synthesize the 15-year after-tax discounted cash flow results, policy leverage, Tornado sensitivity, and 10,000-iteration Monte Carlo risk profiles. Total bottom-up E2 FCI is \$368.0k (\$310.0k CHP + \$58.0k BESS; Fig. 6a), led by the 115 kWe syngas ICE + ATS package (\$82k, 22.3\%), ZNI installation/fluvial freight/contingency (\$74k, 20.1\%), gasifier + 400 $^\circ$C preheater (\$68k, 18.5\%), 150 kWh LFP BESS (\$58k, 15.8\%), dryer + 6.0 t silo (\$52k, 14.1\%), and gas cleaning train (\$34k, 9.2\%).
+
+Comparing cash flow trajectories (Fig. 6b, Table 6) quantifies the transformative financial leverage of both BESS integration and Colombian renewable energy legislation:
+
+\noindent$\bullet$ Value of 150 kWh BESS Integration (E2 vs. E1 under Law 1715, 0\% FAZNI): Adding \$58.0k for BESS increases 15-year NPV by +\$89.5k (+77.6\%, from +\$115.3k to +\$204.8k), lifts IRR from 22.1\% to 25.4\%, cuts discounted payback from 7.47 to 5.93 years, and lowers LCOE by 20.6\% (\$0.340 $\rightarrow$ \$0.270/kWh) because eliminating 24,753 L/yr of diesel generates ~\$84k/yr in incremental fuel savings.
+
+\noindent$\bullet$ Value of Colombian Law 1715/2099 Fiscal Incentives alone (E2, 0\% FAZNI): Without Law 1715, 19\% VAT/import duties lift gross E2 FCI to \$437.9k and slow depreciation yields a marginal 10.87-year DPB (NPV = +\$80.6k, IRR = 18.2\%). Activating Law 1715/2099 injects +\$124.3k (+515.8 MM COP) directly into NPV (+\$80.6k $\rightarrow$ +\$204.8k), raises IRR by +7.2 pp (to 25.4\%), halves DPB (to 5.93 yr), and establishes bankable private-sector viability even with zero public grant funding.
+
+\noindent$\bullet$ Combined Policy Benchmark (E2 + Law 1715 + 30\% FAZNI): Co-financing 30\% of FCI via FAZNI reduces net equity outlay to \$257.6k, driving LCOE down 50.2\% below baseline diesel (\$0.217 vs. \$0.436/kWh; \$0.202/kWh with \$15/t voluntary carbon credits), lifting NPV to +\$280.0k (+\$300.0k with carbon), IRR to 33.8\%, B/C to 2.02, DPB to 3.99 years, and achieving a strongly negative marginal abatement cost of MAC = -\$182.3/t CO$_2$e.
+
+\noindent$\bullet$ Emerging-Market vs. European OEM CAPEX Contrast: Sourcing a European turnkey 115 kWe CHP unit (\$520k CHP CAPEX, total FCI \$578k \cite{IRENA2023}) renders the unsubsidized project slightly negative (NPV = -\$7.6k at 0\% FAZNI, LCOE \$0.419/kWh) and requires 30\% FAZNI to reach moderate viability (NPV = +\$110.0k, IRR 20.2\%, P(NPV>0) = 89.8\%). This quantitatively proves that emerging-market OEM equipment standardization is decisive for small-scale off-grid ZNI gasification bankability.
+
+Tornado sensitivity analysis ($\pm$25\% around E2 Law 1715, 0\% FAZNI; Fig. 6c) ranks the seven financial drivers in clear order: ZNI diesel tariff dominates NPV variance (\$60k--\$349k), followed by WACC (\$112k--\$333k), CHP CAPEX (\$127k--\$283k), FAZNI grant (\$205k--\$330k), exchange rate (\$146k--\$263k), carbon credits (\$205k--\$232k), and pressed-cake opportunity cost (\$197k--\$205k, confirming negligible exposure since only 10.5\% of S-502 is consumed). Analytical break-even boundaries confirm that E2 remains NPV-positive down to a diesel tariff of \$0.175/kWh (728 COP/kWh) with 30\% FAZNI (\$0.219/kWh at 0\% FAZNI) and up to a maximum CHP CAPEX of \$655.4k (\$512.6k at 0\% FAZNI).
+
+Finally, 10,000-iteration Monte Carlo risk certification (Fig. 6d) demonstrates exceptional financial resilience: E2 achieves P(NPV > 0) = 99.85\% under pure private financing (mean +\$204.6k, 5\% Value-at-Risk VaR\_5\% = +\$81.9k, mean LCOE \$0.278/kWh) and P(NPV > 0) = 100.00\% with 30\% FAZNI (mean +\$283.6k, VaR\_5\% = +\$167.9k, 95th percentile +\$408.0k, mean LCOE \$0.221/kWh), far outperforming stand-alone E1 (97.61\%, VaR\_5\% = +\$18.3k).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{15-year after-tax discounted techno-economic comparison (USD @ 4,150 COP/USD, WACC 15\%, Tax 35\%) and 10,000-run Monte Carlo viability.}
+\label{tab:tea}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Techno-Economic Case (15 yr, WACC 15\%, Tax 35\%)} & \textbf{Net FCI (kUSD)} & \textbf{NPV (kUSD)} & \textbf{IRR (\%)} & \textbf{DPB (yr)} & \textbf{B/C (-)} & \textbf{LCOE (USD/kWh)} & \textbf{MAC (USD/t CO$_2$e)} & \textbf{MC P(NPV>0)} \\
+\midrule
+E0: Baseline 100\% Diesel ZNI & 0.0 & 0.0 & --- & --- & 1.00 & 0.436 & 0.0 & --- \\
+E1: Stand-Alone CHP (No Law 1715, 0\% FAZNI) & 368.9* & 13.0 & 15.6 & 14.17 & 1.03 & 0.369 & -11.3 & --- \\
+E1: Stand-Alone CHP (Law 1715, 0\% FAZNI) & 310.0 & 115.3 & 22.1 & 7.47 & 1.35 & 0.340 & -100.4 & 97.61\% \\
+E1: Stand-Alone CHP (Law 1715 + 30\% FAZNI) & 217.0 & 177.2 & 29.2 & 4.99 & 1.76 & 0.295 & -154.4 & 99.99\% \\
+E2: CHP+BESS (No Law 1715, 0\% FAZNI) & 437.9* & 80.6 & 18.2 & 10.87 & 1.18 & 0.305 & -52.4 & --- \\
+E2: CHP+BESS (Law 1715, 0\% FAZNI) & 368.0 & 204.8 & 25.4 & 5.93 & 1.53 & 0.270 & -133.4 & 99.85\% \\
+E2: CHP+BESS (Law 1715 + 30\% FAZNI) ** & 257.6 & 280.0 & 33.8 & 3.99 & 2.02 & 0.217 & -182.3 & 100.00\% \\
+E2: Law 1715 + 30\% FAZNI + \$15/t Carbon & 257.6 & 300.0 & 35.0 & 3.81 & 2.09 & 0.202 & -195.3 & 100.00\% \\
+E2: European OEM CAPEX (\$520k) + 30\% FAZNI & 404.6 & 110.0 & 20.2 & 8.55 & 1.25 & 0.334 & -71.6 & 89.75\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig6_tea_tornado_mc_en.png}
+\caption{Fig. 6. 15-year after-tax techno-economic assessment and risk certification (USD, WACC 15\%, Tax 35\%): (a) bottom-up FCI breakdown of hybrid module E2 (\$368k); (b) cumulative discounted free cash flows quantifying Law 1715/2099 and 30\% FAZNI leverage; (c) $\pm$25\% Tornado sensitivity analysis across seven financial drivers; (d) 10,000-iteration Monte Carlo NPV distributions and 5\% Value-at-Risk thresholds.}
+\label{fig:tea}
+\end{figure}
+
+\subsection{Subsystem techno-economic ablation: ATS/SCADA switchgear, LiFePO$_4$ BESS, and tropical thermal management}
+To isolate the individual economic contribution of electrical balance-of-plant subsystems---and test whether lower-CAPEX battery chemistries or passive tropical enclosures improve bankability---a controlled five-architecture ablation study (A0--A4) was executed over the coupled 8,760-hour SimPy DES load profile under the most stringent private-financing baseline (0\% FAZNI, Law 1715/2099, WACC 15\%, 15-year horizon; Table 7 and Fig. 7). Note that whereas the aggregate plant TEA in Table 6 applies a uniform 6.0\%/yr O\&M rate across the combined \$310.0k CHP+ATS block (\$18.60k/yr $\rightarrow$ \$204.8k NPV, \$0.270/kWh at 0\% FAZNI), the disaggregated subsystem ablation in Table 7 applies 6.0\%/yr strictly to rotating/thermochemical CHP equipment (\$291.5k) and 2.0\%/yr to solid-state ATS/SCADA switchgear (\$18.5k), reducing annual O\&M by \$0.74k/yr and accounting for the exact +\$3.6k NPV (\$208.4k) and -\$0.002/kWh (\$0.268/kWh) refinement in A2. The architectures sequentially add: (A0) manual switchgear without ATS or BESS (\$291.5k FCI, 18-minute manual blackout transfer upon unscheduled gasifier trips at MTBF = 240 h, yielding 372 kWh/yr Energy Not Served and ~9 critical batch disruptions/yr); (A1) motorized 400 A ATS + synchronism/SCADA controller G-609 (+\$18.5k, < 22 s transfer, 7.6 kWh/yr ENS, $\le$ 1 critical event/yr); (A2, optimal design) G-609 plus containerized 150 kWh / 60 kW climate-controlled LiFePO$_4$ BESS G-610 (+\$58.0k, including \$33.0k Grade-A IP54 racks, \$14.5k grid-forming PCS/BMS, and \$10.5k 22 $^\circ$C tropical HVAC enclosure, delivering < 8 ms zero-break continuity); (A3) G-609 plus flooded Lead-Acid OPzS storage (250 kWh nominal / 125 kWh usable at 50\% DoD, \$42.0k CAPEX, 78\% round-trip efficiency); and (A4) G-609 plus 150 kWh LiFePO$_4$ without active HVAC (\$50.0k CAPEX, operating at 34 $^\circ$C Chocó ambient conditions). Each architecture was evaluated both on strict fuel-savings accounting (VOLL = \$0) and on industrial process-continuity valuation (VOLL = \$12/kWh plus \$450 per critical batch/CIP disruption across 0.2 $\mu$m tangential microfiltration, Frings submerged acetification, and rotary drying).
+
+Pure incremental discounted cash flow analysis (Table 7, Fig. 7a--b) reveals a sharp functional complementarity between G-609 and G-610. Adding the 150 kWh LiFePO$_4$ BESS alone (A2 - A1) is the single highest-return incremental investment in the entire biorefinery: even with zero outage valuation (VOLL = \$0) and zero FAZNI grant, it displaces 24,764 L/yr of diesel (-91.8\%, +66.4 t CO$_2$e/yr avoided) by cycling 64.6 MWh/yr (538 cycles/yr at 80\% DoD) and unlocking +22.3 MWh/yr of direct CHP generation above the 40.3 kWe turn-down floor. This generates an incremental dNPV = +\$89.64k, an incremental IRR of 41.92\%, a 3.14-year discounted payback, a 2.44 benefit-cost ratio, a -\$0.070/kWh LCOE drop, and a deeply negative incremental abatement cost of MAC = -\$231.0/t CO$_2$e (improving further to dNPV = +\$102.90k, 58.33\% IRR, and 2.10-year DPB under 30\% FAZNI). Conversely, the ATS/SCADA switchgear alone (A1 - A0) saves zero diesel fuel (autonomy unchanged at 73.08\%) and acts purely as an industrial reliability shield: its analytical break-even point is only \$372.3 per critical batch event avoided (across 8 avoided events/yr)---well below typical agro-industrial CIP/spoilage losses (\$450--\$1,200/event). Evaluated jointly (A2 - A0, \$76.5k combined CAPEX at 0\% FAZNI), ATS + BESS delivers dNPV = +\$74.77k (32.84\% IRR, 4.15-year DPB) on diesel savings alone, rising to dNPV = +\$117.30k (41.38\% IRR, 3.20-year DPB, MAC = -\$302.2/t CO$_2$e) when process continuity is valued.
+
+Crucially, Fig. 7c demonstrates that cutting upfront storage CAPEX via Lead-Acid chemistry (A3) or omitting active tropical cooling (A4) destroys lifecycle value in Chocó's humid equatorial climate (28--34 $^\circ$C, > 85\% RH). Under Grade-A prismatic LiFePO$_4$ cycling physics (6,000 cycles at 80\% DoD to 80\% SoH at 22 $^\circ$C), the climate-controlled enclosure (A2) achieves an 11.1-year expected cell life, requiring a single Year-10 cell replacement (\$22.0k). Removing HVAC (A4, 34 $^\circ$C internal temperature) accelerates Arrhenius SEI growth by ~2.0x, halving cell life to 5.5 years and forcing two replacements (Years 5 and 10), so the \$8.0k HVAC investment in A2 vs. A4 earns dNPV = +\$10.51k (37.10\% incremental IRR, 2.25 B/C). Similarly, Lead-Acid OPzS (A3) suffers lower round-trip efficiency (+2,675 L/yr extra diesel, autonomy capped at 95.13\%) and short cycle life (2.9 years at 50\% DoD, conservatively modeled with two replacements at Years 5 and 10), allowing A2 to outperform A3 by dNPV = +\$18.59k (34.90\% IRR, 2.11 B/C). Finally, analytical break-even and 5,000-run Monte Carlo certification at 0\% FAZNI (Fig. 7d) prove extreme downside resilience: the BESS remains NPV-positive down to a diesel tariff of just \$0.125/kWh (520.4 COP/kWh, 62.8\% below the Bajo Atrato tariff), achieving P(dNPV > 0) = 100.0\% for both BESS-only (median +\$82.7k, 90\% CI [+\$51.3k, +\$119.2k]) and combined ATS + BESS with VOLL (median +\$115.8k, 90\% CI [+\$78.7k, +\$158.4k]).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Controlled subsystem ablation (A0--A4) and pure incremental techno-economic evaluation of ATS/SCADA (G-609) and containerized LiFePO$_4$ BESS (G-610) under Law 1715/2099 (0\% FAZNI baseline, WACC 15\%, 15-yr horizon).}
+\label{tab:ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Ablation Case / Incremental Decision (0\% FAZNI, Law 1715)} & \textbf{FCI / dCAPEX (kUSD)} & \textbf{Autonomy / dDiesel} & \textbf{Transfer / Cell Life} & \textbf{LCOE / dLCOE (USD/kWh)} & \textbf{NPV / dNPV Fuel (kUSD)} & \textbf{NPV / dNPV VOLL (kUSD)} & \textbf{IRR / IRR\_inc (\%)} & \textbf{DPB (yr) / B/C} \\
+\midrule
+A0: Manual CHP (No ATS, No BESS) & 291.5 & 73.08\% (26.97 kL/yr) & 18 min / N/A & 0.327 & 133.6 & 91.1 & 23.6 & 6.74 / 1.44 \\
+A1: CHP + ATS/SCADA Only (G-609) & 310.0 & 73.08\% (26.97 kL/yr) & < 22 s / N/A & 0.338 & 118.7 & 116.0 & 22.3 & 7.36 / 1.36 \\
+A2: CHP + ATS + LiFePO$_4$ 150 kWh + HVAC * & 368.0 & 97.80\% (2.20 kL/yr) & < 8 ms / 11.1 yr & 0.268 & 208.4 & 208.4 & 25.5 & 5.88 / 1.54 \\
+A3: CHP + ATS + Lead-Acid OPzS 250 kWh & 352.0 & 95.13\% (4.88 kL/yr) & < 10 ms / 2.9 yr & 0.278 & 189.8 & 189.8 & 25.1 & 6.17 / 1.51 \\
+A4: CHP + ATS + LiFePO$_4$ 150 kWh (No HVAC) & 360.0 & 97.80\% (2.20 kL/yr) & < 8 ms / 5.5 yr & 0.272 & 197.8 & 197.8 & 25.2 & 6.02 / 1.52 \\
+Inc. BESS Only (A2 - A1, 0\% FAZNI) * & +58.0 & -24,764 L/yr (-91.8\%) & 64.6 MWh/yr dis. & -0.070 & +89.64 & +92.36 & 41.92 & 3.14 / 2.44 \\
+Inc. BESS Only (A2 - A1, 30\% FAZNI) & +58.0 & -24,764 L/yr (-91.8\%) & 64.6 MWh/yr dis. & -0.079 & +102.90 & +105.62 & 58.33 & 2.10 / 3.29 \\
+Inc. ATS + BESS (A2 - A0, 0\% FAZNI) & +76.5 & -24,764 L/yr (-91.8\%) & 0 outages / yr & -0.059 & +74.77 & +117.30 & 32.84 / 41.38 & 4.15 / 3.20 \\
+Inc. LFP+HVAC vs. OPzS (A2 - A3, 0\% F.) & +16.0 & -2,675 L/yr & 1x vs. 2x repl. & -0.010 & +18.59 & +18.59 & 34.90 & 4.38 / 2.11 \\
+Inc. HVAC vs. No-HVAC (A2 - A4, 0\% F.) & +8.0 & 0 L/yr & 11.1 vs. 5.5 yr & -0.004 & +10.51 & +10.51 & 37.10 & 4.39 / 2.25 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig7_ats_bess_ablation_en.png}
+\caption{Fig. 7. Controlled subsystem ablation of ATS/SCADA switchgear (G-609) and containerized LiFePO$_4$ BESS (G-610) at 0\% FAZNI (Law 1715/2099, WACC 15\%): (a) 15-year fuel-only vs. VOLL/batch-risk NPV, LCOE, and autonomy across A0--A4; (b) incremental cumulative discounted cash flows showing 2.10--4.15 yr payback and Year-10 cell replacement; (c) tropical Arrhenius chemistry and HVAC comparison (LFP+HVAC vs. No-HVAC vs. OPzS); (d) 5,000-iteration Monte Carlo incremental NPV distributions and analytical break-even floors.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Multicriteria reactor selection, syngas end-use screening, and counterfactual LCA trade-offs}
+To anchor reactor architecture, valorization pathway, and regional environmental policy within recent Colombian bioenergy benchmarks \cite{GarciaFreites2020_BCB,CardonaGiraldo2025,Velandia2026,GarciaFreites2020_BB}, three cross-cutting validation analyses were replicated directly on pineapple leaf PQI-54 (Table 8 and Fig. 8).
+
+1. AHP--Entropy--TOPSIS Gasifier Selection with 50,000-Run Monte Carlo (Fig. 8a): Adapting the seven-group, seven-reactor multi-criteria decision framework of Cardona-Giraldo et al. \cite{CardonaGiraldo2025} (combining Saaty pairwise weighting with Shannon entropy sub-weights, logarithmic normalization on CAPEX and tar yield, and $\pm$10\% Monte Carlo perturbation) specifically to off-grid 115 kWe ICE-CHP yields an AHP consistency ratio of CR = 0.0068 (< 0.05). The Downdraft Fixed-Bed reactor (G-604) ranks decisively \#1 with closeness C* = 0.8815 (90\% Monte Carlo CI: 0.825--0.898; P(Rank \#1) = 100.0\%), far outperforming Plasma (0.5755), Bubbling Fluidized-Bed (0.5590), Entrained Flow (0.5247), Updraft (0.4977), Rotary Kiln (0.4691), and Circulating Fluidized-Bed (0.4610). Crucially, Downdraft remains \#1 (C* = 0.7902) even under homogeneous equal group weights (1/7), confirming that its selection reflects intrinsic low-tar, low-CAPEX, and small-scale modularity advantages rather than subjective weighting---matching the commercial deployment evidence reported in \cite{CardonaGiraldo2025}.
+
+2. Compositional SHAP Screening and Syngas End-Use Classification (Fig. 8b): Applying the physics-informed higher heating value equation (HHV\_s = 12.64 CO + 12.75 H$_2$ + 39.82 CH$_4$) and SHAP feedstock screening rules established by Velandia et al. \cite{Velandia2026} across 133 experimental gasification records confirms why direct ICE-CHP---rather than catalytic BioSNG or liquid fuels---is the optimal valorization route for PQI-54. Experimental pineapple leaf exhibits a high fixed-carbon-to-volatile-matter ratio (FC/VM = 0.484 > 0.20, analogous to olive husk in \cite{Velandia2026}), H/C\_wt = 0.129, and high oxygenation (O/C\_wt = 0.993). Under 400 $^\circ$C air gasification (Config \#2), this produces H$_2$/CO = 0.839 and HHV\_s = 7.82 MJ/Nm$^3$ (7.54--7.61 MJ/Nm$^3$ for Configs \#1 and \#3; vs. 5.91 MJ/Nm$^3$ for Colombian coffee stems \cite{GarciaFreites2020_BCB}), situating PQI-54 unambiguously inside Velandia et al.'s \cite{Velandia2026} Heat/Power (CHP) application domain (H$_2$/CO < 1.6), far from the catalytic H$_2$/CO ≈ 2.0 (methanol/FT) and H$_2$/CO ≈ 3.0 (BioSNG) regimes that require energy-intensive steam/O$_2$ gasification of low-FC/VM feedstocks such as sawdust or miscanthus.
+
+3. Counterfactual ReCiPe 2016 LCA Trade-Offs --- ZNI Diesel vs. SIN Hydro Grid (Fig. 8c--d): Benchmarking our validated ReCiPe 2016 Midpoint (H) lifecycle inventory against both off-grid ZNI diesel (E0: 0.950 kg CO$_2$e/kWh well-to-wheel, including fluvial fuel logistics) and Colombia's hydro-dominated interconnected grid (SIN: 0.164 kg CO$_2$e/kWh \cite{UPME2022}) unveils a striking quantitative convergence with García-Freites et al. \cite{GarciaFreites2020_BB}. In stand-alone mode without storage (E1), burning 26.97 kL/yr of low-load and start-up diesel elevates lifecycle GWP100 to 0.278 kg CO$_2$e/kWh---triggering a +69.6\% GHG penalty relative to the Colombian SIN grid that reproduces the +68\% SIN carbon trap identified for Colombian coffee-stem CHP \cite{GarciaFreites2020_BB}. Integrating the 150 kWh LiFePO$_4$ BESS (E2) directly fulfills the operational mitigation pathway recommended in \cite{GarciaFreites2020_BB} (minimizing fossil start-ups), cutting lifecycle GWP100 to 0.053 kg CO$_2$e/kWh (-94.4\% vs. ZNI diesel and -67.6\% even vs. the SIN hydro grid), and reaching net carbon-negative performance (-0.015 kg CO$_2$e/kWh) when surplus heat and biochar soil credits are accounted for. Across the full ReCiPe 2016 suite (Fig. 8d), E2 reduces 7 of 8 midpoint categories against ZNI diesel---including Fossil Resource Scarcity (-95.8\%), Particulate Matter Formation (-74.0\%), Terrestrial Acidification (-71.3\%), Photochemical Ozone (-65.9\%), Freshwater Ecotoxicity (-51.1\%), and Freshwater Eutrophication (-25.8\%)---while transparently quantifying a +64.6\% Mineral Resource Scarcity (MRS) burden-shifting trade-off attributable to LiFePO$_4$ battery manufacturing (echoing the metal-depletion trade-off highlighted in \cite{GarciaFreites2020_BB}).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Cross-cutting validation summary: AHP--Entropy--TOPSIS gasifier selection \cite{CardonaGiraldo2025}, Velandia et al. \cite{Velandia2026} syngas end-use screening, ReCiPe 2016 counterfactual LCA trade-offs \cite{GarciaFreites2020_BB}, and Colombian modular numbering-up potential \cite{GarciaFreites2020_BCB}.}
+\label{tab:validation4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Analytical Module / Benchmark Case} & \textbf{Primary Metric / Ratio} & \textbf{Reference / Counterfactual} & \textbf{This Study (PQI-54 E2)} & \textbf{Relative Shift / Rank} & \textbf{Engineering \& Policy Implication} \\
+\midrule
+MCDM Gasifier Selection (AHP--Entropy--TOPSIS) \cite{CardonaGiraldo2025} * & Closeness C* (CR = 0.0068) & Plasma (0.576) / BFB (0.559) & Downdraft: 0.8815 [0.825--0.898] & Rank \#1 (P = 100.0\%) & Confirmed \#1 under equal weights (0.790) \\
+Syngas End-Use Screening (SHAP / Eq. 2) \cite{Velandia2026} & H$_2$/CO \& HHVs (MJ/Nm$^3$) & BioSNG (~3) / FT (~2) & H$_2$/CO = 0.839; HHVs = 7.82 & Heat/Power (CHP) & FC/VM = 0.484, O/C = 0.993 $\rightarrow$ ICE-CHP optimal \\
+Colombian Agro-CHP Benchmark \cite{GarciaFreites2020_BCB} & LHV / CGE / eta\_CHP & Coffee Stems: 5.6 / 71\% / 45.6\% & 7.23 / 84.74\% / 69.96\% & +24.4 pp eta\_CHP & 400 $^\circ$C preheat + closed wet-climate pre-drying \\
+LCA GWP100 --- E1 (No BESS) vs. SIN Grid \cite{GarciaFreites2020_BB} & kg CO$_2$e/kWh (WTW) & SIN Hydro Grid: 0.164 & E1 (No BESS): 0.278 & +69.6\% (Penalty) & Reproduces Ref. \cite{GarciaFreites2020_BB} +68\% SIN carbon trap \\
+LCA GWP100 --- E2 (CHP+BESS) vs. ZNI \& SIN * & kg CO$_2$e/kWh (WTW) & ZNI Diesel 0.950 / SIN 0.164 & E2: 0.053 (-0.015 w/ cred.) & -94.4\% / -67.6\% & BESS eliminates start-up diesel; net negative w/ cred. \\
+LCA ReCiPe 2016 Multi-Category Trade-Offs \cite{GarciaFreites2020_BB} & FRS / PMFP / TAP / MRS & ZNI Diesel E0 baseline & -95.8\% / -74.0\% / -71.3\% / +64.6\% & 7/8 reduced; MRS +64.6\% & Transparent LFP mineral burden-shifting; SDGs 3,7,13 \\
+Colombia Modular Scaling (50\% Removal Rule) \cite{GarciaFreites2020_BCB,CardonaGiraldo2025} & 115 kWe units / MWe / kt CO$_2$e & 118.8 kt DM/yr (50\% sust.) & Nat: 534 (61.4 MWe) | ZNI: 134 & 13.13 ML/yr diesel (ZNI) & Modular numbering-up: 35.2 kt CO$_2$e/yr in ZNI \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{paper_fig8_mcdm_ml_lca_en.png}
+\caption{Fig. 8. Cross-cutting validation against Colombian bioenergy frameworks \cite{GarciaFreites2020_BCB,CardonaGiraldo2025,Velandia2026,GarciaFreites2020_BB}: (a) AHP--Entropy--TOPSIS gasifier ranking (CR = 0.0068, 50,000 Monte Carlo $\pm$10\% trials) confirming Downdraft \#1; (b) Velandia et al. \cite{Velandia2026} syngas end-use classification map placing air-blown PQI-54 in the Heat/Power (CHP) domain; (c) counterfactual well-to-wheel GWP100 contrasting ZNI diesel, Colombian SIN hydro grid, E1 (carbon trap), and E2 (BESS-enabled mitigation); (d) ReCiPe 2016 midpoint trade-offs highlighting -94.4\% GWP100 and -74.0\% PMFP alongside +64.6\% MRS mineral burden-shifting.}
+\label{fig:validation4}
+\end{figure}
+
+\section{Practical Engineering Implications, Limitations, and Future Work}
+\subsection{Operational safeguards, modular numbering-up, and regional ZNI replicability}
+Translating these findings into reliable field operation in tropical ZNI environments hinges on three practical engineering safeguards: (i) integrating automated bed thermocouples and a reciprocating movable grate in G-604 to enforce the experimentally derived $\le$ 880 $^\circ$C anti-slagging ceiling against potassium carbonates; (ii) deploying a closed-loop wet Venturi scrubber plus replaceable biomass polishing filter (G-606) with regular condensate management to guarantee engine-grade syngas (< 50 mg/Nm$^3$ tar); and (iii) maintaining strict silo inventory management ($\ge$ 6.0 t DM covered dry storage) paired with an emergency 20 kWth diesel start-up pilot burner on G-601 as a secondary safeguard against extreme > 7-day meteorological harvest disruptions.
+
+Following the modular 'numbering-up' deployment paradigm emphasized by Cardona-Giraldo et al. \cite{CardonaGiraldo2025} and applying the conservative 50\% soil-conservation residue removal cap of García-Freites et al. \cite{GarciaFreites2020_BCB} to Colombia's pineapple cultivation (~33,000 ha, ~237.6 kt DM/yr gross post-harvest leaves $\rightarrow$ 118.8 kt DM/yr sustainable supply), national replication could support up to 534 standardized 115 kWe CHP+BESS modules (61.4 MWe installed, 140.3 kt CO$_2$e/yr mitigation). Targeting solely the ~25\% share located in off-grid ZNI and rural agro-processing corridors (Chocó, Urabá, Meta, Cauca, Putumayo) represents 134 modular plants (15.4 MWe), displacing 13.13 ML/yr of imported fluvial diesel and avoiding 35.2 kt CO$_2$e/yr (Table 8). Consistent with \cite{GarciaFreites2020_BB}, decentralized deployment in diesel-dependent rural frontiers simultaneously advances UN Sustainable Development Goals SDG 3 (Good Health via -74\% particulate reduction), SDG 7 (Affordable Clean Energy), SDG 8 (Rural Agro-Industrial Value Creation), SDG 12 (Circular Residue Valorization), and SDG 13 (Climate Action), and is directly replicable across tropical pineapple, palm, coffee, cacao, and cassava corridors where industrial diesel tariffs exceed \$0.22/kWh.
+
+\subsection{Methodological limitations and future research directions}
+Three methodological boundaries warrant transparent acknowledgement and guide future work. First, thermochemical Models M1--M3 rely on modified equilibrium and empirical pyrolysis splits rather than detailed 1D/3D reactive CFD tar-cracking kinetics \cite{GomezBarea2010}; pilot-scale experimental gasification trials with PQI-54 pineapple leaves are recommended to measure exact raw tar speciation and bed pressure drop across 500-hour endurance runs. Second, Coats--Redfern kinetic parameters were derived at a single heating rate (10 $^\circ$C/min) in air; future work should conduct multi-heating-rate TGA (5, 10, 20, 30 $^\circ$C/min) under both inert (N$_2$) and air atmospheres to apply model-free isoconversional methods (Kissinger--Akahira--Sunose and Flynn--Wall--Ozawa) \cite{Vyazovkin2011} alongside XRF mineral ash characterization. Third, the hourly dispatch model employs a constant electrical conversion efficiency above the 35\% turn-down floor and linear calendar/cycle BESS replacement at Year 10; coupling physics-informed machine learning surrogates (such as CatBoost--SHAP gas composition predictors \cite{Velandia2026}) and electro-thermal battery degradation sub-models into the SimPy DES twin will further enable real-time feedstock blending optimization and predictive maintenance.
+
+\section{Conclusions}
+This study established an experimentally anchored thermochemical, stochastic discrete-event, and after-tax techno-economic optimization framework for an off-grid 115 kWe pineapple-leaf downdraft gasification--ICE CHP system with LiFePO$_4$ battery storage in Non-Interconnected Zones. The main conclusions are:
+
+1. Experimental air-TGA (10 $^\circ$C/min to 900 $^\circ$C) proves that Colombian pineapple leaf (PQI-54) contains 4.50\% db residual ash---39.0\% lower than literature crown benchmarks---cutting the alkali slagging index by 43.5\% (to 0.963 kg K$_2$O/GJ). Complete organic devolatilization reaches 92.3\% by 450 $^\circ$C (E\_a = 80.05 kJ/mol, $R^2$ = 0.9971), while a 0.91\% carbonate decomposition drop above 800 $^\circ$C empirically anchors a $\le$ 880 $^\circ$C reduction-zone ceiling.
+
+2. Across three validated thermochemical models, 400 $^\circ$C air-preheated gasification (Config \#2) achieves 7.23 MJ/Nm$^3$ dry syngas LHV, 84.74\% CGE, 30.34\% electrical efficiency, and 69.96\% overall CHP efficiency (0.719 kg DM/kWh, -8.5\% biomass vs. crown literature and +24.4 pp overall CHP efficiency vs. Colombian coffee-stem benchmarks \cite{GarciaFreites2020_BCB}). Mechanical pressing to 35\% TS (65\% wb) is thermodynamically mandatory: it converts an unfeasible -42.5 kWth raw-leaf drying deficit into a 100\% self-sufficient thermal loop with +21.1 kWth (+37.9 MWh\_th/yr) clean surplus.
+
+3. Multi-objective hourly DES optimization (438,000 h/scenario) identifies an exact Pareto knee at 150 kWh LiFePO$_4$ BESS: bridging overnight < 40.3 kWe turn-down troughs lifts off-grid renewable autonomy from 73.12\% (stand-alone CHP) to 97.83 $\pm$ 0.24\%, slashing diesel consumption by 97.8\% (to 2,175 L/yr), avoiding 262.7 t CO$_2$e/yr, and preserving 89.5\% of pressed cake for animal feed.
+
+4. Dynamic stress-testing reveals an emergent 'pre-drying thermal deadlock' cliff under 5-day rainy-season harvest interruptions: silos $\le$ 5.0 t DM suffer 5,170--5,244 h/yr stockouts as gasifier shutdown cuts off pre-dryer heat, whereas a 6.0 t DM buffer silo (\$14.0k) prevents deadlock completely (0.0 h/yr stockout).
+
+5. Under 15-year after-tax discounted TEA, Colombian Law 1715/2099 alone adds +\$124.3k to NPV, achieving bankable private viability at 0\% FAZNI (+\$204.8k NPV, 25.4\% IRR, 5.93 yr DPB, \$0.270/kWh, 99.85\% Monte Carlo viability). Combining Law 1715 with a 30\% FAZNI grant cuts LCOE by 50.2\% vs. diesel (\$0.217/kWh), yielding +\$280.0k NPV, 33.8\% IRR, 3.99 yr DPB, -\$182.3/t CO$_2$e abatement cost, and 100.0\% financial viability across 10,000 stochastic trials.
+
+6. Controlled subsystem ablation (A0--A4) confirms strict complementarity and tropical lifecycle dominance: the 150 kWh climate-controlled LiFePO$_4$ BESS independently yields +\$89.64k incremental NPV (41.92\% IRR, 3.14 yr DPB, diesel break-even \$0.125/kWh, 100.0\% Monte Carlo viability at 0\% FAZNI and VOLL = \$0), outperforming Lead-Acid OPzS by +\$18.59k and non-climatized LiFePO$_4$ by +\$10.51k, while the \$18.5k ATS/SCADA switchgear pays back on process continuity above just \$372.3 per avoided batch disruption.
+
+7. Cross-cutting multicriteria, ML screening, and counterfactual LCA analyses validate system selection and policy alignment: AHP--Entropy--TOPSIS (CR = 0.0068, 50,000 MC runs \cite{CardonaGiraldo2025}) ranks Downdraft \#1 (C* = 0.8815, P(\#1) = 100\%); SHAP compositional screening \cite{Velandia2026} confirms PQI-54 (FC/VM = 0.484, H$_2$/CO = 0.839, HHV\_s = 7.82 MJ/Nm$^3$) is matched to Heat/Power (CHP); ReCiPe 2016 LCA proves that BESS integration resolves Colombia's +69.6\% SIN hydro-grid carbon trap \cite{GarciaFreites2020_BB} (reaching 0.053 kg CO$_2$e/kWh, -94.4\% vs. ZNI diesel, with +64.6\% MRS mineral trade-off); and modular numbering-up under a 50\% sustainable removal cap supports 134 ZNI plants (15.4 MWe, 13.13 ML/yr diesel displaced).
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{[Author 1 Name]}: Conceptualization, Methodology, Software, Experimental Analysis, Formal Analysis, Writing -- Original Draft, Visualization. \textbf{[Author 2 Name]}: Supervision, Validation, Resources, Writing -- Review \& Editing. \textbf{[Author 3 Name]}: Methodology, Techno-Economic Review, Writing -- Review \& Editing.
+
+\section*{Declaration of Competing Interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Data Availability}
+All experimental TGA/DTG/DTA summaries, Python thermochemical/SimPy DES/TEA/AHP--TOPSIS/ReCiPe 2016 source scripts, verified JSON datasets, and Supplementary Material (Tables S1--S5) are openly archived at \url{https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni}.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references_q1}
+\end{document}
