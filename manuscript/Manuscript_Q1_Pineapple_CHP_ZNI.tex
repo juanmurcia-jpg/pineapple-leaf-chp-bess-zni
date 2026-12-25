@@ -540,6 +540,35 @@ SDG 15 (Targets 15.1, 15.2): Land Life & Ecosystem Protection & 50\% residue soi
 }
 \end{table}
 
+\subsection{Second-Law exergy balance, conservative multi-feedstock stress testing, and gas-cleanup verification}
+To verify strict thermodynamic robustness beyond First-Law energy indicators and preempt upper-bound equilibrium bias, we conducted a Second-Law exergy audit (Szargut chemical exergy correlation $\beta$ = [1.044 + 0.0160(H/C) - 0.3493(O/C)(1 + 0.0531 H/C) + 0.0493(N/C)] / [1 - 0.4124(O/C)], T0 = 298.15 K) coupled with a simultaneous conservative stress test (reducing equilibrium temperature from 950 $^\circ$C throat reference to T\_eq = 850 $^\circ$C strictly beneath the $\le$ 880 $^\circ$C ash-grate anti-slagging ceiling, increasing gasifier wall heat losses from 2\% to 7\%, derating 115 kWe ICE electrical efficiency from 35.8\% to 29.0\%, and lowering fixed CH$_4$ from 3.0\% to 2.0\%):
+
+\begin{equation}
+\eta_{\mathrm{ex,gasif}} = \frac{\dot{E}_{x,\mathrm{syn,ch}}}{\beta \, \dot{m}_{\mathrm{bm}} \, \mathrm{LHV}_{\mathrm{bm}}}, \qquad \eta_{\mathrm{ex,CHP}} = \frac{\dot{W}_e + \dot{Q}_{\mathrm{DH}}\left(1 - T_0/T_{\mathrm{th}}\right)}{\dot{E}_{x,\mathrm{bm}}}
+\end{equation}
+Three critical insights emerge from Table 10 across five independent empirical pineapple-biomass studies [49--53]. First, our assumed PQI-54 dry-basis HHV (17.76 MJ/kg at 4.50\% TGA ash) is demonstrably conservative---sitting 5.3--6.4\% below direct bomb calorimetry of Malaysian MD2 pineapple leaf (18.75 MJ/kg at 7.35\% ash, FC = 34.16\% \cite{Mansor2018_MD2}; note that closing Table 1 of \cite{Mansor2018_MD2} by O-difference gives 18.65 MJ/kg via Channiwala--Parikh) and ash-adjusted Costa Rican pineapple stubble (15.1 $\pm$ 0.8 MJ/kg at 12.9\% moisture = 17.34 MJ/kg db at 12.7\% ash $\rightarrow$ ~18.98 MJ/kg db at 4.50\% ash \cite{HernandezChaverri2022_Stubble}). Second, distinguishing the reactor-exit HGE (96.0\%) from the external control-volume HGE\_net (deducting the 9.92 kW recycled air-preheating enthalpy) yields strictly First-Law-consistent values of 91.1\% (base) and 86.1\% (conservative), while Second-Law exergy efficiencies reach eta\_ex,gasif = 70.0\% / eta\_ex,CHP = 33.8\% (base) and 65.7\% / 27.2\% (conservative)---closely matching MD2 leaf (66.5\% / 27.6\% \cite{Mansor2018_MD2}), with dominant irreversibilities located in the ICE+HX (36--39\% of Ex\_bm) and gasifier (27--31\%). Under the conservative stress test, ER shifts into the standard commercial downdraft window (0.263), dry LHV moderates to 6.23 MJ/Nm$^3$, feed rises to 123.6 kg/h wb (still 3.44x beneath the 425 kg/h ceiling \cite{Silva2022}), and pre-drying remains 100\% self-sufficient (+16.8 kWth surplus; corroborated by experimental Krischer drying measurements of only 0.734 MJ/kg to reach 15--20\% moisture in Costa Rican stubble \cite{HernandezChaverri2022_Stubble}). Third, cross-study CHNS records \cite{Mansor2018_MD2,Montenegro2021_Stubble,Kamusoko2025_Biomass} reveal higher native fuel-N (0.80--1.78\%) and fuel-S (0.04--0.36\%) than woody baselines---raising raw syngas H2S to 100--602 ppmv and NH3 to 6,300--7,890 ppmv---which quantitatively mandates our wet scrubber plus activated-carbon/iron-oxide polishing bed (G-604/G-606), while XRF mineral profiles confirming SiO$_2$ (7.8--11.2\%) and K$_2$O \cite{Montenegro2021_Stubble} alongside high soil-driven ash in unwashed field stubble (6.7--19.1\% \cite{Montenegro2021_Stubble,HernandezChaverri2022_Stubble}; 30.1\% in roots \cite{Mansor2018_MD2}) establish a clean-leaf harvesting specification (< 8\% ash, root-free) and 15--18\% wb dryer exit target (where even 11.4\%-ash stubble retains +24.9 kWth drying surplus).
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\caption{Second-Law exergy balance (Szargut, Eq. 13), external net HGE, and conservative multi-feedstock stress testing (850 $^\circ$C, 7\\% wall loss, 29\\% ICE, 2\\% CH$_4$) across five empirical pineapple-biomass studies [49--53].}
+\label{tab:exergy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Scenario / Empirical Pineapple Feedstock} & \textbf{Ash / HHV (MJ/kg db)} & \textbf{ER / LHV (MJ/Nm3)} & \textbf{CGE / HGE\_net (\%)} & \textbf{eta\_ex,g / CHP (\%)} & \textbf{Feed (kg/h wb) / Dry Surp.} \\
+\midrule
+PQI-54 Base (M3: 950 $^\circ$C throat, 2\% loss, 35.8\% ICE) & 4.50\% / 17.76 & 0.213 / 7.23 & 84.7 / 91.1 & 70.0 / 33.8 & 94.0 (4.52x) / +21.1 kW \\
+PQI-54 Conservative R2 (850 $^\circ$C, 7\% loss, 29\% ICE, 2\% CH$_4$) & 4.50\% / 17.76 & 0.263 / 6.23 & 79.5 / 86.1 & 65.7 / 27.2 & 123.6 (3.44x) / +16.8 kW \\
+PQI-54 Realistic N/S (N=1.40\%, S=0.20\%, Conserv. R2) & 4.50\% / 17.88 & 0.264 / 6.21 & 79.6 / 86.2 & 66.0 / 27.3 & 122.5 (3.47x) / +18.2 kW \\
+MD2 Leaf (Mansor 2018 \cite{Mansor2018_MD2}, O by diff., Conserv. R2) & 7.35\% / 18.75* & 0.267 / 6.20 & 80.0 / 86.6 & 66.5 / 27.6 & 117.2 (3.63x) / +25.2 kW \\
+Crown+Peel (Kamusoko 2025 \cite{Kamusoko2025_Biomass} + 4.5\% ash, Conserv. R2) & 4.50\% / 16.37 & 0.260 / 6.14 & 78.7 / 85.5 & 64.1 / 26.6 & 135.3 (3.14x) / +1.9 kW \\
+CR Stubble (Montenegro 2021 \cite{Montenegro2021_Stubble}, unwashed, Conserv. R2) & 11.36\% / 14.18 & 0.265 / 5.91 & 77.4 / 84.8 & 61.5 / 25.5 & 160.0 (2.66x) / -29.7 (+24.9@18\%) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{paper_fig8_mcdm_ml_lca_en.png}

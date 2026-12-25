@@ -29,7 +29,7 @@ This work addresses all four couplings through an experimentally grounded, fully
 - This manuscript is original, has not been published previously, and is not under consideration elsewhere.
 - All authors have approved the manuscript and agree with its submission to *Energy Conversion and Management*.
 - The authors declare no conflicts of interest.
-- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 48-entry `.bib`) files, **9 main tables** (including quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
+- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 53-entry `.bib`) files, **10 main tables** (including Second-Law exergy/multi-feedstock stress testing and quantitative UN SDG 2030 alignment) (including quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
 
 Thank you for your time and consideration. We look forward to the opportunity to contribute to *Energy Conversion and Management*.
 

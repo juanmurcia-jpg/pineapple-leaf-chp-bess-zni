@@ -488,6 +488,54 @@ BIBTEX_ENTRIES = [
         "address": "Manchester, UK",
         "year": "2019"
     }),
+    ("Mansor2018_MD2", "article", {
+        "author": "Mansor, Adila Maisyarah and Lim, Jeng Shiun and Ani, Farid Nasir and Hashim, Haslenda and Ho, Wai Shin",
+        "title": "Ultimate and Proximate Analysis of Malaysia Pineapple Biomass from MD2 Cultivar for Biofuel Application",
+        "journal": "Chemical Engineering Transactions",
+        "volume": "63",
+        "pages": "127--132",
+        "year": "2018",
+        "doi": "10.3303/CET1863022"
+    }),
+    ("Montenegro2021_Stubble", "article", {
+        "author": "Montenegro, D. and Montero, N. and Hernández, R. A. and Méndez, J.",
+        "title": "Production and characterization of activated carbon from pineapple stubble for removal of methylene blue and surfactants",
+        "journal": "Journal of Applied Research and Technology",
+        "volume": "19",
+        "number": "5",
+        "pages": "521--539",
+        "year": "2021",
+        "doi": "10.22201/icat.24486736e.2021.19.5.1260"
+    }),
+    ("HernandezChaverri2022_Stubble", "article", {
+        "author": "Hernández-Chaverri, R. A. and Mata-Segreda, J. F. and Prado-Barragán, L. A. and Buenrostro-Figueroa, J. J.",
+        "title": "Physical-chemical characterization of pineapple stubble as possible raw material for bioenergetics",
+        "journal": "Revista Internacional de Investigación e Innovación Tecnológica",
+        "volume": "9",
+        "number": "54",
+        "pages": "40--55",
+        "year": "2022"
+    }),
+    ("AmoresMonge2022_Polymers", "article", {
+        "author": "Amores-Monge, Valeria and Goyanes, Silvia and Ribba, Laura and Lopretti, Mary and Sandoval-Barrantes, Manuel and Camacho, Melissa and Corrales-Ureña, Yendry and Vega-Baudrit, José Roberto",
+        "title": "Pineapple Agro-Industrial Biomass to Produce Biomedical Applications in a Circular Economy Context in Costa Rica",
+        "journal": "Polymers",
+        "volume": "14",
+        "number": "22",
+        "pages": "4864",
+        "year": "2022",
+        "doi": "10.3390/polym14224864"
+    }),
+    ("Kamusoko2025_Biomass", "article", {
+        "author": "Kamusoko, Reckson and Mukumba, Patrick",
+        "title": "Pineapple Waste Biorefinery: An Integrated System for Production of Biogas and Marketable Products in South Africa",
+        "journal": "Biomass",
+        "volume": "5",
+        "number": "2",
+        "pages": "17",
+        "year": "2025",
+        "doi": "10.3390/biomass5020017"
+    }),
 ]
 
 CITE_NUM = {k: i + 1 for i, (k, _, _) in enumerate(BIBTEX_ENTRIES)}
@@ -815,6 +863,11 @@ SECTIONS = [
             "Benchmarking our validated ReCiPe 2016 Midpoint (H) lifecycle inventory against both off-grid ZNI diesel (E0: 0.950 kg CO2e/kWh well-to-wheel, including fluvial fuel logistics) and Colombia's hydro-dominated interconnected grid (SIN: 0.164 kg CO2e/kWh [2]) unveils a striking quantitative convergence with [46,48]. In stand-alone mode without storage (E1), burning 26.97 kL/yr of low-load and start-up diesel elevates lifecycle GWP100 to 0.278 kg CO2e/kWh—triggering a +69.6% GHG penalty relative to the Colombian SIN grid that reproduces the +68% SIN carbon trap identified for Colombian coffee-stem CHP [46]. Integrating the 150 kWh LiFePO4 BESS (E2) directly fulfills the operational mitigation pathway recommended in [46,48] (minimizing fossil start-ups), cutting lifecycle GWP100 to 0.053 kg CO2e/kWh (-94.4% vs. ZNI diesel and -67.6% even vs. the SIN hydro grid), and reaching net carbon-negative performance (-0.015 kg CO2e/kWh) when surplus heat and biochar soil credits are accounted for. Across the full ReCiPe 2016 suite (Fig. 8d), E2 reduces 7 of 8 midpoint categories against ZNI diesel—including Fossil Resource Scarcity (-95.8%), Particulate Matter Formation (-74.0%), Terrestrial Acidification (-71.3%), Photochemical Ozone (-65.9%), Freshwater Ecotoxicity (-51.1%), and Freshwater Eutrophication (-25.8%)—while transparently quantifying a +64.6% Mineral Resource Scarcity (MRS) burden-shifting trade-off attributable to LiFePO4 battery manufacturing (echoing the metal-depletion trade-off highlighted in [46]).",
             "4. Quantitative UN SDG 2030 Alignment (Closing the Indexing Gap of [48]): In proposing a four-dimensional sustainability framework linking Colombian agricultural-residue gasification to the 2030 Agenda, García-Freites [48] explicitly identified as an open research frontier the need to reinforce qualitative SDG linkages with quantitative performance indexes. Table 9 directly closes this gap by mapping our verified thermochemical, stochastic DES, after-tax/social TEA, and ReCiPe 2016 indicators onto eight core UN SDG targets (SDGs 2, 3, 7, 8, 10, 12, 13, and 15).",
         ]),
+        ("4.8 Second-Law exergy balance, conservative multi-feedstock stress testing, and gas-cleanup verification", [
+            "To verify strict thermodynamic robustness beyond First-Law energy indicators and preempt upper-bound equilibrium bias, we conducted a Second-Law exergy audit (Szargut chemical exergy correlation beta = [1.044 + 0.0160(H/C) - 0.3493(O/C)(1 + 0.0531 H/C) + 0.0493(N/C)] / [1 - 0.4124(O/C)], T0 = 298.15 K) coupled with a simultaneous conservative stress test (reducing equilibrium temperature from 950 °C throat reference to T_eq = 850 °C strictly beneath the <= 880 °C ash-grate anti-slagging ceiling, increasing gasifier wall heat losses from 2% to 7%, derating 115 kWe ICE electrical efficiency from 35.8% to 29.0%, and lowering fixed CH4 from 3.0% to 2.0%):",
+            "EQ: eta_ex,gasif = Ex_syn,ch / (beta * m_bm * LHV_bm) ;  eta_ex,CHP = [ W_e + Q_DH * (1 - T_0 / T_th) ] / Ex_bm   (13)",
+            "Three critical insights emerge from Table 10 across five independent empirical pineapple-biomass studies [49–53]. First, our assumed PQI-54 dry-basis HHV (17.76 MJ/kg at 4.50% TGA ash) is demonstrably conservative—sitting 5.3–6.4% below direct bomb calorimetry of Malaysian MD2 pineapple leaf (18.75 MJ/kg at 7.35% ash, FC = 34.16% [49]; note that closing Table 1 of [49] by O-difference gives 18.65 MJ/kg via Channiwala–Parikh) and ash-adjusted Costa Rican pineapple stubble (15.1 +/- 0.8 MJ/kg at 12.9% moisture = 17.34 MJ/kg db at 12.7% ash -> ~18.98 MJ/kg db at 4.50% ash [51]). Second, distinguishing the reactor-exit HGE (96.0%) from the external control-volume HGE_net (deducting the 9.92 kW recycled air-preheating enthalpy) yields strictly First-Law-consistent values of 91.1% (base) and 86.1% (conservative), while Second-Law exergy efficiencies reach eta_ex,gasif = 70.0% / eta_ex,CHP = 33.8% (base) and 65.7% / 27.2% (conservative)—closely matching MD2 leaf (66.5% / 27.6% [49]), with dominant irreversibilities located in the ICE+HX (36–39% of Ex_bm) and gasifier (27–31%). Under the conservative stress test, ER shifts into the standard commercial downdraft window (0.263), dry LHV moderates to 6.23 MJ/Nm^3, feed rises to 123.6 kg/h wb (still 3.44x beneath the 425 kg/h ceiling [47]), and pre-drying remains 100% self-sufficient (+16.8 kWth surplus; corroborated by experimental Krischer drying measurements of only 0.734 MJ/kg to reach 15–20% moisture in Costa Rican stubble [51]). Third, cross-study CHNS records [49,50,53] reveal higher native fuel-N (0.80–1.78%) and fuel-S (0.04–0.36%) than woody baselines—raising raw syngas H2S to 100–602 ppmv and NH3 to 6,300–7,890 ppmv—which quantitatively mandates our wet scrubber plus activated-carbon/iron-oxide polishing bed (G-604/G-606), while XRF mineral profiles confirming SiO2 (7.8–11.2%) and K2O [50] alongside high soil-driven ash in unwashed field stubble (6.7–19.1% [50,51]; 30.1% in roots [49]) establish a clean-leaf harvesting specification (< 8% ash, root-free) and 15–18% wb dryer exit target (where even 11.4%-ash stubble retains +24.9 kWth drying surplus).",
+        ]),
     ]),
 
     ("5. Practical Engineering Implications, Limitations, and Future Work", [
@@ -851,6 +904,16 @@ TABLE9_ROWS = [
     ["SDG 12 (Targets 12.2, 12.5): Circularity", "Resource Efficiency", "Hot Gas Efficiency (HGE), Carbon Conversion (CCE) & waste", "HGE 96.0%, CCE 94.65%, 5.35% C -> K-rich biochar/ash soil amendment"],
     ["SDG 10 (Targets 10.1, 10.2): Equality", "Territorial ZNI Equity", "Cooperative ESAL governance & FSSRI public subsidy savings", "State FAZNI grant recovered <1.8 yr via 97.3 kL/yr displaced ZNI diesel"],
     ["SDG 15 (Targets 15.1, 15.2): Land Life", "Ecosystem Protection", "50% residue soil-cover cap [43,48] & Freshwater Ecotoxicity", "50% field mulch retained for soil organic carbon; -51.1% FETP impact"],
+]
+
+TABLE10_HEADER = ["Scenario / Empirical Pineapple Feedstock", "Ash / HHV (MJ/kg db)", "ER / LHV (MJ/Nm3)", "CGE / HGE_net (%)", "eta_ex,g / CHP (%)", "Feed (kg/h wb) / Dry Surp."]
+TABLE10_ROWS = [
+    ["PQI-54 Base (M3: 950 °C throat, 2% loss, 35.8% ICE)", "4.50% / 17.76", "0.213 / 7.23", "84.7 / 91.1", "70.0 / 33.8", "94.0 (4.52x) / +21.1 kW"],
+    ["PQI-54 Conservative R2 (850 °C, 7% loss, 29% ICE, 2% CH4)", "4.50% / 17.76", "0.263 / 6.23", "79.5 / 86.1", "65.7 / 27.2", "123.6 (3.44x) / +16.8 kW"],
+    ["PQI-54 Realistic N/S (N=1.40%, S=0.20%, Conserv. R2)", "4.50% / 17.88", "0.264 / 6.21", "79.6 / 86.2", "66.0 / 27.3", "122.5 (3.47x) / +18.2 kW"],
+    ["MD2 Leaf (Mansor 2018 [49], O by diff., Conserv. R2)", "7.35% / 18.75*", "0.267 / 6.20", "80.0 / 86.6", "66.5 / 27.6", "117.2 (3.63x) / +25.2 kW"],
+    ["Crown+Peel (Kamusoko 2025 [53] + 4.5% ash, Conserv. R2)", "4.50% / 16.37", "0.260 / 6.14", "78.7 / 85.5", "64.1 / 26.6", "135.3 (3.14x) / +1.9 kW"],
+    ["CR Stubble (Montenegro 2021 [50], unwashed, Conserv. R2)", "11.36% / 14.18", "0.265 / 5.91", "77.4 / 84.8", "61.5 / 25.5", "160.0 (2.66x) / -29.7 (+24.9@18%)"],
 ]
 
 FIGURE_CAPTIONS = [
@@ -1164,6 +1227,9 @@ def build_docx(out_path):
                                  TABLE8_HEADER, TABLE8_ROWS, font_size=7.3)
                 add_styled_table(doc, "Table 9. Quantitative mapping of verified pineapple-leaf CHP–BESS performance indicators onto UN 2030 Sustainable Development Goals, directly resolving the qualitative-to-quantitative SDG indexing gap identified by García-Freites [48].",
                                  TABLE9_HEADER, TABLE9_ROWS, font_size=7.3)
+            if sub_title.startswith("4.8 "):
+                add_styled_table(doc, "Table 10. Second-Law exergy balance (Szargut, Eq. 13), external net HGE, and conservative multi-feedstock stress testing (850 °C, 7% wall loss, 29% ICE, 2% CH4) across five empirical pineapple-biomass studies [49–53]. (*Direct bomb calorimetry; drying surplus for 11.36%-ash stubble recovers to +24.9 kWth at 60%->18% wb.)",
+                                 TABLE10_HEADER, TABLE10_ROWS, font_size=7.1)
                 add_figure_block(doc, FIGURE_CAPTIONS[7][0], FIGURE_CAPTIONS[7][1], width_in=6.5)
 
     # Back Matter (CRediT, Competing Interests, Data Availability, Acknowledgments)
@@ -1294,6 +1360,7 @@ TEX_EQUATIONS = {
     "(10)": r"\mathrm{MAC} = \frac{-\mathrm{NPV}_{\mathrm{CHP}}}{\sum_{t=1}^{15} \Delta \mathrm{CO_2e}_t (1+r)^{-t}}",
     "(11)": r"\mathrm{MIRR} = \left[\frac{\sum_{t=1}^{N} \mathrm{CF}_t^+(1+k_{rr})^{N-t}}{-\sum_{t=0}^{N} \mathrm{CF}_t^-(1+k_{fr})^{-t}}\right]^{1/N} - 1",
     "(12)": r"\Delta I_k = I_k(\mathrm{Bioenergy\ CHP{+}BESS}) - \left[I_k(\mathrm{Ref.\ Power}) + I_k(\mathrm{Residue\ Disposal}) + I_k(\mathrm{Aux.\ Heat})\right]",
+    "(13)": r"\eta_{\mathrm{ex,gasif}} = \frac{\dot{E}_{x,\mathrm{syn,ch}}}{\beta \, \dot{m}_{\mathrm{bm}} \, \mathrm{LHV}_{\mathrm{bm}}}, \qquad \eta_{\mathrm{ex,CHP}} = \frac{\dot{W}_e + \dot{Q}_{\mathrm{DH}}\left(1 - T_0/T_{\mathrm{th}}\right)}{\dot{E}_{x,\mathrm{bm}}}",
 }
 
 
@@ -1418,6 +1485,8 @@ def build_latex(out_path):
             elif sub_title.startswith("4.7 "):
                 L.append(make_tex_table("tab:validation4", "Cross-cutting validation summary: AHP--Entropy--TOPSIS gasifier selection [44], Velandia et al. [45] syngas end-use screening, ReCiPe 2016 counterfactual LCA trade-offs [46], and Colombian modular numbering-up potential [43].", TABLE8_HEADER, TABLE8_ROWS))
                 L.append(make_tex_table("tab:sdg", "Quantitative mapping of verified pineapple-leaf CHP--BESS performance indicators onto UN 2030 Sustainable Development Goals, directly resolving the qualitative-to-quantitative SDG indexing gap identified by García-Freites [48].", TABLE9_HEADER, TABLE9_ROWS))
+            if sub_title.startswith("4.8 "):
+                L.append(make_tex_table("tab:exergy", "Second-Law exergy balance (Szargut, Eq. 13), external net HGE, and conservative multi-feedstock stress testing (850 °C, 7\% wall loss, 29\% ICE, 2\% CH4) across five empirical pineapple-biomass studies [49--53].", TABLE10_HEADER, TABLE10_ROWS))
                 L.append(make_tex_figure("fig:validation4", FIGURE_CAPTIONS[7][0], FIGURE_CAPTIONS[7][1]))
 
     L += [
@@ -1473,7 +1542,7 @@ This work addresses all four couplings through an experimentally grounded, fully
 - This manuscript is original, has not been published previously, and is not under consideration elsewhere.
 - All authors have approved the manuscript and agree with its submission to *Energy Conversion and Management*.
 - The authors declare no conflicts of interest.
-- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 48-entry `.bib`) files, **9 main tables** (including quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
+- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 53-entry `.bib`) files, **10 main tables** (including Second-Law exergy/multi-feedstock stress testing and quantitative UN SDG 2030 alignment) (including quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
 
 Thank you for your time and consideration. We look forward to the opportunity to contribute to *Energy Conversion and Management*.
 

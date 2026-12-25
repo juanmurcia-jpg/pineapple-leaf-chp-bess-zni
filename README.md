@@ -22,6 +22,7 @@ Open-source, fully reproducible multiscale modeling, hourly stochastic discrete-
 | **15-yr After-Tax TEA (30% FAZNI)** | LCOE / NPV / MIRR / DPB / MAC / MC $P(\text{NPV}>0)$ | **\$0.217/kWh** (−50.2%) / **+\$280.0k** / **22.20% MIRR** (WACC 15%) / **3.99 yr** / **−\$182.3/t CO₂e** / **100.0%** |
 | **MGA-DNP Social & UN SDGs 2030** | Social VPNS / TIRS / MIRR_S / RBC_S / SDG Matrix | **+1,557.6 MM COP** (+\$375.3k) / **27.66%** / **16.99%** / **1.57** / **8 UN SDGs quantified** (Table 9) |
 | **ATS + BESS Ablation (0% FAZNI, VOLL=\$0)** | Incremental Solo BESS (`A2 − A1`, 150 kWh LFP+HVAC) | **+\$89.64k ΔNPV** / **41.92% IRR** / **3.14 yr DPB** / **\$0.125/kWh** diesel floor / **100.0% MC** |
+| **Second-Law Exergy & R2 Stress Test** | Szargut $\eta_{\text{ex,gasif}}$ / $\eta_{\text{ex,CHP}}$ / `HGE_net` | **70.0% / 33.8% / 91.1%** (Base) · **65.7% / 27.2% / 86.1%** (Conserv. 850 °C, 7% loss, 29% ICE; MD2 leaf **66.5% / 27.6%**) |
 | **MCDM & Counterfactual LCA** | AHP–Entropy–TOPSIS / ReCiPe 2016 `GWP100` & `MRS` | **Downdraft #1** ($C^*=0.8815$, `CR=0.0068`) / **0.053 kg CO₂e/kWh** (−94.4% vs. ZNI, −67.6% vs. SIN; `MRS +64.6%`) |
 
 ---
@@ -45,7 +46,8 @@ pineapple-leaf-chp-bess-zni/
 │   ├── generar_figuras_paper_q1_en.py        # Reproduces Figs. 1-6 & Graphical Abstract (300 dpi)
 │   ├── generar_fig7_paper_q1_en.py           # Reproduces Fig. 7 (ATS + BESS Ablation, 300 dpi)
 │   ├── generar_fig8_paper_q1_en.py           # Reproduces Fig. 8 (MCDM, End-Use & LCA, 300 dpi)
-│   └── generar_tea_gasificacion_zni_burk_excel.py # Generates 19-sheet live Burk + MGA-DNP workbook
+│   ├── generar_tea_gasificacion_zni_burk_excel.py # Generates 19-sheet live Burk + MGA-DNP workbook
+│   └── auditoria_exergia_y_sensibilidad_pina.py   # Szargut 2nd-Law exergy & 5-study pineapple stress test
 ├── models/
 │   └── TEA_Gasificacion_ZNI_Burk_v1.0.xlsx   # Live 19-tab Excel model (HGE/CCE, MIRR, MGA_DNP_Social, 0 errors)
 ├── interactive/
@@ -66,7 +68,7 @@ pineapple-leaf-chp-bess-zni/
 │   └── paper_fig1..8_*.png (all 300 dpi)
 └── manuscript/
     ├── Manuscript_Q1_Pineapple_CHP_ZNI.tex
-    ├── references_q1.bib                     # 48 Q1 references (incl. Silva 2022 & Garcia-Freites 2019)
+    ├── references_q1.bib                     # 53 Q1 references (incl. 5 empirical pineapple biomass studies 2018-2025)
     ├── Supplementary_Material_Q1_Pineapple_CHP_ZNI.docx
     └── Cover_Letter_Q1_ECM.md
 ```
