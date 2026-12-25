@@ -15,11 +15,12 @@ Open-source, fully reproducible multiscale modeling, hourly stochastic discrete-
 | Layer | Core Metric | Result (`E2` / `A2` Optimal Design) |
 | :--- | :--- | :--- |
 | **Experimental Air-TGA (PQI-54)** | Dry-basis ash / Alkali slagging index / Ceiling | **4.50% db** (−39.0% vs. crown lit.) / **0.963 kg K₂O/GJ** (−43.5%) / **≤ 880 °C** |
-| **Thermochemical CHP (Model M3, #2)** | Dry syngas LHV / CGE / Overall $\eta_{\text{CHP}}$ | **7.23 MJ/Nm³** / **84.74%** / **69.96%** (+24.4 pp vs. coffee stems) |
+| **Thermochemical CHP (Model M3, #2)** | Dry syngas LHV / CGE / HGE / CCE / $\eta_{\text{CHP}}$ | **7.23 MJ/Nm³** / **84.74%** / **96.00%** / **94.65%** / **69.96%** (94.0 kg/h wb, **4.52×** under 425 kg/h downdraft ceiling) |
 | **Waste-Heat Pre-Drying Closure** | 65% → 12% wb (35% TS pressed) | **100% closed** (+21.1 kWth / +37.9 MWh_th/yr surplus vs. −42.5 kWth raw deficit) |
 | **Hourly Stochastic DES (50 yrs)** | Renewable autonomy / Residual diesel / Feed preserved | **97.83 ± 0.24%** / **2,175 L/yr** (−97.8%) / **89.5%** pressed cake preserved |
 | **Thermal Deadlock Safeguard** | Dry buffer silo threshold (5-day rainy outage) | **≥ 6.0 t DM** (0.0 h/yr stockout vs. 5,170 h/yr deadlock at ≤ 5.0 t DM) |
-| **15-yr After-Tax TEA (30% FAZNI)** | LCOE / NPV / IRR / DPB / MAC / MC $P(\text{NPV}>0)$ | **\$0.217/kWh** (−50.2%) / **+\$280.0k** / **33.8%** / **3.99 yr** / **−\$182.3/t CO₂e** / **100.0%** |
+| **15-yr After-Tax TEA (30% FAZNI)** | LCOE / NPV / MIRR / DPB / MAC / MC $P(\text{NPV}>0)$ | **\$0.217/kWh** (−50.2%) / **+\$280.0k** / **22.20% MIRR** (WACC 15%) / **3.99 yr** / **−\$182.3/t CO₂e** / **100.0%** |
+| **MGA-DNP Social & UN SDGs 2030** | Social VPNS / TIRS / MIRR_S / RBC_S / SDG Matrix | **+1,557.6 MM COP** (+\$375.3k) / **27.66%** / **16.99%** / **1.57** / **8 UN SDGs quantified** (Table 9) |
 | **ATS + BESS Ablation (0% FAZNI, VOLL=\$0)** | Incremental Solo BESS (`A2 − A1`, 150 kWh LFP+HVAC) | **+\$89.64k ΔNPV** / **41.92% IRR** / **3.14 yr DPB** / **\$0.125/kWh** diesel floor / **100.0% MC** |
 | **MCDM & Counterfactual LCA** | AHP–Entropy–TOPSIS / ReCiPe 2016 `GWP100` & `MRS` | **Downdraft #1** ($C^*=0.8815$, `CR=0.0068`) / **0.053 kg CO₂e/kWh** (−94.4% vs. ZNI, −67.6% vs. SIN; `MRS +64.6%`) |
 
@@ -43,7 +44,12 @@ pineapple-leaf-chp-bess-zni/
 │   ├── replicacion_4papers_q1_pina.py        # AHP-Entropy-TOPSIS, SHAP screening & SIN/ZNI LCA
 │   ├── generar_figuras_paper_q1_en.py        # Reproduces Figs. 1-6 & Graphical Abstract (300 dpi)
 │   ├── generar_fig7_paper_q1_en.py           # Reproduces Fig. 7 (ATS + BESS Ablation, 300 dpi)
-│   └── generar_fig8_paper_q1_en.py           # Reproduces Fig. 8 (MCDM, End-Use & LCA, 300 dpi)
+│   ├── generar_fig8_paper_q1_en.py           # Reproduces Fig. 8 (MCDM, End-Use & LCA, 300 dpi)
+│   └── generar_tea_gasificacion_zni_burk_excel.py # Generates 19-sheet live Burk + MGA-DNP workbook
+├── models/
+│   └── TEA_Gasificacion_ZNI_Burk_v1.0.xlsx   # Live 19-tab Excel model (HGE/CCE, MIRR, MGA_DNP_Social, 0 errors)
+├── interactive/
+│   └── modelo_interactivo_gasificacion_zni.html # Self-contained interactive CHP+BESS web simulator
 ├── data/
 │   ├── resultados_tga_hoja_pina_exp.json
 │   ├── resultados_gasificacion_pina.json
@@ -60,7 +66,7 @@ pineapple-leaf-chp-bess-zni/
 │   └── paper_fig1..8_*.png (all 300 dpi)
 └── manuscript/
     ├── Manuscript_Q1_Pineapple_CHP_ZNI.tex
-    ├── references_q1.bib
+    ├── references_q1.bib                     # 48 Q1 references (incl. Silva 2022 & Garcia-Freites 2019)
     ├── Supplementary_Material_Q1_Pineapple_CHP_ZNI.docx
     └── Cover_Letter_Q1_ECM.md
 ```

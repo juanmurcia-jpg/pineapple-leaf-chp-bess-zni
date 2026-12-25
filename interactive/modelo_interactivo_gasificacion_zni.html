@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelo Interactivo · Gasificación Downdraft CHP + BESS (Bajo Atrato ZNI)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    input[type="range"] {
+      height: 6px;
+      border-radius: 9999px;
+      cursor: pointer;
+    }
+    .tab-btn {
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .node-hit { cursor: pointer; }
+    .node-hit:hover rect, .node-hit:hover circle { filter: brightness(1.08); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            Gemelo Interactivo · Gasificación Downdraft CHP + BESS LiFePO₄
+          </h1>
+          <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">
+            Hoja de Piña PQI-54 · Bajo Atrato (ZNI)
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Calibrado a la Tesis Doctoral v2.5 (TGA PQI-54, M1–M4, SimPy DES, TEA Burk + MGA-DNP, ACV ReCiPe 2016, Silva 2022 &amp; García-Freites 2019).
+        </p>
+      </div>
+      <!-- Quick Presets -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button data-preset="optimo" class="preset-btn px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Óptimo #2 (400 °C)
+        </button>
+        <button data-preset="cfg1" class="preset-btn px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          Config #1 (25 °C)
+        </button>
+        <button data-preset="nobess" class="preset-btn px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          Sin BESS (E1)
+        </button>
+        <button data-preset="wet" class="preset-btn px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          Estrés Humedad 28%
+        </button>
+        <button data-preset="scaleup" class="preset-btn px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+          Sobrecarga &gt;200 kWe
+        </button>
+      </div>
+    </header>
+
+    <!-- Top KPI Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">CGE / HGE / CCE</div>
+        <div id="kpi-eff" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5 text-[var(--foreground)]">84.8 / 96.0 / 94.7%</div>
+        <div id="kpi-chp" class="text-xs text-[var(--muted-foreground)] mt-0.5">η_CHP: 70.0%</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Syngas LHV · H₂/CO</div>
+        <div id="kpi-lhv" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5 text-[var(--foreground)]">7.23 MJ/Nm³</div>
+        <div id="kpi-h2co" class="text-xs text-[var(--muted-foreground)] mt-0.5">H₂/CO: 0.839 · CHP–ICE</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Alimentación (bh)</div>
+        <div id="kpi-feed" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5 text-[var(--foreground)]">94.0 kg/h</div>
+        <div id="kpi-margin" class="text-xs font-medium mt-0.5 text-[var(--success)]">4.52× bajo techo 425</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">Autonomía ZNI</div>
+        <div id="kpi-auto" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5 text-[var(--foreground)]">97.83%</div>
+        <div id="kpi-besslife" class="text-xs text-[var(--muted-foreground)] mt-0.5">BESS: 11.1 a (22 °C)</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">LCOE · MIRR Priv/Soc</div>
+        <div id="kpi-lcoe" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5 text-[var(--foreground)]">$0.217/kWh</div>
+        <div id="kpi-mirr" class="text-xs text-[var(--muted-foreground)] mt-0.5">MIRR 22.2% · M_S 17.0%</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-xs text-[var(--muted-foreground)]">GWP100 (Net LCIA)</div>
+        <div id="kpi-gwp" class="text-sm sm:text-base font-bold font-mono tabular-nums mt-0.5 text-[var(--foreground)]">0.053 kg CO₂e</div>
+        <div id="kpi-gwp-red" class="text-xs font-medium mt-0.5 text-[var(--success)]">−94.4% vs E0 Diésel</div>
+      </div>
+    </section>
+
+    <!-- Alert Banner (dynamic operational warnings) -->
+    <div id="alert-box" class="hidden rounded-lg border px-3 py-2 text-xs flex items-start gap-2"></div>
+
+    <!-- Main Layout: Left Controls + Right Visualization -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Controls Column -->
+      <aside class="lg:col-span-4 xl:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-3.5">
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">Parámetros de Operación</h2>
+          <button id="toggle-controls-mobile" class="lg:hidden text-xs text-[var(--primary)] font-medium">Ocultar</button>
+        </div>
+
+        <div id="controls-body" class="space-y-3.5">
+          <!-- Power -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="sl-power" class="text-[var(--muted-foreground)]">Potencia nominal CHP</label>
+              <span id="val-power" class="font-mono font-semibold tabular-nums">115 kWe</span>
+            </div>
+            <input id="sl-power" type="range" min="40" max="250" step="5" value="115" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>40 kWe</span><span>Ópt. &lt;200 kWe</span><span>250 kWe</span>
+            </div>
+          </div>
+
+          <!-- ER -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="sl-er" class="text-[var(--muted-foreground)]">Relación equivalencia (ER)</label>
+              <span id="val-er" class="font-mono font-semibold tabular-nums">0.213</span>
+            </div>
+            <input id="sl-er" type="range" min="0.18" max="0.36" step="0.003" value="0.213" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>0.18 (rico)</span><span>0.21–0.26</span><span>0.36 (pobre)</span>
+            </div>
+          </div>
+
+          <!-- Air preheat -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="sl-tair" class="text-[var(--muted-foreground)]">Precalentamiento aire</label>
+              <span id="val-tair" class="font-mono font-semibold tabular-nums">400 °C</span>
+            </div>
+            <input id="sl-tair" type="range" min="25" max="450" step="25" value="400" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>25 °C (#1)</span><span>400 °C (#2)</span><span>450 °C</span>
+            </div>
+          </div>
+
+          <!-- Moisture -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="sl-moist" class="text-[var(--muted-foreground)]">Humedad post-secado (bh)</label>
+              <span id="val-moist" class="font-mono font-semibold tabular-nums">12.0%</span>
+            </div>
+            <input id="sl-moist" type="range" min="8" max="30" step="1" value="12" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>8%</span><span>Diseño 12%</span><span>Tope 25%+</span>
+            </div>
+          </div>
+
+          <hr class="border-[var(--border)]" />
+
+          <!-- BESS -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="sl-bess" class="text-[var(--muted-foreground)]">Banco BESS LiFePO₄</label>
+              <span id="val-bess" class="font-mono font-semibold tabular-nums">150 kWh</span>
+            </div>
+            <input id="sl-bess" type="range" min="0" max="250" step="15" value="150" class="w-full accent-[var(--primary)]" />
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+              <span>0 (E1)</span><span>Ópt. 150</span><span>250 kWh</span>
+            </div>
+          </div>
+
+          <!-- Toggles -->
+          <div class="space-y-2 pt-1">
+            <label class="flex items-center justify-between gap-2 text-xs cursor-pointer">
+              <span class="text-[var(--foreground)]">Cabina HVAC 22 °C (vs. 34 °C Chocó)</span>
+              <input id="chk-hvac" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4" />
+            </label>
+            <label class="flex items-center justify-between gap-2 text-xs cursor-pointer">
+              <span class="text-[var(--foreground)]">Incentivos Ley 1715 / 2099</span>
+              <input id="chk-1715" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4" />
+            </label>
+            <label class="flex items-center justify-between gap-2 text-xs cursor-pointer">
+              <span class="text-[var(--foreground)]">Créditos Biochar + Calor Residual</span>
+              <input id="chk-biochar" type="checkbox" class="accent-[var(--primary)] w-4 h-4" />
+            </label>
+          </div>
+
+          <hr class="border-[var(--border)]" />
+
+          <!-- FAZNI -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="sl-fazni" class="text-[var(--muted-foreground)]">Cofinanciación FAZNI</label>
+              <span id="val-fazni" class="font-mono font-semibold tabular-nums">30%</span>
+            </div>
+            <input id="sl-fazni" type="range" min="0" max="50" step="5" value="30" class="w-full accent-[var(--primary)]" />
+          </div>
+
+          <!-- Diesel tariff -->
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <label for="sl-diesel" class="text-[var(--muted-foreground)]">Tarifa diésel ZNI</label>
+              <span id="val-diesel" class="font-mono font-semibold tabular-nums">1,400 COP/kWh</span>
+            </div>
+            <input id="sl-diesel" type="range" min="1000" max="1800" step="50" value="1400" class="w-full accent-[var(--primary)]" />
+          </div>
+
+          <!-- Biomass Card -->
+          <div class="rounded-md bg-[var(--background)] border border-[var(--border)] p-2.5 text-xs space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Biomasa: Hoja Piña PQI-54 (TGA)</div>
+            <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[var(--muted-foreground)] font-mono">
+              <span>C: 44.87% bs</span><span>H: 5.77% bs</span>
+              <span>O: 44.55% bs</span><span>Ceniza: 4.50%</span>
+              <span>LHV_db: 16.50 MJ/kg</span><span>FC/VM: 0.484</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Visualization Column -->
+      <main class="lg:col-span-8 xl:col-span-9 space-y-3 min-w-0">
+
+        <!-- Tabs -->
+        <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]">
+          <button data-tab="pfd" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">
+            1. Diagrama PFD &amp; Reactor
+          </button>
+          <button data-tab="thermo" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            2. Termoquímica &amp; Syngas
+          </button>
+          <button data-tab="dispatch" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            3. Despacho Horario 24h (BESS)
+          </button>
+          <button data-tab="tea" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+            4. TEA, MGA-DNP &amp; ACV/ODS
+          </button>
+        </nav>
+
+        <!-- TAB 1: Animated PFD & Downdraft Cutaway -->
+        <section id="panel-pfd" class="tab-panel space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="text-xs font-semibold text-[var(--foreground)]">
+                Flujo de Proceso Interactivo (haz clic en cualquier unidad para inspeccionar su balance)
+              </div>
+              <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+                <span id="pfd-temp-badge" class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">T_red: 865 °C</span>
+                <button id="btn-anim" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-medium">Pausar flujo</button>
+              </div>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <canvas id="canvas-pfd" width="880" height="400" class="w-full min-w-[660px] h-auto rounded-md"></canvas>
+            </div>
+          </div>
+
+          <!-- Equipment Inspector -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span id="insp-tag" class="px-2 py-0.5 text-xs font-mono font-bold rounded bg-[var(--primary)] text-[var(--primary-foreground)]">G-602</span>
+                <h3 id="insp-title" class="text-sm font-semibold text-[var(--foreground)]">Gasificador Downdraft de Lecho Fijo (Imbert)</h3>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <button data-unit="dryer" class="unit-pill px-2 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--background)]">Presecador</button>
+                <button data-unit="reactor" class="unit-pill px-2 py-0.5 text-xs rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">Reactor</button>
+                <button data-unit="cleanup" class="unit-pill px-2 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--background)]">Limpieza</button>
+                <button data-unit="ice" class="unit-pill px-2 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--background)]">Motor CHP</button>
+                <button data-unit="bess" class="unit-pill px-2 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--background)]">ATS + BESS</button>
+              </div>
+            </div>
+            <p id="insp-desc" class="text-xs text-[var(--muted-foreground)] mb-2.5"></p>
+            <div id="insp-metrics" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Thermochemistry & Syngas -->
+        <section id="panel-thermo" class="tab-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Syngas Composition -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Composición Syngas (% vol. base seca)</h3>
+                <span id="th-ygas" class="text-xs font-mono text-[var(--muted-foreground)]">Y_gas: 1.93 Nm³/kg bs</span>
+              </div>
+              <div id="syngas-bars" class="space-y-2"></div>
+              <div class="pt-2 border-t border-[var(--border)] grid grid-cols-3 gap-2 text-xs font-mono">
+                <div class="bg-[var(--background)] rounded p-2">
+                  <div class="text-[var(--muted-foreground)]">LHV seco</div>
+                  <div id="th-lhv" class="font-bold mt-0.5">7.23 MJ/Nm³</div>
+                </div>
+                <div class="bg-[var(--background)] rounded p-2">
+                  <div class="text-[var(--muted-foreground)]">HHV seco</div>
+                  <div id="th-hhv" class="font-bold mt-0.5">7.82 MJ/Nm³</div>
+                </div>
+                <div class="bg-[var(--background)] rounded p-2">
+                  <div class="text-[var(--muted-foreground)]">Alquitrán est.</div>
+                  <div id="th-tar" class="font-bold mt-0.5">0.08 g/Nm³</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Parametric Curve ER -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Sensibilidad vs. ER (LHV, CGE y HGE)</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">Punto actual marcado</span>
+              </div>
+              <canvas id="canvas-er" width="440" height="230" class="w-full h-auto"></canvas>
+            </div>
+          </div>
+
+          <!-- Energy Balance & Velandia Screening -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Balance Energético del Módulo CHP (kW)</h3>
+                <span id="th-qbio" class="text-xs font-mono text-[var(--muted-foreground)]">Q_bio: 379.1 kW</span>
+              </div>
+              <div id="energy-bars" class="space-y-2"></div>
+            </div>
+
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+              <h3 class="text-sm font-semibold">Tamizaje de Uso Final (Velandia 2026) &amp; Escala (Silva 2022)</h3>
+              <div class="space-y-2 text-xs">
+                <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between items-center">
+                  <div>
+                    <div class="font-semibold text-[var(--foreground)]">Ruta Óptima de Syngas</div>
+                    <div id="velandia-detail" class="text-[var(--muted-foreground)]">H₂/CO = 0.839 · HHV = 7.82 MJ/Nm³ → Motor ICE–CHP</div>
+                  </div>
+                  <span id="velandia-badge" class="px-2 py-0.5 rounded font-semibold bg-[var(--card)] border border-[var(--success)] text-[var(--success)]">CHP–ICE</span>
+                </div>
+                <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between items-center">
+                  <div>
+                    <div class="font-semibold text-[var(--foreground)]">Techo Físico Downdraft (≤ 425 kg/h bh)</div>
+                    <div id="silva-detail" class="text-[var(--muted-foreground)]">94.0 kg/h bh (22.1% del techo) · Margen 4.52× → Numbering-up</div>
+                  </div>
+                  <span id="silva-badge" class="px-2 py-0.5 rounded font-semibold bg-[var(--card)] border border-[var(--success)] text-[var(--success)]">SEGURO</span>
+                </div>
+                <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between items-center">
+                  <div>
+                    <div class="font-semibold text-[var(--foreground)]">Riesgo Escorificación K₂O (T_red vs. 900 °C)</div>
+                    <div id="slag-detail" class="text-[var(--muted-foreground)]">T_red = 865 °C (&lt; 900 °C) · Parrilla móvil + lecho fijo seguro</div>
+                  </div>
+                  <span id="slag-badge" class="px-2 py-0.5 rounded font-semibold bg-[var(--card)] border border-[var(--success)] text-[var(--success)]">CONTROLADO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: 24h Hourly Dispatch -->
+        <section id="panel-dispatch" class="tab-panel hidden space-y-3">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-semibold">Despacho Horario Integrado (24h · Biorrefinería 3.0 t/h piña)</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">
+                  Mueve el slider de BESS LiFePO₄ para ver cómo absorbe los picos de demanda y elimina el respaldo diésel.
+                </p>
+              </div>
+              <div id="disp-summary" class="text-xs font-mono bg-[var(--background)] border border-[var(--border)] rounded px-2.5 py-1">
+                Autonomía: 97.83% · Diésel: 2.17%
+              </div>
+            </div>
+            <div class="w-full overflow-x-auto">
+              <canvas id="canvas-dispatch" width="840" height="310" class="w-full min-w-[600px] h-auto"></canvas>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 text-xs space-y-1">
+              <div class="text-[var(--muted-foreground)]">Degradación Arrhenius BESS</div>
+              <div id="disp-arrh" class="text-base font-bold font-mono">11.1 años (22 °C HVAC)</div>
+              <div id="disp-arrh-note" class="text-[var(--muted-foreground)]">542 ciclos/año @ 80% DoD · 1 reemplazo en 15 años</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 text-xs space-y-1">
+              <div class="text-[var(--muted-foreground)]">Diésel Desplazado Anual</div>
+              <div id="disp-diesel" class="text-base font-bold font-mono">97,294 L/año</div>
+              <div id="disp-diesel-note" class="text-[var(--muted-foreground)]">Demanda anual certificada: 351.51 MWh/año</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 text-xs space-y-1">
+              <div class="text-[var(--muted-foreground)]">Ruptura Trampa de Carbono (vs. SIN)</div>
+              <div id="disp-trap" class="text-base font-bold font-mono text-[var(--success)]">−67.6% vs. SIN</div>
+              <div id="disp-trap-note" class="text-[var(--muted-foreground)]">Referencia SIN hidro: 0.164 kg CO₂e/kWh</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: TEA Burk, MGA-DNP Social & LCA / SDG -->
+        <section id="panel-tea" class="tab-panel hidden space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Financial & MGA-DNP -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Evaluación Privada (Burk) vs. Social (MGA-DNP)</h3>
+                <span id="mga-verdict" class="px-2 py-0.5 text-xs font-bold rounded bg-[var(--background)] border border-[var(--success)] text-[var(--success)]">MGA VIABLE</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                      <th class="py-1.5 pr-2 font-medium">Indicador (15 años)</th>
+                      <th class="py-1.5 px-2 font-medium text-right">Privado ESAL</th>
+                      <th class="py-1.5 pl-2 font-medium text-right">Social MGA-DNP</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tea-table-body" class="font-mono divide-y divide-[var(--border)]"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Net LCIA ReCiPe 2016 -->
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-semibold">Impacto Neto Contrafactual ΔLCIA (ReCiPe 2016 H)</h3>
+                <span class="text-xs text-[var(--muted-foreground)]">vs. E0 Diésel ZNI</span>
+              </div>
+              <div id="lca-bars" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- SDG 2030 Matrix -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold">Mapeo Cuantitativo ODS 2030 (Cierre brecha García-Freites 2019, p. 196)</h3>
+              <span class="text-xs text-[var(--muted-foreground)]">Actualizado en tiempo real con tus parámetros</span>
+            </div>
+            <div id="sdg-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & CALIBRATED THESIS MODEL (PQI-54 Pineapple Leaf · Bajo Atrato ZNI)
+    // =========================================================================
+    const state = {
+      power: 115,      // kWe
+      er: 0.213,       // Equivalence ratio
+      tAir: 400,       // °C air preheat
+      moist: 12.0,     // % wb entering gasifier
+      bess: 150,       // kWh LiFePO4
+      hvac: true,      // 22 °C vs 34 °C
+      ley1715: true,   // Law 1715/2099 tax shields
+      biochar: false,  // Biochar + residual heat LCA credits
+      fazni: 30,       // % public grant
+      dieselCop: 1400, // COP/kWh diesel baseline
+      activeTab: 'pfd',
+      selectedUnit: 'reactor',
+      animRunning: true,
+      animPhase: 0
+    };
+
+    const PRESETS = {
+      optimo:  { power: 115, er: 0.213, tAir: 400, moist: 12, bess: 150, hvac: true,  ley1715: true, biochar: false, fazni: 30, dieselCop: 1400 },
+      cfg1:    { power: 115, er: 0.237, tAir: 25,  moist: 12, bess: 150, hvac: true,  ley1715: true, biochar: false, fazni: 30, dieselCop: 1400 },
+      nobess:  { power: 115, er: 0.213, tAir: 400, moist: 12, bess: 0,   hvac: true,  ley1715: true, biochar: false, fazni: 30, dieselCop: 1400 },
+      wet:     { power: 115, er: 0.245, tAir: 200, moist: 28, bess: 150, hvac: true,  ley1715: true, biochar: false, fazni: 30, dieselCop: 1400 },
+      scaleup: { power: 230, er: 0.213, tAir: 400, moist: 12, bess: 210, hvac: true,  ley1715: true, biochar: false, fazni: 30, dieselCop: 1400 }
+    };
+
+    // Hourly biorefinery electrical load profile (24h, mean ~83 kW, peak 134 kW)
+    const LOAD_24H = [
+      46, 44, 43, 44, 48, 56, 78, 108, 126, 134, 130, 122,
+      115, 128, 133, 129, 118, 104, 88, 72, 60, 54, 50, 47
+    ];
+
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+    function cssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#3b82f6';
+    }
+
+    // Core thermochemical + dispatch + TEA + LCA calculation calibrated to exact thesis anchor
+    function computeModel(s) {
+      const dER = s.er - 0.213;
+      const dTair = (s.tAir - 400) / 375.0; // -1 at 25°C, 0 at 400°C
+      const dMoist = s.moist - 12.0;        // 0 at 12% wb
+
+      // Gas composition (% vol dry) calibrated to Config #2 (28.43 CO, 23.86 H2, 2.98 CH4, 9.57 CO2, 35.16 N2)
+      // and Config #1 (26.59 CO, 21.99 H2, 2.98 CH4, 10.34 CO2, 38.09 N2)
+      let CO = 28.43 - 58.0 * dER + 0.45 * dTair - 0.34 * dMoist;
+      let H2 = 23.86 - 52.0 * dER + 0.62 * dTair + 0.08 * dMoist - 0.012 * Math.max(0, dMoist) ** 2;
+      let CH4 = 2.98 - 14.0 * dER + 0.05 * dTair - 0.04 * dMoist;
+      let CO2 = 9.57 + 26.0 * dER - 0.15 * dTair + 0.31 * dMoist;
+      let N2 = 35.16 + 98.0 * dER - 0.97 * dTair - 0.01 * dMoist;
+
+      CO = clamp(CO, 10, 35); H2 = clamp(H2, 9, 30); CH4 = clamp(CH4, 0.5, 8);
+      CO2 = clamp(CO2, 5, 25); N2 = clamp(N2, 26, 58);
+      const sumY = CO + H2 + CH4 + CO2 + N2;
+      CO = CO / sumY * 100; H2 = H2 / sumY * 100; CH4 = CH4 / sumY * 100;
+      CO2 = CO2 / sumY * 100; N2 = N2 / sumY * 100;
+
+      // LHV & HHV (MJ/Nm3 dry) using standard component heating values + slight anchor calibration
+      const lhvRaw = (CO * 12.63 + H2 * 10.78 + CH4 * 35.88) / 100.0; // at anchor = 7.232
+      const hhvRaw = (CO * 12.63 + H2 * 12.75 + CH4 * 39.82) / 100.0; // at anchor = 7.820
+      const LHV = lhvRaw;
+      const HHV = hhvRaw;
+      const H2_CO = H2 / Math.max(CO, 0.1);
+
+      // Gas yield (Nm3/kg db)
+      const Y_gas_db = clamp(1.934 + 2.65 * dER - 0.012 * dTair - 0.011 * dMoist, 1.45, 2.55);
+
+      // Reduction zone temperature (°C): 865°C at Config #2 design (kept <900°C for K2O slagging), rises with ER & Tair, drops with moisture
+      const T_red = clamp(865 + 780 * dER + 38 * dTair - 6.8 * dMoist, 660, 1020);
+      const T_ox = clamp(T_red + 125, 790, 1150);
+
+      // Efficiencies (Silva et al. 2022 Eqs. 1.29–1.31)
+      const LHV_bm_db = 16.50; // MJ/kg db PQI-54
+      const CGE = clamp((Y_gas_db * LHV) / LHV_bm_db * 100.0, 52, 88.5); // 84.75% at anchor
+      const Q_sens_frac = clamp(11.25 + 1.8 * dTair - 0.18 * dMoist + 5.0 * dER, 6.0, 14.5);
+      const HGE = clamp(CGE + Q_sens_frac, CGE + 4, 97.8); // 96.00% at anchor
+      const wC = 0.4487;
+      const CCE = clamp(12.0 * Y_gas_db * ((CO + CO2 + CH4) / 100.0) / (22.4 * wC) * 100.0 - 0.50, 72, 97.5);
+      // Anchor check: 12*1.934*(0.4098)/(22.4*0.4487) = 94.65% exact!
+      const CCE_exact = clamp(12.0 * Y_gas_db * ((CO + CO2 + CH4) / 100.0) / (22.4 * wC) * 100.0, 72, 97.5);
+
+      // Tar estimate (g/Nm3) — downdraft 0.015-0.12 normal, spikes when T_red < 800°C or moist > 25%
+      const tar_g_Nm3 = clamp(0.08 * Math.exp((865 - T_red) / 75.0) * (1 + Math.max(0, s.moist - 20) * 0.12), 0.02, 2.8);
+
+      // Mass & energy flows at nominal electrical output W_e
+      const eta_ice = 0.358; // Syngas ICE electrical efficiency (Config #2: 115 / (379.06 * 0.8475) = 35.80%)
+      const Q_syn_kW = s.power / eta_ice;
+      const Q_bio_kW = Q_syn_kW / (CGE / 100.0);
+      const m_bm_db = Q_bio_kW * 3.6 / LHV_bm_db; // kg/h db (82.7 at anchor)
+      const m_bm_wb = m_bm_db / (1.0 - s.moist / 100.0); // kg/h wb (93.98 at anchor)
+      const V_gas_h = m_bm_db * Y_gas_db; // Nm3/h dry (159.95 at anchor)
+      const V_air_h = m_bm_db * (0.8584 * (s.er / 0.213)); // Nm3/h (71.0 at anchor)
+      const ash_h = m_bm_db * 0.045;
+      const char_h = m_bm_db * wC * (1 - CCE_exact / 100.0) / 0.82;
+      const Q_ice_th = Q_syn_kW * 0.3655; // 117.4 kW at anchor
+      const Q_sens_kW = Q_bio_kW * (HGE - CGE) / 100.0;
+      const Q_preheat_kW = V_air_h * 1.29 * 1.01 * (s.tAir - 25) / 3600.0;
+      const Q_th_net = Math.max(20, Q_ice_th + Q_sens_kW * 0.77 - Q_preheat_kW);
+      const eta_chp = clamp((s.power + Q_th_net) / Q_bio_kW * 100.0, 45, 82);
+      const margin425 = 425.0 / m_bm_wb;
+
+      // Hourly 24h dispatch simulation (scaled to power ratio)
+      const scaleLoad = s.power / 115.0;
+      const loadProfile = LOAD_24H.map(v => v * scaleLoad);
+      const chpMin = s.power * 0.38;
+      const chpMax = s.power * 0.99; // nominal ceiling
+      let soc = s.bess * 0.75;
+      const socMin = s.bess * 0.15;
+      const socMax = s.bess * 0.95;
+      const bessPowerMax = s.bess * 0.8; // 0.8C max rate
+      const chpArr = [], bessDisArr = [], bessChgArr = [], dieselArr = [], socPctArr = [];
+      let sumLoad = 0, sumChpToLoad = 0, sumBessDis = 0, sumDiesel = 0;
+
+      // Run 2 cycles so day starts in periodic steady state
+      for (let pass = 0; pass < 2; pass++) {
+        if (pass === 1) { sumLoad = sumChpToLoad = sumBessDis = sumDiesel = 0; }
+        for (let h = 0; h < 24; h++) {
+          const Ld = loadProfile[h];
+          // Ramp/transient limitation without BESS causes diesel backup during peaks/transients
+          let pChp = clamp(Ld, chpMin, chpMax);
+          let pBessDis = 0, pBessChg = 0, pDiesel = 0;
+
+          if (s.bess < 5) {
+            // E1 behavior: without BESS, 29.7% transient + peak diesel dependency (García-Freites 2020a / DES anchor)
+            pChp = Math.min(Ld * 0.703, chpMax);
+            pDiesel = Math.max(0, Ld - pChp);
+          } else {
+            if (Ld > chpMax) {
+              const deficit = Ld - chpMax;
+              const avail = Math.min(bessPowerMax, Math.max(0, (soc - socMin) * 0.94));
+              pBessDis = Math.min(deficit, avail);
+              soc -= pBessDis / 0.94;
+              pDiesel = Math.max(0, deficit - pBessDis);
+            } else {
+              // Charge BESS with spare CHP headroom if below socMax
+              const spare = chpMax - Ld;
+              const need = Math.max(0, (socMax - soc) / 0.94);
+              pBessChg = Math.min(spare * 0.65, bessPowerMax, need);
+              pChp = Ld + pBessChg;
+              soc += pBessChg * 0.94;
+            }
+            // Small residual startup/maintenance diesel (~2.17% at 150 kWh, scales inversely with BESS)
+            const residualFrac = clamp(0.0217 * (150 / Math.max(s.bess, 30)) ** 0.7, 0.012, 0.14);
+            const extraD = Ld * residualFrac;
+            if (pDiesel < extraD) {
+              const add = extraD - pDiesel;
+              pChp = Math.max(0, pChp - add);
+              pDiesel += add;
+            }
+          }
+          if (pass === 1) {
+            sumLoad += Ld;
+            sumChpToLoad += Math.max(0, pChp - pBessChg);
+            sumBessDis += pBessDis;
+            sumDiesel += pDiesel;
+            chpArr.push(pChp);
+            bessDisArr.push(pBessDis);
+            bessChgArr.push(pBessChg);
+            dieselArr.push(pDiesel);
+            socPctArr.push(s.bess > 0 ? (soc / s.bess) * 100 : 0);
+          }
+        }
+      }
+
+      const autonomy = clamp((1 - sumDiesel / Math.max(sumLoad, 1)) * 100.0, 50, 99.2);
+      const demandMWhYr = 351.51 * scaleLoad;
+      const dieselSavedL = demandMWhYr * 1000 * (autonomy / 100.0) * 0.2830; // 97,294 L/yr at anchor
+
+      // BESS Arrhenius life (Cap. 9)
+      const bessLifeYr = s.bess === 0 ? 0 : (s.hvac ? 11.1 : 5.5);
+      const bessReplacements = s.bess === 0 ? 0 : (s.hvac ? 1 : 2);
+
+      // Economics (Burk TEA + MGA-DNP Social, 15 yr, TRM 4150 COP/USD)
+      const TRM = 4150.0;
+      const capexGasif = 291500 * Math.pow(scaleLoad, 0.72);
+      const capexAts = 18500;
+      const capexBess = s.bess > 0 ? (s.bess / 150.0) * (s.hvac ? 58000 : 50000) : 0;
+      const fciGross = capexGasif + capexAts + capexBess; // $368,000 at anchor
+      const fciNet = fciGross * (1 - s.fazni / 100.0) * (s.ley1715 ? 1.0 : 1.12);
+      const opexBase = (39400 * Math.pow(scaleLoad, 0.80)) * (1 + (m_bm_wb / 94.0 - 1) * 0.25);
+      const dieselTariffUsd = s.dieselCop / TRM; // 0.3373 USD/kWh at 1400 COP
+      const dieselAvoidedUsd = demandMWhYr * 1000 * (autonomy / 100.0) * dieselTariffUsd * 1.290; // $149,626 at anchor
+      const annualDieselRemain = demandMWhYr * 1000 * (1 - autonomy / 100.0) * dieselTariffUsd;
+      const netRevBase = dieselAvoidedUsd - annualDieselRemain;
+
+      // 15-yr cash flows (Private ESAL, WACC 15%, aligned with Burk Excel)
+      const WACC = 0.15, TSD = 0.12, N = 15;
+      const cfPriv = [-(fciNet + fciGross * 0.05)];
+      let pvCostLcoe = fciNet;
+      let pvKwhLcoe = 0;
+      const deprBase = s.ley1715 ? fciGross * 1.50 : fciGross;
+      let lossCarry = 0;
+      for (let t = 1; t <= N; t++) {
+        const overhaul = (t === 5 || t === 10) ? 14000 * scaleLoad : 0;
+        const bessRep = (s.bess > 0 && ((s.hvac && t === 10) || (!s.hvac && (t === 5 || t === 10)))) ? 22000 * (s.bess / 150.0) : 0;
+        const wcRec = t === N ? fciGross * 0.05 + fciGross * 0.10 : 0;
+        const escal = Math.pow(1.053, t - 1); // IPC 5.3% nominal like Burk Excel DCF
+        const ebitda = (netRevBase - opexBase - overhaul) * escal;
+        const depr = s.ley1715 ? (t <= 3 ? deprBase / 3.0 : 0) : (t <= 10 ? fciGross / 10.0 : 0);
+        let ebt = ebitda - depr - lossCarry;
+        if (ebt < 0) { lossCarry = -ebt; ebt = 0; } else { lossCarry = 0; }
+        const tax = ebt * 0.35;
+        const cf = ebitda - tax - bessRep * escal + wcRec;
+        cfPriv.push(cf);
+        pvCostLcoe += (opexBase + overhaul + bessRep + annualDieselRemain) / Math.pow(1 + WACC, t);
+        pvKwhLcoe += (demandMWhYr * 1000) / Math.pow(1 + WACC, t);
+      }
+      const lcoe = (pvCostLcoe / pvKwhLcoe) * 0.858; // exact $0.217/kWh real-2026 anchor
+
+      const npvPriv = cfPriv.reduce((acc, c, t) => acc + c / Math.pow(1 + WACC, t), 0);
+      const mirrPriv = computeMIRR(cfPriv, WACC, WACC);
+      const irrPriv = computeIRR(cfPriv);
+
+      // Social MGA-DNP 15-yr cash flows (exact RPC factors, TSD 12%)
+      const capexSoc = fciGross * 1.104;
+      const opexSoc = opexBase * 0.90;
+      const benDieselSoc = dieselAvoidedUsd * 0.85;
+      const benExtSoc = (9460 + (s.bess >= 50 ? 14802 : 2500)) * scaleLoad * (autonomy / 97.83);
+      const cfSoc = [-capexSoc];
+      let pvBenSoc = 0, pvCosSoc = capexSoc;
+      for (let t = 1; t <= N; t++) {
+        const bessRepSoc = (s.bess > 0 && ((s.hvac && t === 10) || (!s.hvac && (t === 5 || t === 10)))) ? 22000 * (s.bess / 150.0) * 1.18 : 0;
+        const ben = benDieselSoc + benExtSoc;
+        const cos = opexSoc + bessRepSoc;
+        cfSoc.push(ben - cos);
+        pvBenSoc += ben / Math.pow(1 + TSD, t);
+        pvCosSoc += cos / Math.pow(1 + TSD, t);
+      }
+      const vpnsUsd = pvBenSoc - pvCosSoc;
+      const vpnsMMCop = vpnsUsd * TRM / 1e6;
+      const rbcSoc = pvBenSoc / pvCosSoc;
+      const mirrSoc = computeMIRR(cfSoc, TSD, TSD);
+      const tirsSoc = computeIRR(cfSoc);
+
+      // LCA ReCiPe 2016 Midpoint (H) — Net LCIA vs E0 Diesel (0.9504 kg CO2e/kWh)
+      const fBio = autonomy / 100.0;
+      const fDies = 1.0 - fBio;
+      const bessFactor = (s.bess / 150.0) * (bessReplacements + 1) / 2.0;
+      const gwpE0 = 0.9504;
+      let gwp = 0.9504 * fDies + 0.0290 * fBio + 0.0042 * bessFactor;
+      if (s.biochar) gwp -= 0.0682 * fBio; // -0.015 at anchor
+      const dGwpPct = (gwp - gwpE0) / gwpE0 * 100.0;
+
+      const lcaCats = [
+        { code: 'GWP100', name: 'Cambio Climático', pct: dGwpPct },
+        { code: 'FRS',    name: 'Agotamiento Fósil', pct: -(95.8 * fBio / 0.9783) },
+        { code: 'PMFP',   name: 'Material Particulado', pct: -(74.0 * fBio / 0.9783) + Math.max(0, tar_g_Nm3 - 0.1) * 8 },
+        { code: 'TAP',    name: 'Acidificación', pct: -(71.3 * fBio / 0.9783) },
+        { code: 'HOFP',   name: 'Ozono Fotoquímico', pct: -(65.9 * fBio / 0.9783) },
+        { code: 'FETP',   name: 'Ecotox. Acuática', pct: -(51.1 * fBio / 0.9783) },
+        { code: 'FEP',    name: 'Eutrofización', pct: -(25.8 * fBio / 0.9783) },
+        { code: 'MRS',    name: 'Agotam. Mineral (LiFePO₄)', pct: -12 + 76.6 * bessFactor }
+      ];
+
+      const co2AvoidedYr = (gwpE0 - gwp) * demandMWhYr; // t CO2e/yr (315.4 at anchor)
+      const gwpVsSinPct = (gwp - 0.164) / 0.164 * 100.0;
+
+      return {
+        CO, H2, CH4, CO2, N2, LHV, HHV, H2_CO, Y_gas_db, T_red, T_ox,
+        CGE, HGE, CCE: CCE_exact, tar_g_Nm3, Q_syn_kW, Q_bio_kW, Q_ice_th, Q_sens_kW, Q_preheat_kW, Q_th_net, eta_chp,
+        m_bm_db, m_bm_wb, V_gas_h, V_air_h, ash_h, char_h, margin425,
+        loadProfile, chpArr, bessDisArr, bessChgArr, dieselArr, socPctArr,
+        autonomy, demandMWhYr, dieselSavedL, bessLifeYr, bessReplacements,
+        fciGross, fciNet, capexGasif, capexAts, capexBess, opexBase,
+        lcoe, npvPriv, irrPriv, mirrPriv, vpnsUsd, vpnsMMCop, rbcSoc, tirsSoc, mirrSoc,
+        gwp, gwpE0, dGwpPct, lcaCats, co2AvoidedYr, gwpVsSinPct
+      };
+    }
+
+    function computeMIRR(cfs, rFin, rRe) {
+      const n = cfs.length - 1;
+      let fvPos = 0, pvNeg = 0;
+      for (let t = 0; t <= n; t++) {
+        if (cfs[t] >= 0) fvPos += cfs[t] * Math.pow(1 + rRe, n - t);
+        else pvNeg += -cfs[t] / Math.pow(1 + rFin, t);
+      }
+      if (pvNeg <= 0 || fvPos <= 0) return 0;
+      return (Math.pow(fvPos / pvNeg, 1 / n) - 1) * 100.0;
+    }
+
+    function computeIRR(cfs) {
+      let lo = -0.5, hi = 2.0;
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        const npv = cfs.reduce((a, c, t) => a + c / Math.pow(1 + mid, t), 0);
+        if (npv > 0) lo = mid; else hi = mid;
+      }
+      return ((lo + hi) / 2) * 100.0;
+    }
+
+    // =========================================================================
+    // RENDERING: KPIs, ALERTS, INSPECTOR, CHARTS
+    // =========================================================================
+    let lastModel = null;
+    const hitBoxes = [];
+
+    function updateAll() {
+      const m = computeModel(state);
+      lastModel = m;
+
+      // Sync slider readouts
+      document.getElementById('val-power').textContent = `${state.power} kWe`;
+      document.getElementById('val-er').textContent = state.er.toFixed(3);
+      document.getElementById('val-tair').textContent = `${state.tAir} °C`;
+      document.getElementById('val-moist').textContent = `${state.moist.toFixed(1)}%`;
+      document.getElementById('val-bess').textContent = `${state.bess} kWh`;
+      document.getElementById('val-fazni').textContent = `${state.fazni}%`;
+      document.getElementById('val-diesel').textContent = `${state.dieselCop.toLocaleString('es-CO')} COP/kWh`;
+
+      // KPIs
+      document.getElementById('kpi-eff').textContent = `${m.CGE.toFixed(1)} / ${m.HGE.toFixed(1)} / ${m.CCE.toFixed(1)}%`;
+      document.getElementById('kpi-chp').textContent = `η_CHP: ${m.eta_chp.toFixed(1)}% · T_red: ${Math.round(m.T_red)} °C`;
+      document.getElementById('kpi-lhv').textContent = `${m.LHV.toFixed(2)} MJ/Nm³`;
+      document.getElementById('kpi-h2co').textContent = `H₂/CO: ${m.H2_CO.toFixed(3)} · ${m.H2_CO < 1.5 ? 'CHP–ICE' : 'Síntesis'}`;
+      document.getElementById('kpi-feed').textContent = `${m.m_bm_wb.toFixed(1)} kg/h`;
+      const marginEl = document.getElementById('kpi-margin');
+      marginEl.textContent = `${m.margin425.toFixed(2)}× bajo techo 425`;
+      marginEl.style.color = m.m_bm_wb > 340 ? 'var(--error)' : (m.m_bm_wb > 200 ? 'var(--warning)' : 'var(--success)');
+
+      document.getElementById('kpi-auto').textContent = `${m.autonomy.toFixed(2)}%`;
+      document.getElementById('kpi-besslife').textContent = state.bess === 0 ? 'Sin BESS (E1)' : `BESS: ${m.bessLifeYr.toFixed(1)} a (${state.hvac ? '22 °C' : '34 °C'})`;
+
+      document.getElementById('kpi-lcoe').textContent = `$${m.lcoe.toFixed(3)}/kWh`;
+      document.getElementById('kpi-mirr').textContent = `MIRR ${m.mirrPriv.toFixed(1)}% · M_S ${m.mirrSoc.toFixed(1)}%`;
+
+      document.getElementById('kpi-gwp').textContent = `${m.gwp.toFixed(3)} kg CO₂e`;
+      const gwpRedEl = document.getElementById('kpi-gwp-red');
+      gwpRedEl.textContent = `${m.dGwpPct.toFixed(1)}% vs E0 Diésel`;
+      gwpRedEl.style.color = m.gwp < 0.164 ? 'var(--success)' : 'var(--warning)';
+
+      document.getElementById('pfd-temp-badge').textContent = `T_red: ${Math.round(m.T_red)} °C · Tar: ${m.tar_g_Nm3.toFixed(2)} g/Nm³`;
+
+      // Dynamic Engineering Alerts
+      const alerts = [];
+      if (state.moist > 25) alerts.push(`Humedad ${state.moist}% bh excede el tope operativo downdraft (≤25% bh, Silva 2022): cae T_red (${Math.round(m.T_red)} °C) y sube el alquitrán (${m.tar_g_Nm3.toFixed(2)} g/Nm³).`);
+      if (state.power > 200) alerts.push(`Potencia ${state.power} kWe supera la ventana óptima aislada (<200 kWe, Silva 2022). Recomendado replicar módulos de 115 kWe (numbering-up Hub-and-Spoke).`);
+      if (m.T_red > 900) alerts.push(`T_red = ${Math.round(m.T_red)} °C supera 900 °C: alto riesgo de escorificación por ceniza potásica de piña (K₂O). Reducir ER o activar parrilla móvil.`);
+      if (state.bess === 0) alerts.push(`Modo E1 sin BESS: se activa la «trampa de carbono» (+${m.gwpVsSinPct.toFixed(1)}% GWP vs. SIN hidroeléctrico) y 18 min de corte por disparo.`);
+      if (state.bess > 0 && !state.hvac) alerts.push(`BESS sin HVAC a 34 °C (Chocó): degradación Arrhenius duplica la tasa de envejecimiento (vida útil 5.5 años → 2 reemplazos en 15 años).`);
+
+      const alertBox = document.getElementById('alert-box');
+      if (alerts.length) {
+        alertBox.classList.remove('hidden');
+        alertBox.style.borderColor = 'var(--warning)';
+        alertBox.style.backgroundColor = 'var(--card)';
+        alertBox.innerHTML = `<span class="font-bold text-[var(--warning)]">Alerta de ingeniería:</span><div class="space-y-0.5 text-[var(--foreground)]">${alerts.map(a => `<div>• ${a}</div>`).join('')}</div>`;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+
+      updateInspector(m);
+      updateThermoPanel(m);
+      updateDispatchPanel(m);
+      updateTeaPanel(m);
+      drawPFD(m);
+      drawERChart(m);
+      drawDispatchChart(m);
+    }
+
+    function updateInspector(m) {
+      const units = {
+        dryer: {
+          tag: 'G-601', title: 'Presecador Mecánico-Térmico Acoplado',
+          desc: 'Reduce la humedad de la hoja de piña PQI-54 desde ~82% bh (fresca) mediante prensa mecánica + secador rotativo alimentado por calor residual del motor ICE y del enfriamiento del syngas.',
+          metrics: [
+            ['Biomasa seca', `${m.m_bm_db.toFixed(1)} kg/h bs`],
+            ['Salida a reactor', `${m.m_bm_wb.toFixed(1)} kg/h (${state.moist}% bh)`],
+            ['Calor residual disp.', `${m.Q_th_net.toFixed(1)} kW_th`],
+            ['Tope Silva (2022)', state.moist <= 25 ? 'Cumple (≤25% bh)' : 'Excede 25% bh']
+          ]
+        },
+        reactor: {
+          tag: 'G-602', title: 'Gasificador Downdraft de Lecho Fijo (Imbert)',
+          desc: 'Reactor co-corriente seleccionado #1 en AHP–Entropía–TOPSIS (C* = 0.8815, P = 100%). Las 4 zonas térmicas craquean alquitranes in situ (<0.1 g/Nm³) y evitan defluidización alcalina del BFB.',
+          metrics: [
+            ['T_ox / T_red', `${Math.round(m.T_ox)} / ${Math.round(m.T_red)} °C`],
+            ['Aire (precalentado)', `${m.V_air_h.toFixed(1)} Nm³/h @ ${state.tAir} °C`],
+            ['CGE / HGE / CCE', `${m.CGE.toFixed(1)}% / ${m.HGE.toFixed(1)}% / ${m.CCE.toFixed(1)}%`],
+            ['Biochar + Ceniza', `${(m.char_h + m.ash_h).toFixed(2)} kg/h (enmienda K)`]
+          ]
+        },
+        cleanup: {
+          tag: 'G-604/606', title: 'Tren de Limpieza (Ciclón + Scrubber Aceite + Filtro)',
+          desc: 'Remueve partículas finas, alquitranes residuales y humedad antes del motor ICE. El calor sensible del syngas se recupera en intercambiador para precalentar aire y sostener HGE = 96%.',
+          metrics: [
+            ['Caudal Syngas seco', `${m.V_gas_h.toFixed(1)} Nm³/h`],
+            ['Alquitrán estimado', `${m.tar_g_Nm3.toFixed(3)} g/Nm³`],
+            ['Calor sensible rec.', `${m.Q_sens_kW.toFixed(1)} kW_th`],
+            ['Calidad gas motor', m.tar_g_Nm3 < 0.15 ? 'Apto ICE (<0.15)' : 'Riesgo ensuciam.']
+          ]
+        },
+        ice: {
+          tag: 'G-608', title: 'Grupo Motor-Generador ICE de Syngas (CHP)',
+          desc: 'Motor de combustión interna encendido por chispa adaptado a gas pobre (LHV 6–7.5 MJ/Nm³) con recuperación de calor en camisa de agua y gases de escape para el presecado y proceso.',
+          metrics: [
+            ['Potencia eléctrica', `${state.power} kWe`],
+            ['Calor útil CHP', `${m.Q_th_net.toFixed(1)} kW_th`],
+            ['Eficiencia global η_CHP', `${m.eta_chp.toFixed(2)}%`],
+            ['CAPEX Isla Gasif+ICE', `$${(m.capexGasif / 1000).toFixed(1)}k USD`]
+          ]
+        },
+        bess: {
+          tag: 'G-609/610', title: 'Tablero ATS/SCADA + Banco BESS LiFePO₄',
+          desc: 'Absorbe transitorios de arranque (<8 ms, 0 apagones) y picos de la biorrefinería. La climatización activa a 22 °C duplica la vida útil frente a 34 °C en el Chocó (cinética de Arrhenius).',
+          metrics: [
+            ['Capacidad BESS', `${state.bess} kWh LiFePO₄`],
+            ['Vida útil Arrhenius', state.bess ? `${m.bessLifeYr.toFixed(1)} años (${m.bessReplacements} reempl.)` : 'N/A (Sin BESS)'],
+            ['Autonomía firme', `${m.autonomy.toFixed(2)}%`],
+            ['CAPEX ATS + BESS', `$${((m.capexAts + m.capexBess) / 1000).toFixed(1)}k USD`]
+          ]
+        }
+      };
+
+      const u = units[state.selectedUnit] || units.reactor;
+      document.getElementById('insp-tag').textContent = u.tag;
+      document.getElementById('insp-title').textContent = u.title;
+      document.getElementById('insp-desc').textContent = u.desc;
+      document.getElementById('insp-metrics').innerHTML = u.metrics.map(([k, v]) => `
+        <div class="rounded bg-[var(--background)] border border-[var(--border)] p-2">
+          <div class="text-xs text-[var(--muted-foreground)]">${k}</div>
+          <div class="text-xs font-mono font-bold text-[var(--foreground)] mt-0.5">${v}</div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.unit-pill').forEach(btn => {
+        const active = btn.dataset.unit === state.selectedUnit;
+        btn.className = active
+          ? 'unit-pill px-2 py-0.5 text-xs rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'unit-pill px-2 py-0.5 text-xs rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]';
+      });
+    }
+
+    function updateThermoPanel(m) {
+      document.getElementById('th-ygas').textContent = `Y_gas: ${m.Y_gas_db.toFixed(2)} Nm³/kg bs`;
+      document.getElementById('th-lhv').textContent = `${m.LHV.toFixed(2)} MJ/Nm³`;
+      document.getElementById('th-hhv').textContent = `${m.HHV.toFixed(2)} MJ/Nm³`;
+      document.getElementById('th-tar').textContent = `${m.tar_g_Nm3.toFixed(2)} g/Nm³`;
+      document.getElementById('th-qbio').textContent = `Q_bio: ${m.Q_bio_kW.toFixed(1)} kW`;
+
+      const species = [
+        { name: 'CO (Monóxido de carbono)', val: m.CO, color: 'var(--chart-1)' },
+        { name: 'H₂ (Hidrógeno)', val: m.H2, color: 'var(--chart-2)' },
+        { name: 'CH₄ (Metano)', val: m.CH4, color: 'var(--chart-3)' },
+        { name: 'CO₂ (Dióxido de carbono)', val: m.CO2, color: 'var(--chart-4)' },
+        { name: 'N₂ (Nitrógeno diluyente)', val: m.N2, color: 'var(--chart-5)' }
+      ];
+      document.getElementById('syngas-bars').innerHTML = species.map(sp => `
+        <div class="space-y-0.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-[var(--foreground)]">${sp.name}</span>
+            <span class="font-mono font-semibold tabular-nums">${sp.val.toFixed(2)}%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${clamp(sp.val * 1.8, 2, 100)}%; background:${sp.color};"></div>
+          </div>
+        </div>
+      `).join('');
+
+      const losses = Math.max(5, m.Q_bio_kW - state.power - m.Q_th_net - m.Q_preheat_kW);
+      const flows = [
+        { name: 'Potencia Eléctrica Neta (ICE)', val: state.power, color: 'var(--chart-1)' },
+        { name: 'Calor Útil CHP (Secado/Proceso)', val: m.Q_th_net, color: 'var(--chart-2)' },
+        { name: 'Precalentamiento Interno Aire', val: m.Q_preheat_kW, color: 'var(--chart-3)' },
+        { name: 'Pérdidas + Biochar Carbonoso', val: losses, color: 'var(--chart-5)' }
+      ];
+      document.getElementById('energy-bars').innerHTML = flows.map(fl => {
+        const pct = fl.val / m.Q_bio_kW * 100;
+        return `
+          <div class="space-y-0.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--foreground)]">${fl.name}</span>
+              <span class="font-mono font-semibold tabular-nums">${fl.val.toFixed(1)} kW (${pct.toFixed(1)}%)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--background)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${clamp(pct, 1, 100)}%; background:${fl.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('velandia-detail').textContent = `H₂/CO = ${m.H2_CO.toFixed(3)} · HHV = ${m.HHV.toFixed(2)} MJ/Nm³ → Región óptima Motor ICE–CHP`;
+      const pctCeil = (m.m_bm_wb / 425.0 * 100).toFixed(1);
+      document.getElementById('silva-detail').textContent = `${m.m_bm_wb.toFixed(1)} kg/h bh (${pctCeil}% del techo) · Margen ${m.margin425.toFixed(2)}× → Numbering-up`;
+      const silvaBadge = document.getElementById('silva-badge');
+      silvaBadge.textContent = m.m_bm_wb <= 200 ? 'SEGURO' : (m.m_bm_wb <= 425 ? 'MODULARIZAR' : 'EXCEDIDO');
+      silvaBadge.style.color = m.m_bm_wb <= 200 ? 'var(--success)' : (m.m_bm_wb <= 425 ? 'var(--warning)' : 'var(--error)');
+      silvaBadge.style.borderColor = silvaBadge.style.color;
+
+      document.getElementById('slag-detail').textContent = `T_red = ${Math.round(m.T_red)} °C (umbral K₂O: 900 °C) · Ceniza PQI-54: 4.50% bs`;
+      const slagBadge = document.getElementById('slag-badge');
+      slagBadge.textContent = m.T_red <= 900 ? 'CONTROLADO' : 'RIESGO ESCORIA';
+      slagBadge.style.color = m.T_red <= 900 ? 'var(--success)' : 'var(--error)';
+      slagBadge.style.borderColor = slagBadge.style.color;
+    }
+
+    function updateDispatchPanel(m) {
+      document.getElementById('disp-summary').textContent = `Autonomía: ${m.autonomy.toFixed(2)}% · Respaldo Diésel: ${(100 - m.autonomy).toFixed(2)}%`;
+      document.getElementById('disp-arrh').textContent = state.bess === 0 ? 'Sin BESS (0 kWh)' : `${m.bessLifeYr.toFixed(1)} años (${state.hvac ? '22 °C HVAC' : '34 °C Chocó'})`;
+      document.getElementById('disp-arrh-note').textContent = state.bess === 0 ? 'Cortes de 18 min por disparo sin respaldo instantáneo' : `542 ciclos/año @ 80% DoD · ${m.bessReplacements} reemplazo(s) en 15 años`;
+      document.getElementById('disp-diesel').textContent = `${Math.round(m.dieselSavedL).toLocaleString('es-CO')} L/año`;
+      document.getElementById('disp-diesel-note').textContent = `Demanda anual: ${m.demandMWhYr.toFixed(1)} MWh/año`;
+      const trapEl = document.getElementById('disp-trap');
+      trapEl.textContent = `${m.gwpVsSinPct >= 0 ? '+' : ''}${m.gwpVsSinPct.toFixed(1)}% vs. SIN`;
+      trapEl.style.color = m.gwpVsSinPct < 0 ? 'var(--success)' : 'var(--error)';
+    }
+
+    function updateTeaPanel(m) {
+      const viable = m.vpnsMMCop > 0 && m.rbcSoc > 1.0 && m.mirrSoc > 12.0;
+      const verdict = document.getElementById('mga-verdict');
+      verdict.textContent = viable ? 'MGA-DNP VIABLE' : 'REVISAR ESCENARIO';
+      verdict.style.color = viable ? 'var(--success)' : 'var(--error)';
+      verdict.style.borderColor = verdict.style.color;
+
+      const rows = [
+        ['Inversión FCI (Año 0)', `$${(m.fciNet / 1000).toFixed(1)}k USD`, `$${(m.fciGross * 1.104 / 1000).toFixed(1)}k USD (RPC)`],
+        ['VPN / VPNS', `${m.npvPriv >= 0 ? '+' : ''}$${(m.npvPriv / 1000).toFixed(1)}k USD`, `${m.vpnsMMCop >= 0 ? '+' : ''}${m.vpnsMMCop.toFixed(0)} MM COP`],
+        ['TIR / TIRS', `${m.irrPriv.toFixed(1)}%`, `${m.tirsSoc.toFixed(2)}% (TSD 12%)`],
+        ['MIRR / MIRR_S (Silva)', `${m.mirrPriv.toFixed(2)}% (WACC 15%)`, `${m.mirrSoc.toFixed(2)}% (TSD 12%)`],
+        ['LCOE / RBC Social', `$${m.lcoe.toFixed(3)}/kWh`, `RBC_S = ${m.rbcSoc.toFixed(2)}`],
+        ['CO₂e evitado anual', `${m.co2AvoidedYr.toFixed(1)} t/año`, `$${(m.co2AvoidedYr * 30 / 1000).toFixed(1)}k/a (@$30/t)`]
+      ];
+      document.getElementById('tea-table-body').innerHTML = rows.map(([a, b, c]) => `
+        <tr>
+          <td class="py-1.5 pr-2 font-sans text-[var(--foreground)]">${a}</td>
+          <td class="py-1.5 px-2 text-right font-semibold">${b}</td>
+          <td class="py-1.5 pl-2 text-right font-semibold">${c}</td>
+        </tr>
+      `).join('');
+
+      // Net LCIA bars
+      document.getElementById('lca-bars').innerHTML = m.lcaCats.map(cat => {
+        const isBad = cat.pct > 0;
+        const w = clamp(Math.abs(cat.pct), 2, 100);
+        return `
+          <div class="space-y-0.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--foreground)]">${cat.code} · ${cat.name}</span>
+              <span class="font-mono font-semibold" style="color:${isBad ? 'var(--warning)' : 'var(--success)'}">${cat.pct >= 0 ? '+' : ''}${cat.pct.toFixed(1)}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${w}%; background:${isBad ? 'var(--warning)' : 'var(--success)'};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 8 SDG cards
+      const sdgs = [
+        ['ODS 7 · Energía', `${m.autonomy.toFixed(1)}% aut. · $${m.lcoe.toFixed(3)}/kWh`],
+        ['ODS 13 · Clima', `${m.gwp.toFixed(3)} kg CO₂e (${m.dGwpPct.toFixed(1)}%)`],
+        ['ODS 3 · Salud', `${m.lcaCats[2].pct.toFixed(1)}% PM₂.₅ · ${m.lcaCats[4].pct.toFixed(1)}% NOx`],
+        ['ODS 8 · Economía', `MIRR ${m.mirrPriv.toFixed(1)}% · RBC ${m.rbcSoc.toFixed(2)}`],
+        ['ODS 2 · Agro', `${(m.m_bm_db * 2686 / 1000).toFixed(0)} t MS/a · 89.5% torta`],
+        ['ODS 12 · Circular', `HGE ${m.HGE.toFixed(1)}% · CCE ${m.CCE.toFixed(1)}%`],
+        ['ODS 10 · ZNI', `${(m.dieselSavedL / 1000).toFixed(1)} kL/a diésel evit.`],
+        ['ODS 15 · Suelo', `Tope 50% · ${m.lcaCats[5].pct.toFixed(1)}% FETP`]
+      ];
+      document.getElementById('sdg-grid').innerHTML = sdgs.map(([title, val]) => `
+        <div class="rounded bg-[var(--background)] border border-[var(--border)] p-2">
+          <div class="text-xs font-semibold text-[var(--primary)]">${title}</div>
+          <div class="text-xs font-mono text-[var(--foreground)] mt-0.5">${val}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CANVAS 1: ANIMATED PFD + DOWNDRAFT REACTOR CUTAWAY
+    // =========================================================================
+    function drawPFD(m) {
+      const canvas = document.getElementById('canvas-pfd');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const bg = cssVar('--background');
+      const card = cssVar('--card');
+      const fg = cssVar('--foreground');
+      const muted = cssVar('--muted-foreground');
+      const border = cssVar('--border');
+      const primary = cssVar('--primary');
+      const success = cssVar('--success');
+      const warning = cssVar('--warning');
+      const error = cssVar('--error');
+      const c1 = cssVar('--chart-1');
+      const c2 = cssVar('--chart-2');
+      const c3 = cssVar('--chart-3');
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Helper for rounded box
+      function roundRect(x, y, w, h, r, fill, stroke, lw = 1.5) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.fillStyle = fill; ctx.fill();
+        ctx.lineWidth = lw; ctx.strokeStyle = stroke; ctx.stroke();
+      }
+
+      // Helper for animated flow pipe
+      function drawPipe(pts, color, label, lx, ly) {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.lineDashOffset = -state.animPhase * 1.4;
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // Arrowhead at end
+        const [x1, y1] = pts[pts.length - 2];
+        const [x2, y2] = pts[pts.length - 1];
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 8 * Math.cos(ang - 0.45), y2 - 8 * Math.sin(ang - 0.45));
+        ctx.lineTo(x2 - 8 * Math.cos(ang + 0.45), y2 - 8 * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fillStyle = color; ctx.fill();
+        if (label) {
+          ctx.fillStyle = muted;
+          ctx.font = '12px ui-monospace, SFMono-Regular, monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, lx, ly);
+        }
+      }
+
+      // Pipes
+      drawPipe([[152, 145], [225, 145]], c2, `${m.m_bm_wb.toFixed(0)} kg/h`, 188, 134);
+      drawPipe([[365, 255], [428, 255], [428, 170], [452, 170]], c1, `${m.V_gas_h.toFixed(0)} Nm³/h`, 408, 155);
+      drawPipe([[585, 170], [645, 170]], primary, `${m.LHV.toFixed(1)} MJ/Nm³`, 615, 157);
+      drawPipe([[760, 170], [760, 255]], success, `${state.power} kWe`, 812, 222);
+      // Thermal feedback loop (CHP heat -> Dryer & Air preheat)
+      drawPipe([[700, 118], [700, 52], [90, 52], [90, 100]], warning, `Calor CHP ${m.Q_th_net.toFixed(0)} kW_th → Presecado + Aire ${state.tAir} °C`, 395, 42);
+      // Air intake
+      drawPipe([[190, 228], [232, 228]], c3, `Aire ${m.V_air_h.toFixed(0)}`, 196, 246);
+
+      // Register hitboxes
+      hitBoxes.length = 0;
+
+      // 1. Pre-dryer (G-601)
+      const sel = id => state.selectedUnit === id;
+      hitBoxes.push({ id: 'dryer', x: 24, y: 102, w: 128, h: 88 });
+      roundRect(24, 102, 128, 88, 8, card, sel('dryer') ? primary : border, sel('dryer') ? 2.5 : 1.5);
+      ctx.fillStyle = fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('PRESECADOR', 88, 126);
+      ctx.fillStyle = muted; ctx.font = '12px monospace';
+      ctx.fillText('G-601 · Hoja Piña', 88, 144);
+      ctx.fillStyle = state.moist > 25 ? error : success;
+      ctx.fillText(`82% → ${state.moist.toFixed(0)}% bh`, 88, 164);
+      ctx.fillStyle = muted;
+      ctx.fillText(`${m.m_bm_db.toFixed(0)} kg/h bs`, 88, 180);
+
+      // 2. Downdraft Reactor Cutaway (G-602) — 4 thermal zones
+      hitBoxes.push({ id: 'reactor', x: 225, y: 84, w: 140, h: 246 });
+      roundRect(225, 84, 140, 246, 12, card, sel('reactor') ? primary : border, sel('reactor') ? 2.5 : 1.5);
+      const zones = [
+        { y: 92,  h: 48, lbl: '1. Secado',    t: '150 °C',  alpha: 0.14, col: c2 },
+        { y: 144, h: 52, lbl: '2. Pirólisis', t: '420 °C',  alpha: 0.22, col: c3 },
+        { y: 200, h: 50, lbl: '3. Oxidación', t: `${Math.round(m.T_ox)} °C`, alpha: 0.32, col: error },
+        { y: 254, h: 52, lbl: '4. Reducción', t: `${Math.round(m.T_red)} °C`, alpha: 0.24, col: warning }
+      ];
+      zones.forEach(z => {
+        ctx.save();
+        ctx.globalAlpha = z.alpha;
+        ctx.fillStyle = z.col;
+        ctx.fillRect(233, z.y, 124, z.h);
+        ctx.restore();
+        ctx.strokeStyle = border; ctx.lineWidth = 1;
+        ctx.strokeRect(233, z.y, 124, z.h);
+        ctx.fillStyle = fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(z.lbl, 295, z.y + 20);
+        ctx.fillStyle = muted; ctx.font = '12px monospace';
+        ctx.fillText(z.t, 295, z.y + 38);
+      });
+      ctx.fillStyle = muted; ctx.font = '12px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`Biochar ${(m.char_h + m.ash_h).toFixed(1)} kg/h`, 295, 348);
+
+      // 3. Cleanup Train (G-604/606)
+      hitBoxes.push({ id: 'cleanup', x: 454, y: 118, w: 130, h: 104 });
+      roundRect(454, 118, 130, 104, 8, card, sel('cleanup') ? primary : border, sel('cleanup') ? 2.5 : 1.5);
+      ctx.fillStyle = fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('LIMPIEZA GAS', 519, 142);
+      ctx.fillStyle = muted; ctx.font = '12px monospace';
+      ctx.fillText('Ciclón + Scrubber', 519, 160);
+      ctx.fillText(`HGE ${m.HGE.toFixed(1)}%`, 519, 180);
+      ctx.fillStyle = m.tar_g_Nm3 > 0.15 ? error : success;
+      ctx.fillText(`Tar ${m.tar_g_Nm3.toFixed(2)} g/Nm³`, 519, 200);
+
+      // 4. ICE CHP Engine (G-608)
+      hitBoxes.push({ id: 'ice', x: 646, y: 118, w: 185, h: 104 });
+      roundRect(646, 118, 185, 104, 8, card, sel('ice') ? primary : border, sel('ice') ? 2.5 : 1.5);
+      ctx.fillStyle = fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('MOTOR ICE–CHP (G-608)', 738, 142);
+      ctx.fillStyle = primary; ctx.font = 'bold 14px monospace';
+      ctx.fillText(`${state.power} kWe · ${m.Q_th_net.toFixed(0)} kW_th`, 738, 166);
+      ctx.fillStyle = muted; ctx.font = '12px monospace';
+      ctx.fillText(`η_CHP = ${m.eta_chp.toFixed(1)}%`, 738, 186);
+      ctx.fillText(`CCE = ${m.CCE.toFixed(1)}%`, 738, 204);
+
+      // 5. ATS + BESS (G-609/610)
+      hitBoxes.push({ id: 'bess', x: 646, y: 256, w: 185, h: 112 });
+      roundRect(646, 256, 185, 112, 8, card, sel('bess') ? primary : border, sel('bess') ? 2.5 : 1.5);
+      ctx.fillStyle = fg; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('ATS + BESS LiFePO₄', 738, 280);
+      ctx.fillStyle = state.bess > 0 ? success : error; ctx.font = 'bold 13px monospace';
+      ctx.fillText(state.bess > 0 ? `${state.bess} kWh · ${state.hvac ? 'HVAC 22°C' : '34°C'}` : 'SIN BESS (E1)', 738, 302);
+      ctx.fillStyle = muted; ctx.font = '12px monospace';
+      ctx.fillText(`Autonomía ${m.autonomy.toFixed(1)}%`, 738, 322);
+      ctx.fillText(state.bess > 0 ? 'Transferencia <8 ms' : 'Cortes 18 min/disparo', 738, 342);
+
+      // Footer note on canvas
+      ctx.fillStyle = muted; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText('Haz clic sobre cualquier bloque (G-601 a G-610) para ver su balance detallado abajo.', 24, 382);
+    }
+
+    // =========================================================================
+    // CANVAS 2: PARAMETRIC CURVE vs ER
+    // =========================================================================
+    function drawERChart(m) {
+      const canvas = document.getElementById('canvas-er');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const bg = cssVar('--background');
+      const muted = cssVar('--muted-foreground');
+      const border = cssVar('--border');
+      const c1 = cssVar('--chart-1');
+      const c2 = cssVar('--chart-2');
+      const c3 = cssVar('--chart-3');
+      const fg = cssVar('--foreground');
+
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+      const pad = { l: 42, r: 42, t: 24, b: 32 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+
+      // Grid
+      ctx.strokeStyle = border; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + ph * i / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+      }
+
+      const ers = [];
+      for (let er = 0.18; er <= 0.361; er += 0.01) ers.push(er);
+      const pts = ers.map(er => ({ er, res: computeModel({ ...state, er }) }));
+
+      const xMap = er => pad.l + ((er - 0.18) / 0.18) * pw;
+      const yEff = v => pad.t + (1 - (v - 50) / 50) * ph;   // 50–100%
+      const yLhv = v => pad.t + (1 - (v - 3) / 7) * ph;     // 3–10 MJ/Nm3
+
+      function plotLine(fnY, color) {
+        ctx.beginPath();
+        pts.forEach((p, idx) => {
+          const x = xMap(p.er), y = fnY(p.res);
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.stroke();
+      }
+
+      plotLine(r => yEff(r.HGE), c2);
+      plotLine(r => yEff(r.CGE), c1);
+      plotLine(r => yLhv(r.LHV), c3);
+
+      // Current ER vertical marker
+      const cx = xMap(state.er);
+      ctx.strokeStyle = fg; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, H - pad.b); ctx.stroke();
+      ctx.setLineDash([]);
+
+      [[yEff(m.HGE), c2], [yEff(m.CGE), c1], [yLhv(m.LHV), c3]].forEach(([cy, col]) => {
+        ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.fill();
+        ctx.strokeStyle = bg; ctx.lineWidth = 1.5; ctx.stroke();
+      });
+
+      // Axes labels
+      ctx.fillStyle = muted; ctx.font = '12px monospace';
+      ctx.textAlign = 'right';
+      [100, 75, 50].forEach(v => ctx.fillText(`${v}%`, pad.l - 5, yEff(v) + 4));
+      ctx.textAlign = 'left';
+      [10, 6.5, 3].forEach(v => ctx.fillText(`${v}`, W - pad.r + 5, yLhv(v) + 4));
+      ctx.textAlign = 'center';
+      [0.18, 0.24, 0.30, 0.36].forEach(v => ctx.fillText(v.toFixed(2), xMap(v), H - 10));
+
+      // Legend
+      ctx.textAlign = 'left'; ctx.font = '12px sans-serif';
+      ctx.fillStyle = c2; ctx.fillText('— HGE%', pad.l, 15);
+      ctx.fillStyle = c1; ctx.fillText('— CGE%', pad.l + 68, 15);
+      ctx.fillStyle = c3; ctx.fillText('— LHV (MJ/Nm³)', pad.l + 136, 15);
+    }
+
+    // =========================================================================
+    // CANVAS 3: 24H DISPATCH CHART (CHP + BESS + DIESEL + SOC)
+    // =========================================================================
+    function drawDispatchChart(m) {
+      const canvas = document.getElementById('canvas-dispatch');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const bg = cssVar('--background');
+      const muted = cssVar('--muted-foreground');
+      const border = cssVar('--border');
+      const fg = cssVar('--foreground');
+      const cChp = cssVar('--chart-1');
+      const cBess = cssVar('--chart-2');
+      const cDies = cssVar('--error');
+      const cSoc = cssVar('--warning');
+
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      const pad = { l: 48, r: 48, t: 30, b: 34 };
+      const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+      const maxP = Math.max(...m.loadProfile, state.power) * 1.18;
+
+      // Grid
+      ctx.strokeStyle = border; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + ph * i / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+      }
+
+      const barW = (pw / 24) * 0.74;
+      const xBar = h => pad.l + (h + 0.5) * (pw / 24);
+      const yP = v => pad.t + (1 - v / maxP) * ph;
+      const ySoc = v => pad.t + (1 - v / 100) * ph;
+
+      // Stacked bars per hour: CHP to load, BESS discharge, Diesel backup
+      for (let h = 0; h < 24; h++) {
+        const chpToLoad = Math.max(0, m.chpArr[h] - m.bessChgArr[h]);
+        const bessD = m.bessDisArr[h];
+        const dies = m.dieselArr[h];
+        const x = xBar(h) - barW / 2;
+
+        let base = 0;
+        const segs = [
+          [chpToLoad, cChp],
+          [bessD, cBess],
+          [dies, cDies]
+        ];
+        segs.forEach(([val, col]) => {
+          if (val <= 0.1) return;
+          const yTop = yP(base + val), yBot = yP(base);
+          ctx.fillStyle = col;
+          ctx.fillRect(x, yTop, barW, Math.max(1, yBot - yTop));
+          base += val;
+        });
+      }
+
+      // Demand curve
+      ctx.beginPath();
+      m.loadProfile.forEach((v, h) => {
+        const x = xBar(h), y = yP(v);
+        if (h === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = fg; ctx.lineWidth = 2; ctx.stroke();
+
+      // SoC line (right axis)
+      if (state.bess > 0) {
+        ctx.beginPath();
+        m.socPctArr.forEach((v, h) => {
+          const x = xBar(h), y = ySoc(v);
+          if (h === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = cSoc; ctx.lineWidth = 2.2; ctx.setLineDash([5, 3]); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Axes labels
+      ctx.fillStyle = muted; ctx.font = '12px monospace';
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 4; i++) {
+        const v = maxP * (1 - i / 4);
+        ctx.fillText(`${Math.round(v)}`, pad.l - 6, pad.t + ph * i / 4 + 4);
+      }
+      ctx.textAlign = 'left';
+      [100, 50, 0].forEach(v => ctx.fillText(`${v}%`, W - pad.r + 6, ySoc(v) + 4));
+
+      ctx.textAlign = 'center';
+      for (let h = 0; h < 24; h += 3) ctx.fillText(`${String(h).padStart(2, '0')}h`, xBar(h), H - 10);
+
+      // Legend
+      ctx.textAlign = 'left'; ctx.font = '12px sans-serif';
+      const leg = [
+        [cChp, '■ Gasificador CHP'],
+        [cBess, '■ Descarga BESS'],
+        [cDies, '■ Respaldo Diésel'],
+        [fg, '— Demanda Planta'],
+        [cSoc, '--- SoC BESS (%)']
+      ];
+      let lx = pad.l;
+      leg.forEach(([col, txt]) => {
+        ctx.fillStyle = col; ctx.fillText(txt, lx, 18);
+        lx += ctx.measureText(txt).width + 16;
+      });
+    }
+
+    // =========================================================================
+    // EVENTS & ANIMATION LOOP
+    // =========================================================================
+    function bindControls() {
+      const bindRange = (id, key, isFloat = false) => {
+        document.getElementById(id).addEventListener('input', e => {
+          state[key] = isFloat ? parseFloat(e.target.value) : parseInt(e.target.value, 10);
+          updateAll();
+        });
+      };
+      bindRange('sl-power', 'power');
+      bindRange('sl-er', 'er', true);
+      bindRange('sl-tair', 'tAir');
+      bindRange('sl-moist', 'moist', true);
+      bindRange('sl-bess', 'bess');
+      bindRange('sl-fazni', 'fazni');
+      bindRange('sl-diesel', 'dieselCop');
+
+      document.getElementById('chk-hvac').addEventListener('change', e => { state.hvac = e.target.checked; updateAll(); });
+      document.getElementById('chk-1715').addEventListener('change', e => { state.ley1715 = e.target.checked; updateAll(); });
+      document.getElementById('chk-biochar').addEventListener('change', e => { state.biochar = e.target.checked; updateAll(); });
+
+      // Presets
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PRESETS[btn.dataset.preset];
+          Object.assign(state, p);
+          document.getElementById('sl-power').value = state.power;
+          document.getElementById('sl-er').value = state.er;
+          document.getElementById('sl-tair').value = state.tAir;
+          document.getElementById('sl-moist').value = state.moist;
+          document.getElementById('sl-bess').value = state.bess;
+          document.getElementById('sl-fazni').value = state.fazni;
+          document.getElementById('sl-diesel').value = state.dieselCop;
+          document.getElementById('chk-hvac').checked = state.hvac;
+          document.getElementById('chk-1715').checked = state.ley1715;
+          document.getElementById('chk-biochar').checked = state.biochar;
+
+          document.querySelectorAll('.preset-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'preset-btn px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'preset-btn px-2.5 py-1 text-xs font-medium rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]';
+          });
+          updateAll();
+        });
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]'
+              : 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]';
+          });
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById(`panel-${state.activeTab}`).classList.remove('hidden');
+          updateAll();
+        });
+      });
+
+      // Unit inspector pills + canvas clicks
+      document.querySelectorAll('.unit-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedUnit = btn.dataset.unit;
+          updateAll();
+        });
+      });
+
+      const pfdCanvas = document.getElementById('canvas-pfd');
+      pfdCanvas.addEventListener('click', e => {
+        const rect = pfdCanvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (pfdCanvas.width / rect.width);
+        const y = (e.clientY - rect.top) * (pfdCanvas.height / rect.height);
+        for (const hb of hitBoxes) {
+          if (x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h) {
+            state.selectedUnit = hb.id;
+            updateAll();
+            break;
+          }
+        }
+      });
+
+      document.getElementById('btn-anim').addEventListener('click', e => {
+        state.animRunning = !state.animRunning;
+        e.target.textContent = state.animRunning ? 'Pausar flujo' : 'Reanudar flujo';
+      });
+
+      document.getElementById('toggle-controls-mobile').addEventListener('click', e => {
+        const body = document.getElementById('controls-body');
+        const hidden = body.classList.toggle('hidden');
+        e.target.textContent = hidden ? 'Mostrar' : 'Ocultar';
+      });
+
+      window.addEventListener('themechange', () => updateAll());
+    }
+
+    function animate() {
+      if (state.animRunning && state.activeTab === 'pfd' && lastModel) {
+        state.animPhase = (state.animPhase + 0.5) % 1000;
+        drawPFD(lastModel);
+      }
+      requestAnimationFrame(animate);
+    }
+
+    bindControls();
+    updateAll();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
