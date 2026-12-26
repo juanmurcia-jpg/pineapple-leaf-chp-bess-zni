@@ -143,8 +143,8 @@ def main():
     p_au.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_au.paragraph_format.space_after = Pt(6)
     ra = p_au.add_run(
-        "[Author 1 Name]a,*, [Author 2 Name]a, [Author 3 Name]b\n"
-        "Open-Source Code & Reproducibility Repository: https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni"
+        "Juan Fernando Murcia Palacios* — Ph.D. Program in Chemical Engineering, Universidad de Antioquia, Medellín, Colombia\n"
+        "Corresponding author: juanmurciaiq@gmail.com | Open-Source Repository: https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni"
     )
     ra.italic = True
     ra.font.size = Pt(9.0)

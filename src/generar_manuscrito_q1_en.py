@@ -1088,11 +1088,11 @@ def build_docx(out_path):
     rt.font.size = Pt(14.5)
     rt.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
 
-    # Authors placeholder
+    # Authors & Affiliation
     p_au = doc.add_paragraph()
     p_au.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_au.paragraph_format.space_after = Pt(4)
-    r_au = p_au.add_run("[Author 1 Name]a,*, [Author 2 Name]a, [Author 3 Name]b")
+    r_au = p_au.add_run("Juan Fernando Murcia Palacios a,*")
     r_au.font.size = Pt(10.5)
     r_au.bold = True
 
@@ -1100,9 +1100,8 @@ def build_docx(out_path):
     p_aff.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_aff.paragraph_format.space_after = Pt(8)
     r_aff = p_aff.add_run(
-        "a [Department of Chemical / Process Engineering, University Name, City, Country]\n"
-        "b [Research Group / Co-author Affiliation, City, Country]\n"
-        "* Corresponding author. E-mail address: [corresponding.author@university.edu] | ORCID: [0000-0000-0000-0000]"
+        "a Ph.D. Program in Chemical Engineering, Faculty of Engineering, Universidad de Antioquia, Medellín, Colombia\n"
+        "* Corresponding author. E-mail address: juanmurciaiq@gmail.com"
     )
     r_aff.italic = True
     r_aff.font.size = Pt(9.0)
@@ -1235,15 +1234,13 @@ def build_docx(out_path):
     # Back Matter (CRediT, Competing Interests, Data Availability, Acknowledgments)
     back_sections = [
         ("CRediT Authorship Contribution Statement",
-         "[Author 1 Name]: Conceptualization, Methodology, Software, Experimental Analysis, Formal Analysis, Investigation, Writing – Original Draft, Visualization. "
-         "[Author 2 Name]: Supervision, Validation, Resources, Writing – Review & Editing. "
-         "[Author 3 Name]: Methodology, Techno-Economic Review, Writing – Review & Editing."),
+         "Juan Fernando Murcia Palacios: Conceptualization, Methodology, Software, Experimental Analysis, Formal Analysis, Investigation, Writing – Original Draft, Writing – Review & Editing, Visualization."),
         ("Declaration of Competing Interest",
-         "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."),
+         "The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."),
         ("Data Availability",
          "All experimental TGA/DTG/DTA thermogram summaries, Python thermochemical/SimPy DES/TEA/AHP–TOPSIS/ReCiPe 2016 source scripts, Pareto optimization outputs, and Supplementary Material (Tables S1–S5) are openly archived at https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni to ensure full computational reproducibility."),
         ("Acknowledgments",
-         "The authors acknowledge laboratory support for the air-TGA/DTG/DTA characterization of Ananas comosus leaf sample PQI-54-220214 and institutional support from [University / Funding Agency Placeholder]."),
+         "The author acknowledges laboratory support for the air-TGA/DTG/DTA characterization of Ananas comosus leaf sample PQI-54-220214 and institutional support from the Ph.D. Program in Chemical Engineering, Faculty of Engineering, Universidad de Antioquia (Medellín, Colombia)."),
     ]
     for bt, btxt in back_sections:
         p_bh = doc.add_paragraph()
@@ -1410,12 +1407,9 @@ def build_latex(out_path):
         r"\begin{document}",
         r"\begin{frontmatter}",
         f"\\title{{{tex_escape(TITLE)}}}",
-        r"\author[inst1]{[Author 1 Name]\corref{cor1}}",
-        r"\cortext[cor1]{Corresponding author. E-mail: [corresponding.author@university.edu]}",
-        r"\author[inst1]{[Author 2 Name]}",
-        r"\author[inst2]{[Author 3 Name]}",
-        r"\affiliation[inst1]{organization={[Department of Chemical / Process Engineering, University Name]}, city={[City]}, country={Colombia}}",
-        r"\affiliation[inst2]{organization={[Co-author Affiliation]}, city={[City]}, country={Colombia}}",
+        r"\author[inst1]{Juan Fernando Murcia Palacios\corref{cor1}}",
+        r"\cortext[cor1]{Corresponding author. E-mail: juanmurciaiq@gmail.com}",
+        r"\affiliation[inst1]{organization={Ph.D. Program in Chemical Engineering, Faculty of Engineering, Universidad de Antioquia}, city={Medell\'{i}n}, country={Colombia}}",
         "",
         r"\begin{abstract}",
         tex_escape(ABSTRACT),
@@ -1486,15 +1480,15 @@ def build_latex(out_path):
                 L.append(make_tex_table("tab:validation4", "Cross-cutting validation summary: AHP--Entropy--TOPSIS gasifier selection [44], Velandia et al. [45] syngas end-use screening, ReCiPe 2016 counterfactual LCA trade-offs [46], and Colombian modular numbering-up potential [43].", TABLE8_HEADER, TABLE8_ROWS))
                 L.append(make_tex_table("tab:sdg", "Quantitative mapping of verified pineapple-leaf CHP--BESS performance indicators onto UN 2030 Sustainable Development Goals, directly resolving the qualitative-to-quantitative SDG indexing gap identified by García-Freites [48].", TABLE9_HEADER, TABLE9_ROWS))
             if sub_title.startswith("4.8 "):
-                L.append(make_tex_table("tab:exergy", "Second-Law exergy balance (Szargut, Eq. 13), external net HGE, and conservative multi-feedstock stress testing (850 °C, 7\% wall loss, 29\% ICE, 2\% CH4) across five empirical pineapple-biomass studies [49--53].", TABLE10_HEADER, TABLE10_ROWS))
+                L.append(make_tex_table("tab:exergy", "Second-Law exergy balance (Szargut, Eq. 13), external net HGE, and conservative multi-feedstock stress testing (850 °C, 7% wall loss, 29% ICE, 2% CH4) across five empirical pineapple-biomass studies [49--53].", TABLE10_HEADER, TABLE10_ROWS))
                 L.append(make_tex_figure("fig:validation4", FIGURE_CAPTIONS[7][0], FIGURE_CAPTIONS[7][1]))
 
     L += [
         r"\section*{CRediT Authorship Contribution Statement}",
-        r"\textbf{[Author 1 Name]}: Conceptualization, Methodology, Software, Experimental Analysis, Formal Analysis, Writing -- Original Draft, Visualization. \textbf{[Author 2 Name]}: Supervision, Validation, Resources, Writing -- Review \& Editing. \textbf{[Author 3 Name]}: Methodology, Techno-Economic Review, Writing -- Review \& Editing.",
+        r"\textbf{Juan Fernando Murcia Palacios}: Conceptualization, Methodology, Software, Experimental Analysis, Formal Analysis, Investigation, Writing -- Original Draft, Writing -- Review \& Editing, Visualization.",
         "",
         r"\section*{Declaration of Competing Interest}",
-        r"The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
+        r"The author declares that there are no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.",
         "",
         r"\section*{Data Availability}",
         r"All experimental TGA/DTG/DTA summaries, Python thermochemical/SimPy DES/TEA/AHP--TOPSIS/ReCiPe 2016 source scripts, verified JSON datasets, and Supplementary Material (Tables S1--S5) are openly archived at \url{https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni}.",
@@ -1513,7 +1507,7 @@ def build_latex(out_path):
 def build_cover_letter(out_path):
     text = f"""# Cover Letter — Submission to *Energy Conversion and Management*
 
-**Date:** December 20, 2026  
+**Date:** December 26, 2026  
 **To:** Editor-in-Chief and Editorial Board, *Energy Conversion and Management* (Elsevier)  
 **Subject:** Original Research Article Submission — *"{TITLE}"*
 
@@ -1521,7 +1515,7 @@ def build_cover_letter(out_path):
 
 Dear Editor-in-Chief and Editorial Board,
 
-We are pleased to submit our original research manuscript entitled **"{TITLE}"** for consideration for publication in *Energy Conversion and Management*.
+I am pleased to submit our original research manuscript entitled **"{TITLE}"** for consideration for publication in *Energy Conversion and Management*.
 
 ### Why This Manuscript Fits *Energy Conversion and Management*
 
@@ -1540,19 +1534,18 @@ This work addresses all four couplings through an experimentally grounded, fully
 ### Author Declarations & Open Reproducibility
 
 - This manuscript is original, has not been published previously, and is not under consideration elsewhere.
-- All authors have approved the manuscript and agree with its submission to *Energy Conversion and Management*.
-- The authors declare no conflicts of interest.
-- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 53-entry `.bib`) files, **10 main tables** (including Second-Law exergy/multi-feedstock stress testing and quantitative UN SDG 2030 alignment) (including quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
+- The author has approved the manuscript and agrees with its submission to *Energy Conversion and Management*.
+- The author declares no conflicts of interest.
+- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 53-entry `.bib`) files, **10 main tables** (including Second-Law exergy/multi-feedstock stress testing and quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
 
-Thank you for your time and consideration. We look forward to the opportunity to contribute to *Energy Conversion and Management*.
+Thank you for your time and consideration. I look forward to the opportunity to contribute to *Energy Conversion and Management*.
 
 Sincerely,
 
-**[Author 1 Name]**, on behalf of all co-authors  
-[Department of Chemical / Process Engineering]  
-[University Name, City, Colombia]  
-E-mail: `[corresponding.author@university.edu]`  
-ORCID: `[0000-0000-0000-0000]`
+**Juan Fernando Murcia Palacios**  
+Ph.D. Program in Chemical Engineering, Faculty of Engineering  
+Universidad de Antioquia, Medellín, Colombia  
+E-mail: `juanmurciaiq@gmail.com`
 """
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(text.strip() + "\n")

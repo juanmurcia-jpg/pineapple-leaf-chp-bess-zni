@@ -1,6 +1,6 @@
 # Cover Letter — Submission to *Energy Conversion and Management*
 
-**Date:** December 20, 2026  
+**Date:** December 26, 2026  
 **To:** Editor-in-Chief and Editorial Board, *Energy Conversion and Management* (Elsevier)  
 **Subject:** Original Research Article Submission — *"Thermochemical Modeling, Hourly Stochastic Dispatch, and Techno-Economic Optimization of an Off-Grid Pineapple-Leaf Downdraft Gasification–ICE CHP System with Battery Storage for Non-Interconnected Zones"*
 
@@ -8,7 +8,7 @@
 
 Dear Editor-in-Chief and Editorial Board,
 
-We are pleased to submit our original research manuscript entitled **"Thermochemical Modeling, Hourly Stochastic Dispatch, and Techno-Economic Optimization of an Off-Grid Pineapple-Leaf Downdraft Gasification–ICE CHP System with Battery Storage for Non-Interconnected Zones"** for consideration for publication in *Energy Conversion and Management*.
+I am pleased to submit our original research manuscript entitled **"Thermochemical Modeling, Hourly Stochastic Dispatch, and Techno-Economic Optimization of an Off-Grid Pineapple-Leaf Downdraft Gasification–ICE CHP System with Battery Storage for Non-Interconnected Zones"** for consideration for publication in *Energy Conversion and Management*.
 
 ### Why This Manuscript Fits *Energy Conversion and Management*
 
@@ -27,16 +27,15 @@ This work addresses all four couplings through an experimentally grounded, fully
 ### Author Declarations & Open Reproducibility
 
 - This manuscript is original, has not been published previously, and is not under consideration elsewhere.
-- All authors have approved the manuscript and agree with its submission to *Energy Conversion and Management*.
-- The authors declare no conflicts of interest.
-- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 53-entry `.bib`) files, **10 main tables** (including Second-Law exergy/multi-feedstock stress testing and quantitative UN SDG 2030 alignment) (including quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
+- The author has approved the manuscript and agrees with its submission to *Energy Conversion and Management*.
+- The author declares no conflicts of interest.
+- The complete package includes editable Word (`.docx`) and Elsevier `elsarticle` LaTeX (`.tex` + 53-entry `.bib`) files, **10 main tables** (including Second-Law exergy/multi-feedstock stress testing and quantitative UN SDG 2030 alignment), **8 publication figures + Graphical Abstract at 300 dpi**, **Supplementary Material (Tables S1–S5)**, and an open-source reproducibility repository at `https://github.com/juanmurcia-jpg/pineapple-leaf-chp-bess-zni`.
 
-Thank you for your time and consideration. We look forward to the opportunity to contribute to *Energy Conversion and Management*.
+Thank you for your time and consideration. I look forward to the opportunity to contribute to *Energy Conversion and Management*.
 
 Sincerely,
 
-**[Author 1 Name]**, on behalf of all co-authors  
-[Department of Chemical / Process Engineering]  
-[University Name, City, Colombia]  
-E-mail: `[corresponding.author@university.edu]`  
-ORCID: `[0000-0000-0000-0000]`
+**Juan Fernando Murcia Palacios**  
+Ph.D. Program in Chemical Engineering, Faculty of Engineering  
+Universidad de Antioquia, Medellín, Colombia  
+E-mail: `juanmurciaiq@gmail.com`
